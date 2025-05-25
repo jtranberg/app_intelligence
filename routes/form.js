@@ -12,7 +12,7 @@ router.post("/submit", async (req, res) => {
     const entry = new Submission({ name, email, subject, message });
     await entry.save();
 
-    // Send email to site owner
+    
     const transporter = nodemailer.createTransport({
       service: "Gmail",
       auth: {
