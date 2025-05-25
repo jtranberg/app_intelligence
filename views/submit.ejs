@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Submit Your Idea | App Intelligence</title>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="/styles.css" />
   <style>
     body {
       background-color: #0b0f1a;
@@ -64,11 +64,7 @@
 </head>
 <body>
   <h1>Bring Your Idea to Light!</h1>
-  <form name="submit-idea" method="POST" data-netlify="true" action="/thank_you.html" netlify-honeypot="bot-field">
-    <input type="hidden" name="form-name" value="submit-idea">
-    <p style="display: none;">
-      <label>Don’t fill this out if you're human: <input name="bot-field" /></label>
-    </p>
+  <form id="idea-form">
     <input type="text" name="name" placeholder="Your Name" required />
     <input type="email" name="email" placeholder="Your Email" required />
     <input type="text" name="subject" placeholder="Idea Title" required />
@@ -77,5 +73,37 @@
   </form>
 
   <a href="/" class="back-link">← Back to Home</a>
+
+ <script>
+  const form = document.getElementById("idea-form");
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const formData = new FormData(form);
+    const data = Object.fromEntries(formData.entries());
+
+    console.log("📥 Received data:", data); // ✅ Log actual form data
+
+    try {
+      const response = await fetch("/api/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+
+      if (response.ok) {
+        window.location.href = "/thank-you";
+      } else {
+        const result = await response.json();
+        alert("Submission failed: " + (result.error || "Unknown error"));
+      }
+    } catch (err) {
+      console.error("🔥 Client-side submission error:", err);
+      alert("Something went wrong submitting the form.");
+    }
+  });
+</script>
+
 </body>
 </html>
