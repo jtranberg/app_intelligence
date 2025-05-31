@@ -13,8 +13,18 @@ dotenv.config();
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
 
+// CORS setup
+app.use(cors({
+  origin: [
+    "http://localhost:3000",
+    "http://localhost:5000",
+    "https://appintelligence.ca",
+    "https://www.appintelligence.ca"
+  ],
+  credentials: true
+}));
+
 // Middleware
-app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname, "public")));
@@ -23,7 +33,7 @@ app.use(express.static(path.join(__dirname, "public")));
 app.use("/", formRoutes);        // Handles /admin and future frontend routes
 app.use("/api", formRoutes);     // Handles /api/submit
 
-// Static views (optional — could move to formRoutes too)
+// Static views
 app.get("/", (req, res) => {
   res.render("index");
 });
