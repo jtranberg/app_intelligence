@@ -5,6 +5,7 @@ const cors = require("cors");
 const dotenv = require("dotenv");
 const path = require("path");
 const formRoutes = require("./routes/form");
+const favicon = require("serve-favicon");
 
 const app = express();
 dotenv.config();
@@ -41,6 +42,9 @@ app.get("/", (req, res) => {
 app.get("/submit", (req, res) => {
   res.render("submit");
 });
+app.use(express.static(path.join(__dirname, "public")));  // keep this
+app.use(favicon(path.join(__dirname, "public", "favicon.ico"))); // add this
+
 
 app.get("/thank-you", (req, res) => {
   res.render("thank_you");
