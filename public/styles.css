@@ -149,3 +149,36 @@
 .kpi-label{opacity:.85; font-size:12px; margin-top:2px;}
 .store-link{color:#0ff; text-decoration:none; font-weight:600;}
 .store-link:hover{text-decoration:underline;}
+
+
+/* ===== Fix: Hero metrics centering + visible borders ===== */
+
+/* Center the whole metrics grid and keep nice responsive columns */
+.hero .metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  max-width: 900px;        /* keeps the row from stretching edge-to-edge */
+  margin: 18px auto 6px;   /* centers the grid block */
+}
+
+/* Ensure each metric card has a border + readable background in dark */
+.hero .metrics-grid .metric {
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  padding: 14px;
+}
+
+/* Light theme: stronger, darker border + lighter panel so it shows up */
+body:not(.animated-theme) .hero .metrics-grid .metric {
+  border-color: rgba(0, 0, 0, 0.18);
+  background: rgba(255, 255, 255, 0.65);
+  color: #111;
+}
+
+/* Tweak text tones for contrast in light */
+body:not(.animated-theme) .hero .metrics-grid .metric .metric-label {
+  color: #555;
+}
