@@ -1,0 +1,41 @@
+<article class="card-v3">
+  <div class="card-glow"></div>
+
+  <% if (app.image) { %>
+    <div class="card-media">
+      <img src="<%= app.image %>" alt="<%= app.title %> screenshot" loading="lazy" />
+    </div>
+  <% } %>
+
+  <div class="card-head">
+    <h4 class="card-title"><%= app.title %></h4>
+    <div class="card-tags">
+      <% (app.tags || []).forEach(tag => { %>
+        <span class="tag"><%= tag %></span>
+      <% }) %>
+    </div>
+  </div>
+
+  <div class="card-body">
+    <p><%= app.description %></p>
+
+    <% if (app.kpis && app.kpis.length) { %>
+      <ul class="kpi-list">
+        <% app.kpis.forEach(kpi => { %>
+          <li class="kpi">
+            <span class="kpi-value"><%= kpi.value %></span>
+            <span class="kpi-label"><%= kpi.label %></span>
+          </li>
+        <% }) %>
+      </ul>
+    <% } %>
+
+    <% if (app.linkUrl) { %>
+      <p>
+        <a class="store-link" href="<%= app.linkUrl %>" target="_blank" rel="noopener">
+          <%= app.linkText || "View" %>
+        </a>
+      </p>
+    <% } %>
+  </div>
+</article>

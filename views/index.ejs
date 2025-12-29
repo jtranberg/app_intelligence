@@ -25,8 +25,11 @@
   <!-- Fonts & CSS -->
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="/styles/styles.css" />
+
   <link rel="icon" href="/favicon.ico?v=2" type="image/x-icon">
 </head>
+
 <body>
 
   <!-- =================== HERO =================== -->
@@ -35,9 +38,11 @@
       <img src="/App_Intelligence.png" alt="App Intelligence company logo" class="logo" />
       <!-- optional external links could go here -->
     </div>
+
     <h1 class="hero-title">App Intelligence</h1>
     <h2 class="hero-subtitle">Building SaaS with AI</h2>
     <p class="tagline">Bridging Ideas with AI</p>
+
     <div class="hero-cta">
       <a href="/submit" class="btn btn-primary">Bring Your Idea to Light</a>
     </div>
@@ -65,426 +70,113 @@
 
   <!-- =================== MAIN =================== -->
   <main class="container">
-    <!-- What / Why blocks (kept concise) -->
-    <section class="section">
-      <h2 class="section-title">What We Do</h2>
-      <p class="section-subtitle">
-        We create intelligent applications that bring your ideas to life. From AI diagnostics and creative tools to logistics platforms and Web3 systems, we deliver scalable solutions for real-world impact.
-      </p>
-    </section>
 
-    <section class="section">
-      <h2 class="section-title">Why App Intelligence?</h2>
-      <p class="section-subtitle">
-        We don’t just write code — we craft clarity. Our mission is to simplify technology so you can build faster, scale smarter, and serve better.
-      </p>
-    </section>
-
-    <!-- =================== FLAGSHIP APPS =================== -->
-    <section class="section">
+    <!-- =================== FLAGSHIP APPS (DYNAMIC) =================== -->
+    <section class="section" id="apps">
       <h2 class="section-title">Our Flagship AI Apps</h2>
 
-      <!-- Healthcare & Diagnostics -->
-      <h3>Healthcare &amp; Diagnostics</h3>
-      <div class="grid">
-        <article class="card-v3">
-          <div class="card-glow"></div>
-          <div class="card-head">
-            <h4 class="card-title">Dr. Epidermis</h4>
-            <div class="card-tags">
-              <span class="tag">AI</span><span class="tag">TensorFlow</span><span class="tag">Microservices</span>
-            </div>
-          </div>
-          <div class="card-body">
-            <p>AI skin diagnosis (triage + 8-class), treatment guidance, and geolocated clinic/doctor suggestions.
-              <em> Microservices prediction backend with dynamic model loading.</em>
-            </p>
-            <ul class="kpi-list">
-              <li class="kpi"><span class="kpi-value">3+8 cls</span><span class="kpi-label">Triage + Specialist</span></li>
-              <li class="kpi"><span class="kpi-value">80.2%</span><span class="kpi-label">Val. Accuracy (8-cls)</span></li>
-              <li class="kpi"><span class="kpi-value">Top-3</span><span class="kpi-label">Prediction Breakdown</span></li>
-            </ul>
-          </div>
-        </article>
-      </div>
+      <%
+        // ✅ IMPORTANT: locals is always defined. apps may not be.
+        const list = Array.isArray(locals.apps) ? locals.apps : [];
 
-      <!-- Creative & Media -->
-      <h3>Creative &amp; Media</h3>
-      <div class="grid">
-        <article class="card-v3">
-          <div class="card-glow"></div>
-          <div class="card-head">
-            <h4 class="card-title">Covercraft</h4>
-            <div class="card-tags">
-              <span class="tag">Music</span><span class="tag">AI</span><span class="tag">Next.js</span>
-            </div>
-          </div>
-          <div class="card-body">
-            <p>AI music studio: lyrics, rhyme prediction, album-art upscaling, and sheet-music transcription.</p>
-            <ul class="kpi-list">
-              <li class="kpi"><span class="kpi-value">Lyrics+Predict</span><span class="kpi-label">Dual Modes</span></li>
-              <li class="kpi"><span class="kpi-value">FAL+DeepAI</span><span class="kpi-label">Image/Upscale</span></li>
-              <li class="kpi"><span class="kpi-value">T2V</span><span class="kpi-label">Task Pipeline</span></li>
-            </ul>
-          </div>
-        </article>
+        // preferred ordering
+        const categoryOrder = [
+          "Healthcare & Diagnostics",
+          "Creative & Media",
+          "SaaS & Productivity",
+          "Civic & Public Interest Tools",
+          "Web3 & Blockchain",
+          "Experimental & Explorations",
+        ];
 
-        <article class="card-v3">
-          <div class="card-glow"></div>
-          <div class="card-head">
-            <h4 class="card-title">Soundscapes &amp; Chill</h4>
-            <div class="card-tags">
-              <span class="tag">Mobile</span><span class="tag">React Native</span>
-            </div>
-          </div>
-          <div class="card-body">
-            <p>Relaxation &amp; focus app.</p>
-            <ul class="kpi-list">
-              <li class="kpi"><span class="kpi-value">Live</span><span class="kpi-label">Google Play</span></li>
-              <li class="kpi"><span class="kpi-value">RN/Expo</span><span class="kpi-label">Stack</span></li>
-            </ul>
-            <p><a class="store-link" href="https://play.google.com/store/apps/details?id=com.jaytranberg.soundscapeschill" target="_blank" rel="noopener">Get it on Google Play</a></p>
-          </div>
-        </article>
+        // categories found in data
+        const categoriesInData = [...new Set(list.map(a => a.category).filter(Boolean))];
 
-        <article class="card-v3">
-          <div class="card-glow"></div>
-          <div class="card-head">
-            <h4 class="card-title">Historically Accurate</h4>
-            <div class="card-tags">
-              <span class="tag">Images</span><span class="tag">GenAI</span>
-            </div>
-          </div>
-          <div class="card-body">
-            <p>Photoreal historical imagery with advanced prompting and post-processing (FAL AI).</p>
-            <ul class="kpi-list">
-              <li class="kpi"><span class="kpi-value">FAL</span><span class="kpi-label">Gen Engine</span></li>
-              <li class="kpi"><span class="kpi-value">Auto</span><span class="kpi-label">Upscale Pass</span></li>
-            </ul>
-          </div>
-        </article>
+        // show known categories in your preferred order, then anything extra
+        const categories = [
+          ...categoryOrder.filter(c => categoriesInData.includes(c)),
+          ...categoriesInData.filter(c => !categoryOrder.includes(c)),
+        ];
 
-        <article class="card-v3">
-          <div class="card-glow"></div>
-          <div class="card-head">
-            <h4 class="card-title">Tour de Force (JamBand)</h4>
-            <div class="card-tags">
-              <span class="tag">Realtime</span><span class="tag">Media</span>
-            </div>
-          </div>
-          <div class="card-body">
-            <p>Realtime collab &amp; streaming for live performance; Web3 ticketing/collectibles planned.</p>
-            <ul class="kpi-list">
-              <li class="kpi"><span class="kpi-value">RTC</span><span class="kpi-label">Collab</span></li>
-              <li class="kpi"><span class="kpi-value">Web3</span><span class="kpi-label">Tickets (Planned)</span></li>
-            </ul>
-          </div>
-        </article>
+        const esc = (s) => (s ?? "").toString();
+      %>
 
-        <article class="card-v3">
-          <div class="card-glow"></div>
-          <div class="card-head">
-            <h4 class="card-title">The Interviewer</h4>
-            <div class="card-tags">
-              <span class="tag">AI</span><span class="tag">Hiring</span>
-            </div>
-          </div>
-          <div class="card-body">
-            <p>Scripted AI interviewer that runs consistent, bias-aware hiring flows.</p>
-            <ul class="kpi-list">
-              <li class="kpi"><span class="kpi-value">Scripted</span><span class="kpi-label">Sequence</span></li>
-              <li class="kpi"><span class="kpi-value">Bias-Guard</span><span class="kpi-label">Controls</span></li>
-            </ul>
-          </div>
-        </article>
-      </div>
+      <% if (!list.length) { %>
+        <p class="muted">No apps found.</p>
+      <% } %>
 
-      <h3>SaaS &amp; Productivity</h3>
-<div class="grid">
-  <article class="card-v3">
-    <div class="card-glow"></div>
-    <div class="card-head">
-      <h4 class="card-title">Color Mixer Pro</h4>
-      <div class="card-tags">
-        <span class="tag">SaaS</span><span class="tag">Stripe</span><span class="tag">Design</span>
-      </div>
-    </div>
-    <div class="card-body">
-      <p>AI palette SaaS with Stripe subscriptions, exportable branding kits, and team sharing.</p>
-      <ul class="kpi-list">
-        <li class="kpi"><span class="kpi-value">Live</span><span class="kpi-label">Status</span></li>
-        <li class="kpi"><span class="kpi-value">Stripe</span><span class="kpi-label">Billing</span></li>
-      </ul>
-    </div>
-  </article>
+      <% categories.forEach((cat) => {
+          const appsInCat = list.filter(a => a.category === cat);
+          if (!appsInCat.length) return;
+      %>
 
-  <article class="card-v3">
-    <div class="card-glow"></div>
-    <div class="card-head">
-      <h4 class="card-title">The In and Out App</h4>
-      <div class="card-tags"><span class="tag">SaaS</span><span class="tag">Node</span><span class="tag">MongoDB</span></div>
-    </div>
-    <div class="card-body">
-      <p>Asset &amp; logistics tracker for teams. <a href="https://theinandoutapp.com/" target="_blank" rel="noopener">Available as a SaaS</a>.</p>
-      <ul class="kpi-list">
-        <li class="kpi"><span class="kpi-value">JWT</span><span class="kpi-label">Auth</span></li>
-        <li class="kpi"><span class="kpi-value">QR</span><span class="kpi-label">Check-In/Out</span></li>
-      </ul>
-    </div>
-  </article>
+        <h3><%= esc(cat) %></h3>
 
-  <article class="card-v3">
-    <div class="card-glow"></div>
-    <div class="card-head">
-      <h4 class="card-title">Travel Checklist Plus</h4>
-      <div class="card-tags"><span class="tag">PWA</span><span class="tag">Mobile</span></div>
-    </div>
-    <div class="card-body">
-      <p>Smart packing lists, reminders, and offline-first storage — Google Play closed testing.</p>
-      <ul class="kpi-list">
-        <li class="kpi"><span class="kpi-value">Closed</span><span class="kpi-label">Play Testing</span></li>
-        <li class="kpi"><span class="kpi-value">Offline</span><span class="kpi-label">Storage</span></li>
-      </ul>
-    </div>
-  </article>
+        <div class="grid">
+          <% appsInCat.forEach((app) => { %>
 
-  <article class="card-v3">
-    <div class="card-glow"></div>
-    <div class="card-head">
-      <h4 class="card-title">Wall ST. Portal</h4>
-      <div class="card-tags"><span class="tag">SaaS</span><span class="tag">Docs</span><span class="tag">Microservices</span></div>
-    </div>
-    <div class="card-body">
-      <p>Property management suite: tenant portals, secure document center, mailroom, admin dashboards.</p>
-      <ul class="kpi-list">
-        <li class="kpi"><span class="kpi-value">Multi-App</span><span class="kpi-label">Suite</span></li>
-        <li class="kpi"><span class="kpi-value">Docs</span><span class="kpi-label">Center</span></li>
-      </ul>
-    </div>
-  </article>
+            <article class="card-v3" id="<%= esc(app.id) %>">
+              <div class="card-glow"></div>
 
-  <article class="card-v3">
-    <div class="card-glow"></div>
-    <div class="card-head">
-      <h4 class="card-title">Tenant Portal</h4>
-      <div class="card-tags"><span class="tag">Docs</span><span class="tag">Web</span></div>
-    </div>
-    <div class="card-body">
-      <p>Share paperwork and communications with tenants (integrates with Wall ST. Portal).</p>
-      <ul class="kpi-list">
-        <li class="kpi"><span class="kpi-value">Linked</span><span class="kpi-label">Wall ST.</span></li>
-        <li class="kpi"><span class="kpi-value">Secure</span><span class="kpi-label">Exchange</span></li>
-      </ul>
-    </div>
-  </article>
+              <% if (app.image) { %>
+                <div class="card-media">
+                  <img
+                    src="<%= esc(app.image) %>"
+                    alt="<%= esc(app.title) %> screenshot"
+                    loading="lazy"
+                  />
+                </div>
+              <% } %>
 
-  <article class="card-v3">
-    <div class="card-glow"></div>
-    <div class="card-head">
-      <h4 class="card-title">Detective Screen Grabber</h4>
-      <div class="card-tags"><span class="tag">Automation</span><span class="tag">Web</span></div>
-    </div>
-    <div class="card-body">
-      <p>Screenshot → template builder for content and ads; repeatable capture and layouts.</p>
-      <ul class="kpi-list">
-        <li class="kpi"><span class="kpi-value">Templated</span><span class="kpi-label">Outputs</span></li>
-        <li class="kpi"><span class="kpi-value">Repeatable</span><span class="kpi-label">Flows</span></li>
-      </ul>
-    </div>
-  </article>
-</div>
+              <div class="card-head">
+                <h4 class="card-title"><%= esc(app.title) %></h4>
 
-<h3>Civic &amp; Public Interest Tools</h3>
-<div class="grid">
-  <article class="card-v3">
-    <div class="card-glow"></div>
-    <div class="card-head">
-      <h4 class="card-title">Poll-Share</h4>
-      <div class="card-tags">
-        <span class="tag">Data Viz</span><span class="tag">Web</span><span class="tag">Interactive</span>
-      </div>
-    </div>
-    <div class="card-body">
-      <p>
-        Broadcast-friendly poll share mixer: interactive sliders constrained to 100%, designed for clean on-screen use and fast discussion.
-        <em>Built and shipped same-day.</em>
-      </p>
+                <% if (Array.isArray(app.tags) && app.tags.length) { %>
+                  <div class="card-tags">
+                    <% app.tags.forEach((t) => { %>
+                      <span class="tag"><%= esc(t) %></span>
+                    <% }) %>
+                  </div>
+                <% } %>
+              </div>
 
-      <ul class="kpi-list">
-        <li class="kpi"><span class="kpi-value">100%</span><span class="kpi-label">Hard Constraint</span></li>
-        <li class="kpi"><span class="kpi-value">Mobile</span><span class="kpi-label">First UI</span></li>
-        <li class="kpi"><span class="kpi-value">Live</span><span class="kpi-label">Netlify Deploy</span></li>
-      </ul>
+              <div class="card-body">
+                <% if (app.description) { %>
+                  <p>
+                    <%= esc(app.description) %>
+                    <% if (app.emphasis) { %>
+                      <em> <%= esc(app.emphasis) %></em>
+                    <% } %>
+                  </p>
+                <% } %>
 
-      <p>
-        <a class="store-link" href="https://the-national-telegraph-poll-share.netlify.app/" target="_blank" rel="noopener">
-          View Poll-Share Live
-        </a>
-      </p>
-    </div>
-  </article>
-</div>
+                <% if (Array.isArray(app.kpis) && app.kpis.length) { %>
+                  <ul class="kpi-list">
+                    <% app.kpis.forEach((k) => { %>
+                      <li class="kpi">
+                        <span class="kpi-value"><%= esc(k.value) %></span>
+                        <span class="kpi-label"><%= esc(k.label) %></span>
+                      </li>
+                    <% }) %>
+                  </ul>
+                <% } %>
 
+                <% if (app.linkUrl) { %>
+                  <p>
+                    <a class="store-link" href="<%= esc(app.linkUrl) %>" target="_blank" rel="noopener">
+                      <%= esc(app.linkText || "View") %>
+                    </a>
+                  </p>
+                <% } %>
+              </div>
+            </article>
 
-      <!-- Web3 & Blockchain -->
-      <h3>Web3 &amp; Blockchain</h3>
-      <div class="grid">
-        <article class="card-v3">
-          <div class="card-glow"></div>
-          <div class="card-head">
-            <h4 class="card-title">ERC-4337 Smart Wallet</h4>
-            <div class="card-tags"><span class="tag">ERC-4337</span><span class="tag">Solidity</span><span class="tag">Ethers.js</span></div>
-          </div>
-          <div class="card-body">
-            <p>Custom EntryPoint, modular validation, account abstraction (Sepolia).</p>
-            <ul class="kpi-list">
-              <li class="kpi"><span class="kpi-value">Sepolia</span><span class="kpi-label">Network</span></li>
-              <li class="kpi"><span class="kpi-value">Custom</span><span class="kpi-label">EntryPoint</span></li>
-            </ul>
-          </div>
-        </article>
+          <% }) %>
+        </div>
 
-        <article class="card-v3">
-          <div class="card-glow"></div>
-          <div class="card-head">
-            <h4 class="card-title">Universal Wallet</h4>
-            <div class="card-tags"><span class="tag">Wallet</span><span class="tag">React</span><span class="tag">Solidity</span></div>
-          </div>
-          <div class="card-body">
-            <p>ERC-20/721 compatible wallet; account abstraction; React dApp UI.</p>
-            <ul class="kpi-list">
-              <li class="kpi"><span class="kpi-value">AA</span><span class="kpi-label">Flow</span></li>
-              <li class="kpi"><span class="kpi-value">ERC-20/721</span><span class="kpi-label">Tokens</span></li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="card-v3">
-          <div class="card-glow"></div>
-          <div class="card-head">
-            <h4 class="card-title">DeFi Staking dApp</h4>
-            <div class="card-tags"><span class="tag">DeFi</span><span class="tag">Hardhat</span></div>
-          </div>
-          <div class="card-body">
-            <p>On-chain rewards, dashboards, analytics (Hardhat + React).</p>
-            <ul class="kpi-list">
-              <li class="kpi"><span class="kpi-value">Rewards</span><span class="kpi-label">On-Chain</span></li>
-              <li class="kpi"><span class="kpi-value">Dash</span><span class="kpi-label">Analytics</span></li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="card-v3">
-          <div class="card-glow"></div>
-          <div class="card-head">
-            <h4 class="card-title">DeFi Voting dApp</h4>
-            <div class="card-tags"><span class="tag">Governance</span><span class="tag">Smart Contracts</span></div>
-          </div>
-          <div class="card-body">
-            <p>Tamper-proof governance with gated participation and audit trail.</p>
-            <ul class="kpi-list">
-              <li class="kpi"><span class="kpi-value">Gov</span><span class="kpi-label">Voting</span></li>
-              <li class="kpi"><span class="kpi-value">Audit</span><span class="kpi-label">Trail</span></li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="card-v3">
-          <div class="card-glow"></div>
-          <div class="card-head">
-            <h4 class="card-title">NFT Minting Platform</h4>
-            <div class="card-tags"><span class="tag">NFT</span><span class="tag">IPFS</span></div>
-          </div>
-          <div class="card-body">
-            <p>Mint/manage NFTs with IPFS storage and OpenSea-compatible metadata.</p>
-            <ul class="kpi-list">
-              <li class="kpi"><span class="kpi-value">IPFS</span><span class="kpi-label">Storage</span></li>
-              <li class="kpi"><span class="kpi-value">Metadata</span><span class="kpi-label">OpenSea</span></li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="card-v3">
-          <div class="card-glow"></div>
-          <div class="card-head">
-            <h4 class="card-title">Frontend-Contract Patterns</h4>
-            <div class="card-tags"><span class="tag">Patterns</span><span class="tag">Ethers.js</span></div>
-          </div>
-          <div class="card-body">
-            <p>React ↔ Solidity integration patterns; security-first UX flows.</p>
-            <ul class="kpi-list">
-              <li class="kpi"><span class="kpi-value">Sec-First</span><span class="kpi-label">UX</span></li>
-              <li class="kpi"><span class="kpi-value">Ethers</span><span class="kpi-label">Integration</span></li>
-            </ul>
-          </div>
-        </article>
-      </div>
-
-      <!-- Experimental & Explorations -->
-      <h3>Experimental &amp; Explorations</h3>
-      <div class="grid">
-        <article class="card-v3">
-          <div class="card-glow"></div>
-          <div class="card-head">
-            <h4 class="card-title">Project Snowman</h4>
-            <div class="card-tags"><span class="tag">IoT</span><span class="tag">Python</span><span class="tag">Env</span></div>
-          </div>
-          <div class="card-body">
-            <p>IoT + predictive Python models + live telemetry and environmental impact logging.</p>
-            <ul class="kpi-list">
-              <li class="kpi"><span class="kpi-value">TRL-5→6</span><span class="kpi-label">Stage</span></li>
-              <li class="kpi"><span class="kpi-value">ESP32-S3</span><span class="kpi-label">Board</span></li>
-              <li class="kpi"><span class="kpi-value">x5</span><span class="kpi-label">DS18B20 Sensors</span></li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="card-v3">
-          <div class="card-glow"></div>
-          <div class="card-head">
-            <h4 class="card-title">The Real Mystery</h4>
-            <div class="card-tags"><span class="tag">Content</span><span class="tag">Web</span></div>
-          </div>
-          <div class="card-body">
-            <p>Tarot/astrology + counseling content; celestial timing.</p>
-            <ul class="kpi-list">
-              <li class="kpi"><span class="kpi-value">Content</span><span class="kpi-label">Engine</span></li>
-              <li class="kpi"><span class="kpi-value">UX</span><span class="kpi-label">Flows</span></li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="card-v3">
-          <div class="card-glow"></div>
-          <div class="card-head">
-            <h4 class="card-title">Streamin Of You</h4>
-            <div class="card-tags"><span class="tag">Streaming</span><span class="tag">Web</span></div>
-          </div>
-          <div class="card-body">
-            <p>Curated live-viewing service builder with playlists and rooms.</p>
-            <ul class="kpi-list">
-              <li class="kpi"><span class="kpi-value">Playlists</span><span class="kpi-label">Curation</span></li>
-              <li class="kpi"><span class="kpi-value">Rooms</span><span class="kpi-label">Live</span></li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="card-v3">
-          <div class="card-glow"></div>
-          <div class="card-head">
-            <h4 class="card-title">Be Brave to Breathe</h4>
-            <div class="card-tags"><span class="tag">Env</span><span class="tag">Data</span></div>
-          </div>
-          <div class="card-body">
-            <p>Atmospheric info app beyond weather; AQ, patterns, guidance.</p>
-            <ul class="kpi-list">
-              <li class="kpi"><span class="kpi-value">AQ</span><span class="kpi-label">Signals</span></li>
-              <li class="kpi"><span class="kpi-value">Guides</span><span class="kpi-label">Patterns</span></li>
-            </ul>
-          </div>
-        </article>
-      </div>
+      <% }) %>
     </section>
+
   </main>
 
   <!-- =================== FOOTER =================== -->

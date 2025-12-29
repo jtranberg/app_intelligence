@@ -1,0 +1,29 @@
+.card-media {
+  width: 100%;
+  height: 15rem; /* controls card image height */
+  overflow: hidden;
+  border-radius: 12px;
+  margin-bottom: 0.75rem;
+  background: radial-gradient(
+    circle at top,
+    rgba(255,255,255,0.06),
+    transparent 70%
+  );
+}
+
+/* lock image behavior */
+.card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ===== App Card Media: keep screenshots inside the card ===== */
+
+.card-v3{
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;        /* critical: clips the image to the card */
+}
+
