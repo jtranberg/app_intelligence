@@ -227,7 +227,7 @@ module.exports = [
     { value: "Timers", label: "Built-In" },
     { value: "Mobile", label: "First" },
   ],
-  linkUrl: "https://the-11-minute-ticket.com/",
+  linkUrl: "https://the11minuteticket.com/",
   linkText: "",
   image: "/the-11-minute-ticket.png",
 },
