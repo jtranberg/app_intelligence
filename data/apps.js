@@ -1,5 +1,5 @@
 // data/apps.js
-module.exports = [
+const apps = [
   // Healthcare & Diagnostics
   {
     id: "dr-epidermis",
@@ -216,7 +216,7 @@ module.exports = [
   {
   id: "the-11-minute-ticket",
   title: "The 11-Minute Ticket",
-  category: "youtube app connector",
+  category: "Youtube App Connector",
   tags: ["Cooking", "Content", "Timers"],
   description:
     "A fast, no-nonsense cooking site built around the idea that great food doesn’t need to take all night — clear steps, smart timers, and real meals.",
@@ -326,7 +326,7 @@ module.exports = [
   },
 
   {
-    id: "agent screen shot",
+    id: "agent-screenshot",
     title: "Agent Screen Shot",
     category: "SaaS & Productivity",
     tags: ["Automation", "Web"],
@@ -336,7 +336,7 @@ module.exports = [
       { value: "Templated", label: "Outputs" },
       { value: "Repeatable", label: "Flows" },
     ],
-    linkUrl: "https://agent-screenshot.netlify.app//",
+    linkUrl: "https://agent-screenshot.netlify.app/",
     image: "/screen-grabber.png",
   },
 
@@ -425,4 +425,118 @@ module.exports = [
     
     image: "/project-snowman.png",
   },
+  {
+  id: "resume-hub",
+  title: "Resume Hub (ComeWorkForMe)",
+  category: "Brand & Web",
+  tags: ["Recruiting", "Portfolio", "UX"],
+  description:
+    "A clean hiring-ready hub that centralizes resumes, role-specific versions, and key links — built to make reviewing and sharing fast.",
+  emphasis:
+    "Designed to reduce friction for recruiters and keep everything accessible from one professional landing page.",
+  kpis: [
+    { value: "Centralized", label: "Resumes" },
+    { value: "Fast", label: "Sharing" },
+    { value: "Live", label: "Deployed" },
+  ],
+  linkUrl: "https://www.comeworkforme.com/",
+  linkText: "",
+  image: "/cm4m.png",
+},
+{
+  id: "capitals-fundraising",
+  title: "Capitals Fundraising",
+  category: "Brand & Web",
+  tags: ["Fundraising", "Ads", "Community"],
+  description:
+    "A club-focused advertising and donation portal to help supporters contribute and engage with campaigns.",
+  emphasis:
+    "Designed to streamline contributions and communicate campaign value clearly to supporters.",
+  kpis: [
+    { value: "Campaigns", label: "Engaged" },
+    { value: "Donations", label: "Collected" },
+    { value: "Live", label: "Deployed" },
+  ],
+  linkUrl: "https://capitals-fund-raising.netlify.app/",
+  linkText: "",
+  image: "/fundraising.png",
+},
+{
+  id: "jay-tranberg-portfolio",
+  title: "Jay Tranberg Portfolio",
+  category: "Brand & Web",
+  tags: ["Portfolio", "Showcase", "Personal"],
+  description:
+    "A centralized portfolio and personal hub showcasing projects, philosophy, and professional story.",
+  emphasis:
+    "Built to highlight work across domains — from SaaS and Web3 to experimental tools and creative apps.",
+  kpis: [
+    { value: "React", label: "Frontend" },
+    { value: "Netlify", label: "Hosting" },
+    { value: "All Projects", label: "Showcase" },
+  ],
+  linkUrl: "https://jay-tranberg-portfolio-25.netlify.app/",
+  linkText: "",
+  image: "/portfolio.png",
+},
+
+{
+  id: "jaytranberg-com",
+  title: "JayTranberg.com",
+  category: "Brand & Web",
+  tags: ["Personal Brand", "Hub", "Showcase"],
+  description:
+    "Primary personal domain and professional hub — a single place to discover projects, writing, and contact pathways.",
+  emphasis:
+    "Built as the home base for everything I ship: products, experiments, and client-ready demos.",
+  kpis: [
+    { value: "Primary", label: "Domain" },
+    { value: "Hub", label: "Navigation" },
+    { value: "Live", label: "Deployed" },
+  ],
+  linkUrl: "https://www.jaytranberg.com/",
+  linkText: "",
+  image: "/founder.png",
+},
+{
+  id: "tranberg-innovations",
+  title: "Tranberg Innovations",
+  category: "Brand & Web",
+  tags: ["CleanTech", "IoT", "Innovation"],
+  description:
+    "The parent innovation studio behind Project Snowman and applied clean-tech, IoT, and systems-focused software initiatives.",
+  emphasis:
+    "Focused on building practical, retrofit-friendly technologies and real-world systems that survive outside the lab.",
+  kpis: [
+    { value: "CleanTech", label: "Focus" },
+    { value: "IoT", label: "Systems" },
+    { value: "Live", label: "Company Site" },
+  ],
+  linkUrl: "https://www.tranberginnovations.com/",
+  linkText: "",
+  image: "/tranberg-innovations.png",
+},
+
+
+
+
 ];
+
+
+
+
+module.exports = apps
+  .slice() // safety: avoid mutating original
+  .sort((a, b) => {
+    // 1️⃣ Featured first
+    if (!!a.featured !== !!b.featured) {
+      return a.featured ? -1 : 1;
+    }
+
+    // 2️⃣ Category A–Z
+    const catCompare = a.category.localeCompare(b.category);
+    if (catCompare !== 0) return catCompare;
+
+    // 3️⃣ Title A–Z
+    return a.title.localeCompare(b.title);
+  });

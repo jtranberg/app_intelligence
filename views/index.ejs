@@ -4,31 +4,87 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <title>App Intelligence | Build Smart SaaS with AI</title>
-  <meta name="description" content="App Intelligence helps you turn ideas into scalable SaaS products using AI. From diagnostics to logistics, music tools to Web3 wallets — we build what matters." />
-  <meta name="keywords" content="SaaS builder, AI apps, software agency, App Intelligence, Dr. Epidermis, Covercraft, Color Mixer Pro, In and Out App, Stay Safe, Speak4Me, Historically Accurate" />
+  <!-- Primary SEO -->
+  <title>App Intelligence | AI SaaS Development Studio (Canada) | Web, Mobile, Microservices</title>
+  <meta
+    name="description"
+    content="App Intelligence is an AI-first development studio in Canada building SaaS, web apps, mobile apps, and microservices. Explore real shipped products: Dr. Epidermis, Covercraft, Color Mixer Pro, and more."
+  />
+  <link rel="canonical" href="https://appintelligence.ca/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+
+  <!-- (Optional) Keywords: not critical anymore, but harmless -->
+  <meta
+    name="keywords"
+    content="AI SaaS development, software studio Canada, web app development, mobile app development, microservices, App Intelligence, Dr. Epidermis, Covercraft, Color Mixer Pro, In and Out App, portfolio, MVP builder"
+  />
   <meta name="author" content="App Intelligence" />
 
+  <!-- Performance: fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&family=Inter:wght@400;600;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Favicons -->
+  <link rel="icon" href="/favicon.ico?v=2" type="image/x-icon" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta name="theme-color" content="#0b0f1a" />
+
   <!-- Open Graph -->
-  <meta property="og:title" content="App Intelligence" />
-  <meta property="og:description" content="We turn your ideas into intelligent software. Build your next SaaS with AI-driven clarity and speed." />
+  <meta property="og:site_name" content="App Intelligence" />
+  <meta property="og:title" content="App Intelligence | AI-First SaaS & App Development" />
+  <meta
+    property="og:description"
+    content="We build real, shipped products: SaaS, web, mobile, and microservices — powered by AI where it helps. Explore our flagship apps and live demos."
+  />
   <meta property="og:image" content="https://appintelligence.ca/App_Intelligence.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="App Intelligence logo and branding" />
   <meta property="og:url" content="https://appintelligence.ca/" />
   <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_CA" />
 
-  <!-- Twitter Card -->
+  <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="App Intelligence" />
-  <meta name="twitter:description" content="SaaS powered by AI. Discover what you can build with App Intelligence." />
+  <meta name="twitter:title" content="App Intelligence | Build Smart SaaS with AI" />
+  <meta
+    name="twitter:description"
+    content="AI-first studio building SaaS, web apps, mobile apps, and microservices. See live demos and flagship products."
+  />
   <meta name="twitter:image" content="https://appintelligence.ca/App_Intelligence.png" />
+  <meta name="twitter:image:alt" content="App Intelligence logo and branding" />
 
-  <!-- Fonts & CSS -->
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <!-- Styles -->
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="/styles/styles.css" />
 
-  <link rel="icon" href="/favicon.ico?v=2" type="image/x-icon">
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "App Intelligence",
+    "url": "https://appintelligence.ca/",
+    "logo": "https://appintelligence.ca/App_Intelligence.png",
+    "description": "AI-first development studio building SaaS, web apps, mobile apps, and microservices.",
+    "areaServed": "CA",
+    "founder": {
+      "@type": "Person",
+      "name": "Jay Tranberg",
+      "url": "https://www.jaytranberg.com/"
+    },
+    "sameAs": [
+      "https://www.jaytranberg.com/",
+      "https://www.tranberginnovations.com/"
+    ]
+  }
+  </script>
 </head>
+
 
 <body>
 
@@ -128,8 +184,75 @@
                 </div>
               <% } %>
 
-              <div class="card-head">
-                <h4 class="card-title"><%= esc(app.title) %></h4>
+             <div class="card-head">
+  <h4 class="card-title"><%= esc(app.title) %></h4>
+
+  <%
+    // ===== Badge helpers =====
+    const catKey = esc(app.category || "");
+    const isFeatured = !!app.featured;
+
+    // "Live" signal: any KPI value that includes Live OR a linkUrl exists (optional)
+    const isLive =
+      (Array.isArray(app.kpis) && app.kpis.some(k => (k?.value || "").toString().toLowerCase().includes("live")))
+      || !!app.linkUrl;
+
+    // "In Progress" signal: KPI label/value contains "in progress" or "planned"
+    const isInProgress =
+      Array.isArray(app.kpis) && app.kpis.some(k => {
+        const v = ((k?.value || "") + " " + (k?.label || "")).toLowerCase();
+        return v.includes("in progress") || v.includes("planned") || v.includes("ongoing");
+      });
+
+    // Optional: "AI" signal if tag includes AI/GenAI/TensorFlow/etc
+    const isAI =
+      Array.isArray(app.tags) && app.tags.some(t => {
+        const x = (t || "").toLowerCase();
+        return x.includes("ai") || x.includes("genai") || x.includes("tensorflow") || x.includes("llm");
+      });
+
+    // Category → style key (CSS classes)
+    const categoryClassMap = {
+      "Healthcare & Diagnostics": "badge-health",
+      "Creative & Media": "badge-creative",
+      "SaaS & Productivity": "badge-saas",
+      "Web3 & Blockchain": "badge-web3",
+      "Civic & Public Interest Tools": "badge-civic",
+      "Experimental & Explorations": "badge-experimental",
+      "Brand & Web": "badge-brand",
+      "Public Safety & Travel": "badge-safety",
+      "Data & Analytics": "badge-data",
+      "Media & Community": "badge-community",
+      "Youtube App Connector": "badge-media",
+      "youtube app connector": "badge-media",
+    };
+
+    const catClass = categoryClassMap[catKey] || "badge-default";
+  %>
+
+  <div class="badge-row" aria-label="App badges">
+    <span class="badge badge-category <%= catClass %>">
+      <span class="badge-dot"></span>
+      <%= catKey || "Uncategorized" %>
+    </span>
+
+    <% if (isFeatured) { %>
+      <span class="badge badge-featured">★ Featured</span>
+    <% } %>
+
+    <% if (isLive) { %>
+      <span class="badge badge-live">● Live</span>
+    <% } %>
+
+    <% if (isInProgress) { %>
+      <span class="badge badge-wip">⧗ In Progress</span>
+    <% } %>
+
+    <% if (isAI) { %>
+      <span class="badge badge-ai">AI</span>
+    <% } %>
+  </div>
+
 
                 <% if (Array.isArray(app.tags) && app.tags.length) { %>
                   <div class="card-tags">
