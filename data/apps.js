@@ -8,8 +8,7 @@ module.exports = [
     tags: ["AI", "TensorFlow", "Microservices"],
     description:
       "AI skin diagnosis (triage + 8-class), treatment guidance, and geolocated clinic/doctor suggestions.",
-    emphasis:
-      "Microservices prediction backend with dynamic model loading.",
+    emphasis: "Microservices prediction backend with dynamic model loading.",
     kpis: [
       { value: "3+8 cls", label: "Triage + Specialist" },
       { value: "80.2%", label: "Val. Accuracy (8-cls)" },
@@ -20,9 +19,6 @@ module.exports = [
     image: "/dr-epidermis.png",
     featured: true,
   },
-
- 
-
 
   // Creative & Media
   {
@@ -50,7 +46,8 @@ module.exports = [
       { value: "Live", label: "Google Play" },
       { value: "RN/Expo", label: "Stack" },
     ],
-    linkUrl: "https://play.google.com/store/apps/details?id=com.jaytranberg.soundscapeschill",
+    linkUrl:
+      "https://play.google.com/store/apps/details?id=com.jaytranberg.soundscapeschill",
     linkText: "Get it on Google Play",
     image: "/soundscapes.png",
   },
@@ -60,7 +57,8 @@ module.exports = [
     title: "Historically Accurate",
     category: "Creative & Media",
     tags: ["Images", "GenAI"],
-    description: "Photoreal historical imagery with advanced prompting and post-processing (FAL AI).",
+    description:
+      "Photoreal historical imagery with advanced prompting and post-processing (FAL AI).",
     kpis: [
       { value: "FAL", label: "Gen Engine" },
       { value: "Auto", label: "Upscale Pass" },
@@ -73,7 +71,8 @@ module.exports = [
     title: "Tour de Force (JamBand)",
     category: "Creative & Media",
     tags: ["Realtime", "Media"],
-    description: "Realtime collab & streaming for live performance; Web3 ticketing/collectibles planned.",
+    description:
+      "Realtime collab & streaming for live performance; Web3 ticketing/collectibles planned.",
     kpis: [
       { value: "RTC", label: "Collab" },
       { value: "Web3", label: "Tickets (Planned)" },
@@ -86,7 +85,8 @@ module.exports = [
     title: "The Interviewer",
     category: "Creative & Media",
     tags: ["AI", "Hiring"],
-    description: "Scripted AI interviewer that runs consistent, bias-aware hiring flows.",
+    description:
+      "Scripted AI interviewer that runs consistent, bias-aware hiring flows.",
     kpis: [
       { value: "Scripted", label: "Sequence" },
       { value: "Bias-Guard", label: "Controls" },
@@ -94,38 +94,101 @@ module.exports = [
     image: "/the-interviewer.png",
   },
 
+  {
+  id: "the-real-mystery",
+  title: "The Real Mystery",
+  category: "Media & Community",
+  tags: ["Poll Share", "Interactive", "Web"],
+  description:
+    "Interactive Canadian poll-share mixer built for clean on-screen visuals and real discussion.",
+  kpis: [
+    { value: "Live", label: "Deployed" },
+    { value: "100%", label: "Hard-Constrained" },
+  ],
+  image: "/the-real-mystery.png",
+},
+// {
+//   id: "app-intelligence-site",
+//   title: "App Intelligence Website",
+//   category: "Brand & Web",
+//   tags: ["Landing", "Portfolio", "Conversion"],
+//   description:
+//     "Agency-style site for showcasing products, capabilities, and inbound leads for custom builds.",
+//   kpis: [
+//     { value: "React", label: "Frontend" },
+//     { value: "Netlify", label: "Hosting" },
+//   ],
+//   image: "/app-intelligence.png",
+// },
+// {
+//   id: "contact-hub",
+//   title: "Contact Hub",
+//   category: "Brand & Web",
+//   tags: ["Contact", "Leads", "Forms"],
+//   description:
+//     "Clean contact experience with inquiry routing, validation, and a simple lead capture flow.",
+//   kpis: [
+//     { value: "Forms", label: "Lead Capture" },
+//     { value: "Clean", label: "UX" },
+//   ],
+//   image: "/contact-hub.png",
+// },
+
+
+
   // SaaS & Productivity
   {
     id: "color-mixer-pro",
     title: "Color Mixer Pro",
     category: "SaaS & Productivity",
     tags: ["SaaS", "Stripe", "Design"],
-    description: "AI palette SaaS with Stripe subscriptions, exportable branding kits, and team sharing.",
+    description:
+      "AI palette SaaS with Stripe subscriptions, exportable branding kits, and team sharing.",
     kpis: [
       { value: "Live", label: "Status" },
       { value: "Stripe", label: "Billing" },
     ],
     image: "/color-mixer-pro.png",
   },
- {
-  id: "technician",
-  title: "Technician",
-  category: "SaaS & Productivity",
-  tags: ["SaaS", "Dashboards", "Workflows"],
-  description:
-    "Gamified client-retention platform for automotive service businesses: role-based dashboards for techs, advisors, admins, and customers.",
-  emphasis:
-    "Designed to reduce friction, improve follow-through, and make service workflows measurable.",
-  kpis: [
-    { value: "4 Roles", label: "Dashboards" },
-    { value: "QR", label: "Fast Check-In" },
-    { value: "Metrics", label: "Retention Signals" },
-  ],
-  linkUrl: "", 
-  linkText: "", 
-  image: "/technician.png",
-  featured: true,
-},
+  {
+    id: "technician",
+    title: "Technician",
+    category: "SaaS & Productivity",
+    tags: ["SaaS", "Dashboards", "Workflows"],
+    description:
+      "Gamified client-retention platform for automotive service businesses: role-based dashboards for techs, advisors, admins, and customers.",
+    emphasis:
+      "Designed to reduce friction, improve follow-through, and make service workflows measurable.",
+    kpis: [
+      { value: "4 Roles", label: "Dashboards" },
+      { value: "QR", label: "Fast Check-In" },
+      { value: "Metrics", label: "Retention Signals" },
+    ],
+    linkUrl: "",
+    linkText: "",
+    image: "/technician.png",
+    featured: true,
+  },
+  {
+    id: "vidocq",
+    title: "Vidocq",
+    category: "SaaS & Productivity",
+    tags: ["Failure Analysis", "AI", "Testing", "Systems"],
+    description:
+      "Failure-first analysis platform for testing software, APIs, and AI systems by intentionally provoking edge cases, timing faults, and misuse.",
+    emphasis:
+      "Designed to surface failure modes before users do — stress, break, investigate, learn.",
+    kpis: [
+      { value: "Fail-First", label: "Methodology" },
+      { value: "Edge-Cases", label: "Focus" },
+      { value: "Signals", label: "Diagnostics" },
+    ],
+    linkUrl: "",
+    linkText: "",
+    image: "/vidocq.png",
+    featured: true,
+  },
+
   {
     id: "in-and-out-app",
     title: "The In and Out App",
@@ -146,7 +209,8 @@ module.exports = [
     title: "Travel Checklist Plus",
     category: "SaaS & Productivity",
     tags: ["PWA", "Mobile"],
-    description: "Smart packing lists, reminders, and offline-first storage — Google Play closed testing.",
+    description:
+      "Smart packing lists, reminders, and offline-first storage — Google Play closed testing.",
     kpis: [
       { value: "Closed", label: "Play Testing" },
       { value: "Offline", label: "Storage" },
@@ -154,25 +218,26 @@ module.exports = [
     image: "/travel-checklist.png",
   },
 
-//   {
-//     id: "wall-st-portal",
-//     title: "Wall ST. Portal",
-//     category: "SaaS & Productivity",
-//     tags: ["SaaS", "Docs", "Microservices"],
-//     description: "Property management suite: tenant portals, secure document center, mailroom, admin dashboards.",
-//     kpis: [
-//       { value: "Multi-App", label: "Suite" },
-//       { value: "Docs", label: "Center" },
-//     ],
-//     image: "/wall-st.png",
-//   },
+  //   {
+  //     id: "wall-st-portal",
+  //     title: "Wall ST. Portal",
+  //     category: "SaaS & Productivity",
+  //     tags: ["SaaS", "Docs", "Microservices"],
+  //     description: "Property management suite: tenant portals, secure document center, mailroom, admin dashboards.",
+  //     kpis: [
+  //       { value: "Multi-App", label: "Suite" },
+  //       { value: "Docs", label: "Center" },
+  //     ],
+  //     image: "/wall-st.png",
+  //   },
 
   {
     id: "tenant-portal",
     title: "Tenant Portal",
     category: "SaaS & Productivity",
     tags: ["Docs", "Web"],
-    description: "Share paperwork and communications with tenants (integrates with Wall ST. Portal).",
+    description:
+      "Share paperwork and communications with tenants (integrates with Wall ST. Portal).",
     kpis: [
       { value: "Linked", label: "Wall ST." },
       { value: "Secure", label: "Exchange" },
@@ -185,7 +250,8 @@ module.exports = [
     title: "Detective Screen Grabber",
     category: "SaaS & Productivity",
     tags: ["Automation", "Web"],
-    description: "Screenshot → template builder for content and ads; repeatable capture and layouts.",
+    description:
+      "Screenshot → template builder for content and ads; repeatable capture and layouts.",
     kpis: [
       { value: "Templated", label: "Outputs" },
       { value: "Repeatable", label: "Flows" },
@@ -218,7 +284,8 @@ module.exports = [
     title: "ERC-4337 Smart Wallet",
     category: "Web3 & Blockchain",
     tags: ["ERC-4337", "Solidity", "Ethers.js"],
-    description: "Custom EntryPoint, modular validation, account abstraction (Sepolia).",
+    description:
+      "Custom EntryPoint, modular validation, account abstraction (Sepolia).",
     kpis: [
       { value: "Sepolia", label: "Network" },
       { value: "Custom", label: "EntryPoint" },
@@ -231,7 +298,8 @@ module.exports = [
     title: "Universal Wallet",
     category: "Web3 & Blockchain",
     tags: ["Wallet", "React", "Solidity"],
-    description: "ERC-20/721 compatible wallet; account abstraction; React dApp UI.",
+    description:
+      "ERC-20/721 compatible wallet; account abstraction; React dApp UI.",
     kpis: [
       { value: "AA", label: "Flow" },
       { value: "ERC-20/721", label: "Tokens" },
@@ -245,7 +313,8 @@ module.exports = [
     title: "Project Snowman",
     category: "Experimental & Explorations",
     tags: ["IoT", "Python", "Env"],
-    description: "IoT + predictive Python models + live telemetry and environmental impact logging.",
+    description:
+      "IoT + predictive Python models + live telemetry and environmental impact logging.",
     kpis: [
       { value: "TRL-5→6", label: "Stage" },
       { value: "ESP32-S3", label: "Board" },
