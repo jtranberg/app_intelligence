@@ -14,7 +14,7 @@ module.exports = [
       { value: "80.2%", label: "Val. Accuracy (8-cls)" },
       { value: "Top-3", label: "Prediction Breakdown" },
     ],
-    linkUrl: "",
+    linkUrl: "https://drepidermis.com/",
     linkText: "",
     image: "/dr-epidermis.png",
     featured: true,
@@ -33,6 +33,7 @@ module.exports = [
       { value: "FAL+DeepAI", label: "Image/Upscale" },
       { value: "T2V", label: "Task Pipeline" },
     ],
+    linkUrl: "https://covercraftspa.netlify.app/",
     image: "/covercraft.png",
   },
 
@@ -63,6 +64,7 @@ module.exports = [
       { value: "FAL", label: "Gen Engine" },
       { value: "Auto", label: "Upscale Pass" },
     ],
+    linkUrl: "https://historically-accurate.netlify.app/",
     image: "/historically-accurate.png",
   },
 
@@ -72,11 +74,12 @@ module.exports = [
     category: "Creative & Media",
     tags: ["Realtime", "Media"],
     description:
-      "Realtime collab & streaming for live performance; Web3 ticketing/collectibles planned.",
+      "Realtime collab & streaming for live performance; Web3 ticketing/collectibles planned. Ongoing project to be reased in 2026",
     kpis: [
       { value: "RTC", label: "Collab" },
       { value: "Web3", label: "Tickets (Planned)" },
     ],
+    linkUrl: "https://jam-band.netlify.app/",
     image: "/tour-de-force.png",
   },
 
@@ -105,6 +108,8 @@ module.exports = [
     { value: "Live", label: "Deployed" },
     { value: "100%", label: "Hard-Constrained" },
   ],
+   linkUrl:
+      "https://www.therealmystery.net/",
   image: "/the-real-mystery.png",
 },
 // {
@@ -120,19 +125,20 @@ module.exports = [
 //   ],
 //   image: "/app-intelligence.png",
 // },
-// {
-//   id: "contact-hub",
-//   title: "Contact Hub",
-//   category: "Brand & Web",
-//   tags: ["Contact", "Leads", "Forms"],
-//   description:
-//     "Clean contact experience with inquiry routing, validation, and a simple lead capture flow.",
-//   kpis: [
-//     { value: "Forms", label: "Lead Capture" },
-//     { value: "Clean", label: "UX" },
-//   ],
-//   image: "/contact-hub.png",
-// },
+{
+  id: "contact-hub",
+  title: "Contact Hub",
+  category: "Brand & Web",
+  tags: ["Contact", "Leads", "Forms"],
+  description:
+    "Clean contact experience with inquiry routing, validation, and a simple lead capture flow.",
+  kpis: [
+    { value: "Forms", label: "Lead Capture" },
+    { value: "Clean", label: "UX" },
+  ],
+  linkUrl: "https://mailroom-portal.netlify.app/",
+  image: "/contact-hub.png",
+},
 
 
 
@@ -143,13 +149,51 @@ module.exports = [
     category: "SaaS & Productivity",
     tags: ["SaaS", "Stripe", "Design"],
     description:
-      "AI palette SaaS with Stripe subscriptions, exportable branding kits, and team sharing.",
+      "AI palette SaaS with Stripe subscriptions, exportable branding kits, and team sharing. Launching as a SaaS in 2026",
     kpis: [
       { value: "Live", label: "Status" },
       { value: "Stripe", label: "Billing" },
     ],
     image: "/color-mixer-pro.png",
   },
+  {
+  id: "blockchain-voting-dapp",
+  title: "Blockchain Voting DApp",
+  category: "Web3 & Blockchain",
+  tags: ["Voting", "Smart Contracts", "DApp"],
+  description:
+    "A decentralized voting application demonstrating how blockchain can be used to record votes transparently and immutably.",
+  emphasis:
+    "Built as an educational and technical exploration of trust, verification, and on-chain state — not a production election system.",
+  kpis: [
+    { value: "On-Chain", label: "Votes" },
+    { value: "Immutable", label: "Records" },
+    { value: "Live", label: "Demo" },
+  ],
+  linkUrl: "https://voting-dapp.netlify.app/",
+  linkText: "",
+  image: "/voting-dapp.png",
+},
+
+  {
+  id: "frontend-contract",
+  title: "Frontend Contract",
+  category: "Web3 & Blockchain",
+  tags: ["Smart Contracts", "Web3", "Frontend"],
+  description:
+    "A frontend interface for interacting with smart contracts, focusing on clarity, safety, and predictable user flows.",
+  emphasis:
+    "Designed to make contract interactions understandable and reduce user error at the UI layer.",
+  kpis: [
+    { value: "Web3", label: "Integration" },
+    { value: "UI", label: "Safety Focus" },
+    { value: "Live", label: "Deployed" },
+  ],
+  linkUrl: "https://frontend-contract.netlify.app/",
+  linkText: "",
+  image: "/front-end-contract.png",
+},
+
   {
     id: "technician",
     title: "Technician",
@@ -164,11 +208,30 @@ module.exports = [
       { value: "QR", label: "Fast Check-In" },
       { value: "Metrics", label: "Retention Signals" },
     ],
-    linkUrl: "",
+    linkUrl: "https://the-technician.netlify.app/",
     linkText: "",
     image: "/technician.png",
     featured: true,
   },
+  {
+  id: "the-11-minute-ticket",
+  title: "The 11-Minute Ticket",
+  category: "youtube app connector",
+  tags: ["Cooking", "Content", "Timers"],
+  description:
+    "A fast, no-nonsense cooking site built around the idea that great food doesn’t need to take all night — clear steps, smart timers, and real meals.",
+  emphasis:
+    "Designed for busy people who want reliable results without overthinking recipes.",
+  kpis: [
+    { value: "Fast", label: "Workflow" },
+    { value: "Timers", label: "Built-In" },
+    { value: "Mobile", label: "First" },
+  ],
+  linkUrl: "https://the-11-minute-ticket.com/",
+  linkText: "",
+  image: "/the-11-minute-ticket.png",
+},
+
   {
     id: "vidocq",
     title: "Vidocq",
@@ -215,8 +278,24 @@ module.exports = [
       { value: "Closed", label: "Play Testing" },
       { value: "Offline", label: "Storage" },
     ],
+    linkUrl:"https://mobile-travel-list.netlify.app/",
     image: "/travel-checklist.png",
   },
+  {
+  id: "safe-spaces",
+  title: "Safe Spaces",
+  category: "Public Safety & Travel",
+  tags: ["Safety", "Travel", "Community"],
+  description:
+    "A community-focused web app to help travelers identify safer areas while traveling — designed with women in mind, but useful for anyone navigating unfamiliar places.",
+  kpis: [
+    { value: "Community", label: "Driven" },
+    { value: "Live", label: "Deployed" },
+  ],
+  linkUrl: "https://my-safe-places.netlify.app/",
+  image: "/safe-places.png",
+},
+
 
   //   {
   //     id: "wall-st-portal",
@@ -242,12 +321,13 @@ module.exports = [
       { value: "Linked", label: "Wall ST." },
       { value: "Secure", label: "Exchange" },
     ],
+    linkUrl: "https://document-portal.netlify.app/",
     image: "/tenant-portal.png",
   },
 
   {
-    id: "detective-screen-grabber",
-    title: "Detective Screen Grabber",
+    id: "agent screen shot",
+    title: "Agent Screen Shot",
     category: "SaaS & Productivity",
     tags: ["Automation", "Web"],
     description:
@@ -256,6 +336,7 @@ module.exports = [
       { value: "Templated", label: "Outputs" },
       { value: "Repeatable", label: "Flows" },
     ],
+    linkUrl: "https://agent-screenshot.netlify.app//",
     image: "/screen-grabber.png",
   },
 
@@ -304,8 +385,28 @@ module.exports = [
       { value: "AA", label: "Flow" },
       { value: "ERC-20/721", label: "Tokens" },
     ],
+    linkUrl: "https://universal-wallet.netlify.app/",
     image: "/universal-wallet.png",
   },
+  {
+  id: "proprobets",
+  title: "ProProBets",
+  category: "Data & Analytics",
+  tags: ["Sports", "Stats", "Predictions"],
+  description:
+    "A live sports analytics dashboard that aggregates stats and betting data to explore trends, probabilities, and matchup insights.",
+  emphasis:
+    "Focused on transparency and signal-over-noise — showing how data informs outcomes rather than selling guarantees.",
+  kpis: [
+    { value: "Live", label: "Dashboard" },
+    { value: "Stats", label: "Driven" },
+    { value: "Models", label: "In Progress" },
+  ],
+  linkUrl: "https://proprobets.netlify.app/",
+  linkText: "",
+  image: "/proprobets.png",
+},
+
 
   // Experimental & Explorations
   {
@@ -320,6 +421,8 @@ module.exports = [
       { value: "ESP32-S3", label: "Board" },
       { value: "x5", label: "DS18B20 Sensors" },
     ],
+    linkUrl: "https://snowman-app.netlify.app/",
+    
     image: "/project-snowman.png",
   },
 ];
