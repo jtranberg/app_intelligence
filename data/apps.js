@@ -516,6 +516,39 @@ const apps = [
   linkText: "",
   image: "/tranberg-innovations.png",
 },
+{
+  id: "ticket-creator",
+  title: "Ticket Creator",
+  category: "SaaS & Productivity",
+  tags: ["Internal Tools", "Workflows", "Tracking", "React"],
+  description:
+    "Internal project ticketing system designed to track work progress, approvals, data handling, and sign-offs across complex builds.",
+  emphasis:
+    "Built to create accountability, auditability, and clear handoffs throughout a project lifecycle.",
+  kpis: [
+    { value: "Sign-Offs", label: "Tracked" },
+    { value: "Data", label: "Handling Logs" },
+    { value: "React", label: "Web App" },
+  ],
+  image: "/ticket-creator.png",
+},
+{
+  id: "contractors-little-black-book",
+  title: "Contractors Black Book",
+  category: "SaaS & Productivity",
+  tags: ["Contractors", "Mobile", "Field Tools", "Expo"],
+  description:
+    "Mobile reference app helping contractors navigate difficult client situations, boundaries, and real-world job risks across any trade.",
+  emphasis:
+    "Built from lived field experience to support clearer decisions, safer work, and better outcomes on difficult jobs.",
+  kpis: [
+    { value: "Expo", label: "React Native" },
+    { value: "Field", label: "Focused" },
+    { value: "Cross-Trade", label: "Use" },
+  ],
+  image: "/contractors-little-black-book.png",
+},
+
 
 
 
