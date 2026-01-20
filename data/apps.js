@@ -517,6 +517,24 @@ const apps = [
   image: "/tranberg-innovations.png",
 },
 {
+  id: "ticket-tracker-angular",
+  title: "Ticket Tracker (Angular)",
+  category: "SaaS & Productivity",
+  tags: ["Angular", "RxJS", "Signals", "Standalone"],
+  description:
+    "Angular-based internal ticket tracker built to mirror the React version, focusing on framework fundamentals, state management, and routing.",
+  emphasis:
+    "Rebuilt intentionally in Angular to contrast architectural patterns with React — standalone components, signals, and RxJS store.",
+  kpis: [
+    { value: "Angular", label: "Framework" },
+    { value: "Signals", label: "State" },
+    { value: "RxJS", label: "Data Flow" },
+  ],
+  linkUrl: "https://angular-ticket-creator.netlify.app/",
+  image: "/ticket-creator-angular-screenshot.png",
+},
+
+{
   id: "ticket-creator",
   title: "Ticket Creator",
   category: "SaaS & Productivity",
@@ -530,11 +548,12 @@ const apps = [
     { value: "Data", label: "Handling Logs" },
     { value: "React", label: "Web App" },
   ],
+  linkUrl: "https://the-ticket-creator.netlify.app/",
   image: "/ticket-creator.png",
 },
 {
-  id: "contractors-little-black-book",
-  title: "Contractors Black Book",
+  id: "contractor's-little-black-book",
+  title: "Contractor's littl Black Book",
   category: "SaaS & Productivity",
   tags: ["Contractors", "Mobile", "Field Tools", "Expo"],
   description:
@@ -546,6 +565,7 @@ const apps = [
     { value: "Field", label: "Focused" },
     { value: "Cross-Trade", label: "Use" },
   ],
+  linkUrl: "https://contractorslittleblackbook.com",
   image: "/contractors-little-black-book.png",
 },
 
