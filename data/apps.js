@@ -252,20 +252,7 @@ const apps = [
     featured: true,
   },
 
-  {
-    id: "in-and-out-app",
-    title: "The In and Out App",
-    category: "SaaS & Productivity",
-    tags: ["SaaS", "Node", "MongoDB"],
-    description: "Asset & logistics tracker for teams.",
-    kpis: [
-      { value: "JWT", label: "Auth" },
-      { value: "QR", label: "Check-In/Out" },
-    ],
-    linkUrl: "https://theinandoutapp.com/",
-    linkText: "Available as a SaaS",
-    image: "/in-and-out.png",
-  },
+ 
 
   {
     id: "travel-checklist-plus",
@@ -567,7 +554,21 @@ const apps = [
   ],
   linkUrl: "hhttps://ticket-creator-vue.netlify.app/",
   image: "/ticket-creator-vue.png",
-},
+}, 
+{
+    id: "in-and-out-app",
+    title: "The In and Out App",
+    category: "SaaS & Productivity",
+    tags: ["SaaS", "Node", "MongoDB"],
+    description: "Asset & logistics tracker for teams.",
+    kpis: [
+      { value: "JWT", label: "Auth" },
+      { value: "QR", label: "Check-In/Out" },
+    ],
+    linkUrl: "https://theinandoutapp.com/",
+    linkText: "Available as a SaaS",
+    image: "/in-and-out.png",
+  },
 {
   id: "contractor's-little-black-book",
   title: "Contractor's littl Black Book",
