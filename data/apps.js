@@ -517,8 +517,8 @@ const apps = [
   image: "/tranberg-innovations.png",
 },
 {
-  id: "ticket-tracker-angular",
-  title: "Ticket Tracker (Angular)",
+  id: "ticket-creator-angular",
+  title: "Ticket CreatorAngular",
   category: "SaaS & Productivity",
   tags: ["Angular", "RxJS", "Signals", "Standalone"],
   description:
@@ -535,8 +535,8 @@ const apps = [
 },
 
 {
-  id: "ticket-creator",
-  title: "Ticket Creator",
+  id: "ticket-creator-react",
+  title: "Ticket Creator React",
   category: "SaaS & Productivity",
   tags: ["Internal Tools", "Workflows", "Tracking", "React"],
   description:
