@@ -549,7 +549,7 @@ const apps = [
     { value: "React", label: "Web App" },
   ],
   linkUrl: "https://the-ticket-creator.netlify.app/",
-  image: "/ticket-creator-react.png",
+  image: "/ticket-creator.png",
 },
 {
   id: "contractor's-little-black-book",
