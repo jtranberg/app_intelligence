@@ -552,6 +552,23 @@ const apps = [
   image: "/ticket-creator.png",
 },
 {
+  id: "ticket-creator-vue",
+  title: "Ticket Creator vue",
+  category: "SaaS & Productivity",
+  tags: ["Internal Tools", "Workflows", "Tracking", "React"],
+  description:
+    "Internal project ticketing system designed to track work progress, approvals, data handling, and sign-offs across complex builds.",
+  emphasis:
+    "Built to create accountability, auditability, and clear handoffs throughout a project lifecycle.",
+  kpis: [
+    { value: "Sign-Offs", label: "Tracked" },
+    { value: "Data", label: "Handling Logs" },
+    { value: "React", label: "Web App" },
+  ],
+  linkUrl: "hhttps://ticket-creator-vue.netlify.app/",
+  image: "/ticket-creator-vue.png",
+},
+{
   id: "contractor's-little-black-book",
   title: "Contractor's littl Black Book",
   category: "SaaS & Productivity",
