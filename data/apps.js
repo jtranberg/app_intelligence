@@ -506,7 +506,7 @@ const apps = [
 {
   id: "ticket-creator-angular",
   title: "Ticket CreatorAngular",
-  category: "SaaS & Productivity Comparative",
+  category: "Comparative",
   tags: ["Angular", "RxJS", "Signals", "Standalone"],
   description:
     "Angular-based internal ticket tracker built to mirror the React version, focusing on framework fundamentals, state management, and routing.",
@@ -524,7 +524,7 @@ const apps = [
 {
   id: "ticket-creator-react",
   title: "Ticket Creator React",
-  category: "SaaS & Productivity Comparative",
+  category: "Comparative",
   tags: ["Internal Tools", "Workflows", "Tracking", "React"],
   description:
     "Internal project ticketing system designed to track work progress, approvals, data handling, and sign-offs across complex builds.",
@@ -541,7 +541,7 @@ const apps = [
 {
   id: "ticket-creator-vue",
   title: "Ticket Creator vue",
-  category: "SaaS & Productivity Comparative",
+  category: "Comparative",
   tags: ["Internal Tools", "Workflows", "Tracking", "React"],
   description:
     "Internal project ticketing system designed to track work progress, approvals, data handling, and sign-offs across complex builds.",
