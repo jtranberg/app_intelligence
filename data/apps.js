@@ -552,7 +552,7 @@ const apps = [
     { value: "Data", label: "Handling Logs" },
     { value: "React", label: "Web App" },
   ],
-  linkUrl: "hhttps://ticket-creator-vue.netlify.app/",
+  linkUrl: "https://ticket-creator-vue.netlify.app/",
   image: "/ticket-creator-vue.png",
 }, 
 {
