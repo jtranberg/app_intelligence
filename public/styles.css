@@ -68,10 +68,15 @@
       color: var(--accent);
       margin-bottom: 1rem;
     }
+    .contact{
+  font-size: 2rem;
+  color: var(--accent-glow);
+    }
+    
 
     .cta-button {
   background-color: var(--accent);
-  color: #000;
+  color: #2b4bda;
   padding: 0.75rem .5rem;
   font-weight: bold;
   border: none;
@@ -179,7 +184,7 @@ body:not(.animated-theme) .hero .metrics-grid .metric {
   border-color: rgba(0, 0, 0, 0.18);
   background: rgba(16, 118, 136, 0.582);
   color: #111;
-  font-size: 1.2rem;
+  font-size: 1rem;
   border-radius: 8px;
       box-shadow: 0 0 4px var(--accent), 0 0 4px var(--accent), 0 0 8px var(--accent);
       filter: brightness(.1) contrast(.2) saturate(.3);
