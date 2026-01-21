@@ -7,6 +7,7 @@ const path = require("path");
 const favicon = require("serve-favicon");
 
 const formRoutes = require("./routes/form");
+const trackRoutes = require("./routes/track"); // ✅ ADD THIS
 const apps = require("./data/apps"); // <-- load apps once
 
 dotenv.config();
@@ -38,13 +39,15 @@ app.use(express.static(path.join(__dirname, "public")));
 app.use(favicon(path.join(__dirname, "public", "favicon.ico")));
 
 // Routes
-app.use("/api", formRoutes); // /api/submit etc.
-// If you truly need /admin from formRoutes, mount ONLY that path:
-app.use("/admin", formRoutes);
+app.use("/api", formRoutes);  // ✅ POST /api/submit and GET /api/admin
+app.use("/", trackRoutes);    // ✅ POST /track, GET /stats, GET /app-stats
+
+// (Optional) Convenience redirect so /admin works in browser
+app.get("/admin", (req, res) => res.redirect("/api/admin"));
 
 // Pages
 app.get("/", (req, res) => {
-  res.render("index", { apps }); // <-- THIS fixes "No apps found"
+  res.render("index", { apps });
 });
 
 app.get("/submit", (req, res) => {

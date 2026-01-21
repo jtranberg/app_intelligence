@@ -13,7 +13,6 @@
   <link rel="canonical" href="https://appintelligence.ca/" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
 
-  <!-- (Optional) Keywords: not critical anymore, but harmless -->
   <meta
     name="keywords"
     content="AI SaaS development, software studio Canada, web app development, mobile app development, microservices, App Intelligence, Dr. Epidermis, Covercraft, Color Mixer Pro, In and Out App, portfolio, MVP builder"
@@ -61,8 +60,6 @@
   <!-- Styles -->
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="/styles/styles.css" />
-  <link rel="canonical" href="https://appintelligence.ca/" />
-
 
   <!-- Schema.org JSON-LD -->
   <script type="application/ld+json">
@@ -85,8 +82,92 @@
     ]
   }
   </script>
-</head>
 
+  <!-- Tracking + counters -->
+  <script>
+  async function postTrack(event, props = {}) {
+    try {
+      await fetch("/track", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          event,
+          props,
+          path: window.location.pathname,
+          ts: Date.now()
+        }),
+        keepalive: true
+      });
+    } catch (e) {}
+  }
+
+  async function getJSON(url) {
+    const r = await fetch(url, { cache: "no-store" });
+    return await r.json();
+  }
+
+  document.addEventListener("DOMContentLoaded", async () => {
+    // 1) Track homepage open
+    postTrack("home_view");
+
+    // 2) Display homepage opens
+    try {
+      const stats = await getJSON("/stats");
+      const el = document.getElementById("homeViews");
+      if (el && typeof stats.homeViews !== "undefined") {
+        el.textContent = Number(stats.homeViews || 0).toLocaleString();
+      }
+    } catch (e) {}
+
+    // 3) Track external VIEW clicks + optimistic UI bump
+    document.addEventListener(
+      "click",
+      (e) => {
+        const a = e.target.closest && e.target.closest("a.store-link[data-appid]");
+        if (!a) return;
+
+        const appId = a.getAttribute("data-appid");
+        if (!appId) return;
+
+        postTrack("app_outclick", { appId });
+
+        // optimistic UI bump (optional)
+        try {
+          const el = document.querySelector(
+            '.appClicks[data-appid="' + CSS.escape(appId) + '"]'
+          );
+          if (el) {
+            const current = Number(String(el.textContent).replace(/,/g, "")) || 0;
+            el.textContent = (current + 1).toLocaleString();
+          }
+        } catch (err) {}
+      },
+      { capture: true }
+    );
+
+    // 4) Display per-app click counts
+    const clickEls = Array.from(document.querySelectorAll(".appClicks[data-appid]"));
+    const uniqueAppIds = [
+      ...new Set(clickEls.map((x) => x.getAttribute("data-appid")).filter(Boolean)),
+    ];
+
+    await Promise.all(
+      uniqueAppIds.map(async (appId) => {
+        try {
+          const d = await getJSON("/app-stats?appId=" + encodeURIComponent(appId));
+          const clicks = Number(d.clicks || 0).toLocaleString();
+          document
+            .querySelectorAll('.appClicks[data-appid="' + CSS.escape(appId) + '"]')
+            .forEach((node) => {
+              node.textContent = clicks;
+            });
+        } catch (e) {}
+      })
+    );
+  });
+</script>
+
+</head>
 
 <body>
 
@@ -94,7 +175,6 @@
   <header class="hero">
     <div class="hero-top">
       <img src="/App_Intelligence.png" alt="App Intelligence company logo" class="logo" />
-      <!-- optional external links could go here -->
     </div>
 
     <h1 class="hero-title">App Intelligence</h1>
@@ -105,7 +185,6 @@
       <a href="/submit" class="btn btn-primary">Bring Your Idea to Light</a>
     </div>
 
-    <!-- hero metrics strip (matches portfolio tone) -->
     <section class="metrics-grid founder-metrics" aria-label="Studio metrics">
       <div class="metric">
         <div class="metric-value">30+</div>
@@ -134,10 +213,8 @@
       <h2 class="section-title">Our Flagship AI Apps</h2>
 
       <%
-        // ✅ IMPORTANT: locals is always defined. apps may not be.
         const list = Array.isArray(locals.apps) ? locals.apps : [];
 
-        // preferred ordering
         const categoryOrder = [
           "Healthcare & Diagnostics",
           "Creative & Media",
@@ -147,10 +224,8 @@
           "Experimental & Explorations",
         ];
 
-        // categories found in data
         const categoriesInData = [...new Set(list.map(a => a.category).filter(Boolean))];
 
-        // show known categories in your preferred order, then anything extra
         const categories = [
           ...categoryOrder.filter(c => categoriesInData.includes(c)),
           ...categoriesInData.filter(c => !categoryOrder.includes(c)),
@@ -186,75 +261,69 @@
                 </div>
               <% } %>
 
-             <div class="card-head">
-  <h4 class="card-title"><%= esc(app.title) %></h4>
+              <div class="card-head">
+                <h4 class="card-title"><%= esc(app.title) %></h4>
 
-  <%
-    // ===== Badge helpers =====
-    const catKey = esc(app.category || "");
-    const isFeatured = !!app.featured;
+                <%
+                  const catKey = esc(app.category || "");
+                  const isFeatured = !!app.featured;
 
-    // "Live" signal: any KPI value that includes Live OR a linkUrl exists (optional)
-    const isLive =
-      (Array.isArray(app.kpis) && app.kpis.some(k => (k?.value || "").toString().toLowerCase().includes("live")))
-      || !!app.linkUrl;
+                  const isLive =
+                    (Array.isArray(app.kpis) && app.kpis.some(k => (k?.value || "").toString().toLowerCase().includes("live")))
+                    || !!app.linkUrl;
 
-    // "In Progress" signal: KPI label/value contains "in progress" or "planned"
-    const isInProgress =
-      Array.isArray(app.kpis) && app.kpis.some(k => {
-        const v = ((k?.value || "") + " " + (k?.label || "")).toLowerCase();
-        return v.includes("in progress") || v.includes("planned") || v.includes("ongoing");
-      });
+                  const isInProgress =
+                    Array.isArray(app.kpis) && app.kpis.some(k => {
+                      const v = ((k?.value || "") + " " + (k?.label || "")).toLowerCase();
+                      return v.includes("in progress") || v.includes("planned") || v.includes("ongoing");
+                    });
 
-    // Optional: "AI" signal if tag includes AI/GenAI/TensorFlow/etc
-    const isAI =
-      Array.isArray(app.tags) && app.tags.some(t => {
-        const x = (t || "").toLowerCase();
-        return x.includes("ai") || x.includes("genai") || x.includes("tensorflow") || x.includes("llm");
-      });
+                  const isAI =
+                    Array.isArray(app.tags) && app.tags.some(t => {
+                      const x = (t || "").toLowerCase();
+                      return x.includes("ai") || x.includes("genai") || x.includes("tensorflow") || x.includes("llm");
+                    });
 
-    // Category → style key (CSS classes)
-    const categoryClassMap = {
-      "Healthcare & Diagnostics": "badge-health",
-      "Creative & Media": "badge-creative",
-      "SaaS & Productivity": "badge-saas",
-      "Web3 & Blockchain": "badge-web3",
-      "Civic & Public Interest Tools": "badge-civic",
-      "Experimental & Explorations": "badge-experimental",
-      "Brand & Web": "badge-brand",
-      "Public Safety & Travel": "badge-safety",
-      "Data & Analytics": "badge-data",
-      "Media & Community": "badge-community",
-      "Youtube App Connector": "badge-media",
-      "youtube app connector": "badge-media",
-    };
+                  const categoryClassMap = {
+                    "Healthcare & Diagnostics": "badge-health",
+                    "Creative & Media": "badge-creative",
+                    "SaaS & Productivity": "badge-saas",
+                    "Web3 & Blockchain": "badge-web3",
+                    "Civic & Public Interest Tools": "badge-civic",
+                    "Experimental & Explorations": "badge-experimental",
+                    "Brand & Web": "badge-brand",
+                    "Public Safety & Travel": "badge-safety",
+                    "Data & Analytics": "badge-data",
+                    "Media & Community": "badge-community",
+                    "Youtube App Connector": "badge-media",
+                    "youtube app connector": "badge-media",
+                  };
 
-    const catClass = categoryClassMap[catKey] || "badge-default";
-  %>
+                  const catClass = categoryClassMap[catKey] || "badge-default";
+                %>
 
-  <div class="badge-row" aria-label="App badges">
-    <span class="badge badge-category <%= catClass %>">
-      <span class="badge-dot"></span>
-      <%= catKey || "Uncategorized" %>
-    </span>
+                <div class="badge-row" aria-label="App badges">
+                  <span class="badge badge-category <%= catClass %>">
+                    <span class="badge-dot"></span>
+                    <%= catKey || "Uncategorized" %>
+                  </span>
 
-    <% if (isFeatured) { %>
-      <span class="badge badge-featured">★ Featured</span>
-    <% } %>
+                  <% if (isFeatured) { %>
+                    <span class="badge badge-featured">★ Featured</span>
+                  <% } %>
 
-    <% if (isLive) { %>
-      <span class="badge badge-live">● Live</span>
-    <% } %>
+                  <% if (isLive) { %>
+                    <span class="badge badge-live">● Live</span>
+                  <% } %>
 
-    <% if (isInProgress) { %>
-      <span class="badge badge-wip">⧗ In Progress</span>
-    <% } %>
+                  <% if (isInProgress) { %>
+                    <span class="badge badge-wip">⧗ In Progress</span>
+                  <% } %>
 
-    <% if (isAI) { %>
-      <span class="badge badge-ai">AI</span>
-    <% } %>
-  </div>
-
+                  <% if (isAI) { %>
+                    <span class="badge badge-ai">AI</span>
+                  <% } %>
+                </div>
 
                 <% if (Array.isArray(app.tags) && app.tags.length) { %>
                   <div class="card-tags">
@@ -287,10 +356,20 @@
                 <% } %>
 
                 <% if (app.linkUrl) { %>
-                  <p>
-                    <a class="store-link" href="<%= esc(app.linkUrl) %>" target="_blank" rel="noopener">
+                  <p class="card-links">
+                    <a
+                      class="store-link"
+                      href="<%= esc(app.linkUrl) %>"
+                      target="_blank"
+                      rel="noopener"
+                      data-appid="<%= esc(app.id) %>"
+                    >
                       <%= esc(app.linkText || "View") %>
                     </a>
+
+                    <span class="mini-counter muted">
+                      clicks: <strong class="appClicks" data-appid="<%= esc(app.id) %>">—</strong>
+                    </span>
                   </p>
                 <% } %>
               </div>
@@ -312,6 +391,11 @@
         Founder: JayTranberg.com
       </a>
     </p>
+
+    <div class="site-counter">
+      <span class="muted">Homepage opens:</span>
+      <strong id="homeViews">—</strong>
+    </div>
   </footer>
 
 </body>
