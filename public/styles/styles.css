@@ -55,6 +55,10 @@
 /* Core */
 .badge-featured {
   background: linear-gradient(135deg, #ffd700, #ffb300);
+  .badge-featured{
+  border: 1px solid rgba(255,255,255,0.18);
+}
+
   color: #000;
 }
 
@@ -66,6 +70,13 @@
 .badge-data { background: #14b8a6; color: #002; }
 .badge-brand { background: #64748b; color: #fff; }
 .badge-experimental { background: #f97316; color: #000; }
+/* Missing categories used in data/apps.js */
+.badge-community { background: #f59e0b; color: #111; }  /* Media & Community */
+.badge-safety { background: #ef4444; color: #fff; }     /* Public Safety & Travel */
+.badge-civic { background: #06b6d4; color: #001; }      /* Civic & Public Interest Tools */
+.badge-media { background: #eab308; color: #111; }      /* Youtube App Connector */
+.badge-compare { background: #247997; color: #111; }    /* Comparative */
+
 
 /* Tags */
 .badge-tag {

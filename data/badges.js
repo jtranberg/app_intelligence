@@ -11,4 +11,6 @@ export const categoryBadges = {
   "Data & Analytics": "badge-data",
   "Experimental & Explorations": "badge-experimental",
   "Youtube App Connector": "badge-media",
+  "Comparative": "badge-compare",
+
 };

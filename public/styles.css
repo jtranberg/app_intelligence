@@ -152,7 +152,10 @@
 
 
 /* ===== Fix: Hero metrics centering + visible borders ===== */
-
+.hero .metric-value{
+  font-size: 1.3rem;
+  font-weight: 700;
+}
 /* Center the whole metrics grid and keep nice responsive columns */
 .hero .metrics-grid {
   display: grid;
@@ -174,11 +177,18 @@
 /* Light theme: stronger, darker border + lighter panel so it shows up */
 body:not(.animated-theme) .hero .metrics-grid .metric {
   border-color: rgba(0, 0, 0, 0.18);
-  background: rgba(255, 255, 255, 0.65);
+  background: rgba(16, 118, 136, 0.582);
   color: #111;
+  font-size: 1.2rem;
+  border-radius: 8px;
+      box-shadow: 0 0 4px var(--accent), 0 0 4px var(--accent), 0 0 8px var(--accent);
+      filter: brightness(.1) contrast(.2) saturate(.3);
+      animation: pulseGlow 3s ease-in-out infinite;
+      border: 1px solid var(--accent);
+  
 }
 
 /* Tweak text tones for contrast in light */
 body:not(.animated-theme) .hero .metrics-grid .metric .metric-label {
-  color: #555;
+  color: #555555;
 }

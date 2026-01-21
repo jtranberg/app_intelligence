@@ -17,7 +17,7 @@ const apps = [
     linkUrl: "https://drepidermis.com/",
     linkText: "",
     image: "/dr-epidermis.png",
-    featured: true,
+    featured: false,
   },
 
   // Creative & Media
@@ -211,7 +211,7 @@ const apps = [
     // linkUrl: "https://the-technician.netlify.app/",
     linkText: "",
     image: "/technician.png",
-    featured: true,
+    featured: false,
   },
   {
   id: "the-11-minute-ticket",
@@ -230,6 +230,7 @@ const apps = [
   linkUrl: "https://the11minuteticket.com/",
   linkText: "",
   image: "/the-11-minute-ticket.png",
+  featured: false,
 },
 
   {
@@ -249,7 +250,7 @@ const apps = [
     linkUrl: "",
     linkText: "",
     image: "/vidocq.png",
-    featured: true,
+    featured: false,
   },
 
  
@@ -281,6 +282,7 @@ const apps = [
   ],
   linkUrl: "https://my-safe-places.netlify.app/",
   image: "/safe-places.png",
+  featured: false,
 },
 
 
@@ -325,6 +327,7 @@ const apps = [
     ],
     linkUrl: "https://agent-screenshot.netlify.app/",
     image: "/screen-grabber.png",
+    featured: false,
   },
 
   // Civic & Public Interest Tools
@@ -344,6 +347,7 @@ const apps = [
     linkUrl: "https://the-national-telegraph-poll-share.netlify.app/",
     linkText: "View Poll-Share Live",
     image: "/poll-share.png",
+    featured: false,
   },
 
   // Web3 & Blockchain
@@ -359,6 +363,7 @@ const apps = [
       { value: "Custom", label: "EntryPoint" },
     ],
     image: "/erc4337.png",
+    featured: false,
   },
 
   {
@@ -374,6 +379,7 @@ const apps = [
     ],
     linkUrl: "https://universal-wallet.netlify.app/",
     image: "/universal-wallet.png",
+    featured: false,
   },
   {
   id: "proprobets",
@@ -392,6 +398,7 @@ const apps = [
   linkUrl: "https://proprobets.netlify.app/",
   linkText: "",
   image: "/proprobets.png",
+  featured: false,
 },
 
 
@@ -411,6 +418,7 @@ const apps = [
     linkUrl: "https://snowman-app.netlify.app/",
     
     image: "/project-snowman.png",
+    featured: false,
   },
   {
   id: "resume-hub",
@@ -429,6 +437,7 @@ const apps = [
   linkUrl: "https://www.comeworkforme.com/",
   linkText: "",
   image: "/cm4m.png",
+  featured: false,
 },
 {
   id: "capitals-fundraising",
@@ -447,6 +456,7 @@ const apps = [
   linkUrl: "https://capitals-fund-raising.netlify.app/",
   linkText: "",
   image: "/fundraising.png",
+  featured: false,
 },
 {
   id: "jay-tranberg-portfolio",
@@ -465,6 +475,7 @@ const apps = [
   linkUrl: "https://jay-tranberg-portfolio-25.netlify.app/",
   linkText: "",
   image: "/portfolio.png",
+  featured: false,
 },
 
 {
@@ -484,6 +495,7 @@ const apps = [
   linkUrl: "https://www.jaytranberg.com/",
   linkText: "",
   image: "/founder.png",
+  featured: false,
 },
 {
   id: "tranberg-innovations",
@@ -502,6 +514,7 @@ const apps = [
   linkUrl: "https://www.tranberginnovations.com/",
   linkText: "",
   image: "/tranberg-innovations.png",
+  featured: false,
 },
 {
   id: "ticket-creator-angular",
@@ -519,6 +532,7 @@ const apps = [
   ],
   linkUrl: "https://angular-ticket-creator.netlify.app/",
   image: "/ticket-creator-angular-screenshot.png",
+  featured: false,
 },
 
 {
@@ -537,6 +551,7 @@ const apps = [
   ],
   linkUrl: "https://the-ticket-creator.netlify.app/",
   image: "/ticket-creator.png",
+  featured: false,
 },
 {
   id: "ticket-creator-vue",
@@ -554,6 +569,7 @@ const apps = [
   ],
   linkUrl: "https://ticket-creator-vue.netlify.app/",
   image: "/ticket-creator-vue.png",
+  featured: false,
 }, 
 {
     id: "in-and-out-app",
@@ -568,6 +584,7 @@ const apps = [
     linkUrl: "https://theinandoutapp.com/",
     linkText: "Available as a SaaS",
     image: "/in-and-out.png",
+    featured: false,
   },
 {
   id: "contractor's-little-black-book",
@@ -585,6 +602,7 @@ const apps = [
   ],
   linkUrl: "https://contractorslittleblackbook.com",
   image: "/contractors-little-black-book.png",
+  featured: false,
 },
 
 

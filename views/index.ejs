@@ -212,36 +212,48 @@
     <section class="section" id="apps">
       <h2 class="section-title">Our Flagship AI Apps</h2>
 
-      <%
-        const list = Array.isArray(locals.apps) ? locals.apps : [];
+    <%
+  const list = Array.isArray(locals.apps) ? locals.apps : [];
 
-        const categoryOrder = [
-          "Healthcare & Diagnostics",
-          "Creative & Media",
-          "SaaS & Productivity",
-          "Civic & Public Interest Tools",
-          "Web3 & Blockchain",
-          "Experimental & Explorations",
-        ];
+  // Normalize so "youtube app connector" and "Youtube App Connector" become one category
+  const norm = (s) => (s ?? "").toString().trim().toLowerCase();
 
-        const categoriesInData = [...new Set(list.map(a => a.category).filter(Boolean))];
+  // Build a map: normalizedKey -> displayLabel (first seen)
+  const catLabelByKey = new Map();
+  for (const a of list) {
+    const raw = (a.category ?? "").toString().trim();
+    if (!raw) continue;
+    const key = norm(raw);
+    if (!catLabelByKey.has(key)) catLabelByKey.set(key, raw);
+  }
 
-        const categories = [
-          ...categoryOrder.filter(c => categoriesInData.includes(c)),
-          ...categoriesInData.filter(c => !categoryOrder.includes(c)),
-        ];
+  // Find categories that have at least one featured app
+  const featuredCatKeys = new Set(
+    list
+      .filter(a => !!a.featured && a.category)
+      .map(a => norm(a.category))
+  );
 
-        const esc = (s) => (s ?? "").toString();
-      %>
+  // Split into (1) featured categories, (2) the rest
+  const featuredCats = [...catLabelByKey.entries()]
+    .filter(([key]) => featuredCatKeys.has(key))
+    .sort((a, b) => a[1].localeCompare(b[1]))  // alphabetical within featured
 
-      <% if (!list.length) { %>
-        <p class="muted">No apps found.</p>
-      <% } %>
+  const otherCats = [...catLabelByKey.entries()]
+    .filter(([key]) => !featuredCatKeys.has(key))
+    .sort((a, b) => a[1].localeCompare(b[1])); // alphabetical
 
-      <% categories.forEach((cat) => {
-          const appsInCat = list.filter(a => a.category === cat);
-          if (!appsInCat.length) return;
-      %>
+  // Final ordered category labels
+  const categories = [...featuredCats, ...otherCats].map(([_, label]) => label);
+
+  const esc = (s) => (s ?? "").toString();
+%>
+<% categories.forEach((cat) => {
+     const appsInCat = list.filter(a => norm(a.category) === norm(cat));
+     if (!appsInCat.length) return;
+%>
+
+
 
         <h3><%= esc(cat) %></h3>
 
@@ -297,6 +309,8 @@
                     "Media & Community": "badge-community",
                     "Youtube App Connector": "badge-media",
                     "youtube app connector": "badge-media",
+                    "Comparative": "badge-compare",
+
                   };
 
                   const catClass = categoryClassMap[catKey] || "badge-default";
