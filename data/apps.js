@@ -33,7 +33,7 @@ const apps = [
       { value: "FAL+DeepAI", label: "Image/Upscale" },
       { value: "T2V", label: "Task Pipeline" },
     ],
-    linkUrl: "https://covercraftspa.netlify.app/",
+    // linkUrl: "https://covercraftspa.netlify.app/",
     image: "/covercraft.png",
   },
 
@@ -208,7 +208,7 @@ const apps = [
       { value: "QR", label: "Fast Check-In" },
       { value: "Metrics", label: "Retention Signals" },
     ],
-    linkUrl: "https://the-technician.netlify.app/",
+    // linkUrl: "https://the-technician.netlify.app/",
     linkText: "",
     image: "/technician.png",
     featured: true,
