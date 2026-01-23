@@ -5,18 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <!-- Primary SEO -->
-  <title>App Intelligence | AI SaaS Development Studio (Canada) | Web, Mobile, Microservices</title>
+  <title>App Intelligence — AI-First App & SaaS Development Studio in Canada</title>
   <meta
     name="description"
     content="App Intelligence is an AI-first development studio in Canada building SaaS, web apps, mobile apps, and microservices. Explore real shipped products: Dr. Epidermis, Covercraft, Color Mixer Pro, and more."
   />
   <link rel="canonical" href="https://appintelligence.ca/" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
-
-  <meta
-    name="keywords"
-    content="AI SaaS development, software studio Canada, web app development, mobile app development, microservices, App Intelligence, Dr. Epidermis, Covercraft, Color Mixer Pro, In and Out App, portfolio, MVP builder"
-  />
   <meta name="author" content="App Intelligence" />
 
   <!-- Performance: fonts -->
@@ -34,7 +29,7 @@
 
   <!-- Open Graph -->
   <meta property="og:site_name" content="App Intelligence" />
-  <meta property="og:title" content="App Intelligence | AI-First SaaS & App Development" />
+  <meta property="og:title" content="App Intelligence — AI-First App & SaaS Development Studio" />
   <meta
     property="og:description"
     content="We build real, shipped products: SaaS, web, mobile, and microservices — powered by AI where it helps. Explore our flagship apps and live demos."
@@ -49,7 +44,7 @@
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="App Intelligence | Build Smart SaaS with AI" />
+  <meta name="twitter:title" content="App Intelligence — Build Smart SaaS with AI" />
   <meta
     name="twitter:description"
     content="AI-first studio building SaaS, web apps, mobile apps, and microservices. See live demos and flagship products."
@@ -57,7 +52,7 @@
   <meta name="twitter:image" content="https://appintelligence.ca/App_Intelligence.png" />
   <meta name="twitter:image:alt" content="App Intelligence logo and branding" />
 
-  <!-- Styles -->
+  <!-- Styles (keep BOTH; you said one is main, one is cards) -->
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="/styles/styles.css" />
 
@@ -80,6 +75,16 @@
       "https://www.jaytranberg.com/",
       "https://www.tranberginnovations.com/"
     ]
+  }
+  </script>
+
+  <!-- WebSite schema (brand/entity reinforcement) -->
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"WebSite",
+    "name":"App Intelligence",
+    "url":"https://appintelligence.ca/"
   }
   </script>
 
@@ -177,13 +182,12 @@
       <img src="/App_Intelligence.png" alt="App Intelligence company logo" class="logo" />
     </div>
 
-    <h1 class="hero-title">App Intelligence</h1>
-    <h2 class="hero-subtitle">Building SaaS with AI</h2>
-    <p class="tagline">Bridging Ideas with AI</p>
+    <!-- SEO-focused hero headings (brand still present via logo + tagline) -->
+    <h1 class="hero-title">AI-First App & SaaS Development Studio in Canada</h1>
+    <h2 class="hero-subtitle">We build web apps, mobile apps, and microservices — and we ship.</h2>
+    <p class="tagline">App Intelligence — Founded by Jay Tranberg</p>
 
-    <div class="hero-cta">
-      <a href="/submit" class="contact">Bring Your Idea to Light</a>
-    </div>
+    
 
     <section class="metrics-grid founder-metrics" aria-label="Studio metrics">
       <div class="metric">
@@ -208,9 +212,36 @@
   <!-- =================== MAIN =================== -->
   <main class="container">
 
+    <!-- =================== SERVICES (SEO BRIDGE) =================== -->
+    <section class="section" id="services" aria-label="Services">
+      <div class="hero-cta">
+      <a href="/submit" class="contact">Build My App</a>
+    </div>
+      <!-- <h2 class="section-title">Build My App</h2> -->
+      <p class="muted">
+        App Intelligence is an AI-first development studio building SaaS platforms, web apps, mobile apps, and microservices.
+        If you want to build an app that’s clean, fast, and real — you’re in the right place.
+      </p>
+
+      <ul class="service-list">
+        <li><strong>MVP builds</strong> — validate fast, launch clean</li>
+        <li><strong>SaaS platforms</strong> — auth, billing, dashboards, workflows</li>
+        <li><strong>Web apps</strong> — modern UX, responsive UI, performance</li>
+        <li><strong>Microservices</strong> — APIs, integrations, automation</li>
+      </ul>
+
+      <p class="muted">
+        You own the code. No lock-in. Clear scope. Shipped results.
+      </p>
+
+      <div class="hero-cta">
+        <a href="/submit" class="contact">Bring Your Idea to Life</a>
+      </div>
+    </section>
+ 
     <!-- =================== FLAGSHIP APPS (DYNAMIC) =================== -->
     <section class="section" id="apps">
-      <h2 class="section-title">Our Flagship AI Apps</h2>
+      <h2 class="section-title">Enjoy our AI and Conventional apps menue.</h2>
 
     <%
   const list = Array.isArray(locals.apps) ? locals.apps : [];
@@ -237,7 +268,7 @@
   // Split into (1) featured categories, (2) the rest
   const featuredCats = [...catLabelByKey.entries()]
     .filter(([key]) => featuredCatKeys.has(key))
-    .sort((a, b) => a[1].localeCompare(b[1]))  // alphabetical within featured
+    .sort((a, b) => a[1].localeCompare(b[1]));  // alphabetical within featured
 
   const otherCats = [...catLabelByKey.entries()]
     .filter(([key]) => !featuredCatKeys.has(key))
@@ -248,12 +279,11 @@
 
   const esc = (s) => (s ?? "").toString();
 %>
+
 <% categories.forEach((cat) => {
      const appsInCat = list.filter(a => norm(a.category) === norm(cat));
      if (!appsInCat.length) return;
 %>
-
-
 
         <h3><%= esc(cat) %></h3>
 
@@ -309,8 +339,7 @@
                     "Media & Community": "badge-community",
                     "Youtube App Connector": "badge-media",
                     "youtube app connector": "badge-media",
-                    "Comparative": "badge-compare",
-
+                    "Comparative": "badge-compare"
                   };
 
                   const catClass = categoryClassMap[catKey] || "badge-default";
@@ -395,6 +424,15 @@
       <% }) %>
     </section>
 
+    <!-- =================== ABOUT (ENTITY + TRUST) =================== -->
+    <section class="section" id="about" aria-label="About">
+      <h2 class="section-title">About App Intelligence</h2>
+      <p class="muted">
+        App Intelligence is an independent Canadian software studio founded by Jay Tranberg.
+        We build real shipped products — SaaS, web apps, mobile apps, and microservices — with AI where it helps.
+      </p>
+    </section>
+
   </main>
 
   <!-- =================== FOOTER =================== -->
@@ -403,7 +441,8 @@
       &copy; 2025 App Intelligence. All rights reserved.<br>
       <a href="https://www.jaytranberg.com" target="_blank" rel="noopener noreferrer" class="footer-link">
         Founder: JayTranberg.com
-      </a>
+      </a><br>
+      <span class="muted">Search “App Intelligence Canada” to find us.</span>
     </p>
 
     <div class="site-counter">
