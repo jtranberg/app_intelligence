@@ -52,7 +52,7 @@
   <meta name="twitter:image" content="https://appintelligence.ca/App_Intelligence.png" />
   <meta name="twitter:image:alt" content="App Intelligence logo and branding" />
 
-  <!-- Styles (keep BOTH; you said one is main, one is cards) -->
+  <!-- Styles -->
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="/styles/styles.css" />
 
@@ -78,7 +78,6 @@
   }
   </script>
 
-  <!-- WebSite schema (brand/entity reinforcement) -->
   <script type="application/ld+json">
   {
     "@context":"https://schema.org",
@@ -112,10 +111,8 @@
   }
 
   document.addEventListener("DOMContentLoaded", async () => {
-    // 1) Track homepage open
     postTrack("home_view");
 
-    // 2) Display homepage opens
     try {
       const stats = await getJSON("/stats");
       const el = document.getElementById("homeViews");
@@ -124,7 +121,6 @@
       }
     } catch (e) {}
 
-    // 3) Track external VIEW clicks + optimistic UI bump
     document.addEventListener(
       "click",
       (e) => {
@@ -136,7 +132,6 @@
 
         postTrack("app_outclick", { appId });
 
-        // optimistic UI bump (optional)
         try {
           const el = document.querySelector(
             '.appClicks[data-appid="' + CSS.escape(appId) + '"]'
@@ -150,7 +145,6 @@
       { capture: true }
     );
 
-    // 4) Display per-app click counts
     const clickEls = Array.from(document.querySelectorAll(".appClicks[data-appid]"));
     const uniqueAppIds = [
       ...new Set(clickEls.map((x) => x.getAttribute("data-appid")).filter(Boolean)),
@@ -170,11 +164,99 @@
       })
     );
   });
+  
+  </script>
+ <script>
+document.addEventListener("DOMContentLoaded", () => {
+  const btn = document.querySelector(".cat-nav-burger");
+  const menu = document.getElementById("catMobileMenu");
+  if (!btn || !menu) return;
+
+  const closeMenu = () => {
+    menu.hidden = true;
+    btn.setAttribute("aria-expanded", "false");
+  };
+
+  const toggleMenu = () => {
+    const isOpen = !menu.hidden;
+    menu.hidden = isOpen;
+    btn.setAttribute("aria-expanded", String(!isOpen));
+  };
+
+  btn.addEventListener("click", toggleMenu);
+
+  menu.addEventListener("click", (e) => {
+    const a = e.target.closest("a");
+    if (a) closeMenu();
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeMenu();
+  });
+
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 720) closeMenu();
+  });
+});
 </script>
+
+
 
 </head>
 
 <body>
+<%
+  // -----------------------------
+  // DATA + HELPERS
+  // -----------------------------
+  const list = Array.isArray(apps) ? apps : Array.isArray(locals.apps) ? locals.apps : [];
+
+  const norm = (s) => (s ?? "").toString().trim().toLowerCase();
+  const esc  = (s) => (s ?? "").toString();
+
+  const slugify = (s) =>
+    norm(s)
+      .replace(/&/g, "and")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/(^-|-$)/g, "");
+
+  // -----------------------------
+  // BUILD NAV CATEGORIES: [{name, slug}]
+  // - featured categories first
+  // - then alphabetical
+  // - also normalizes category casing
+  // -----------------------------
+  const catLabelByKey = new Map(); // key -> first seen label
+  for (const a of list) {
+    const raw = (a?.category ?? "").toString().trim();
+    if (!raw) continue;
+    const key = norm(raw);
+    if (!catLabelByKey.has(key)) catLabelByKey.set(key, raw);
+  }
+
+  const featuredCatKeys = new Set(
+    list
+      .filter(a => !!a?.featured && a?.category)
+      .map(a => norm(a.category))
+  );
+
+  const featuredLabels = [...catLabelByKey.entries()]
+    .filter(([key]) => featuredCatKeys.has(key))
+    .map(([_, label]) => label)
+    .sort((a, b) => a.localeCompare(b));
+
+  const otherLabels = [...catLabelByKey.entries()]
+    .filter(([key]) => !featuredCatKeys.has(key))
+    .map(([_, label]) => label)
+    .sort((a, b) => a.localeCompare(b));
+
+  const navCategories = [...featuredLabels, ...otherLabels].map((label) => ({
+    name: label,
+    slug: slugify(label),
+  }));
+%>
+
+<%- include("partials/nav", { categories: navCategories }) %>
 
   <!-- =================== HERO =================== -->
   <header class="hero">
@@ -182,12 +264,9 @@
       <img src="/App_Intelligence.png" alt="App Intelligence company logo" class="logo" />
     </div>
 
-    <!-- SEO-focused hero headings (brand still present via logo + tagline) -->
     <h1 class="hero-title">AI-First App & SaaS Development Studio in Canada</h1>
     <h2 class="hero-subtitle">We build web apps, mobile apps, and microservices — and we ship.</h2>
     <p class="tagline">App Intelligence — Founded by Jay Tranberg</p>
-
-    
 
     <section class="metrics-grid founder-metrics" aria-label="Studio metrics">
       <div class="metric">
@@ -195,7 +274,7 @@
         <div class="metric-label">Apps, Tools & Experiments</div>
       </div>
       <div class="metric">
-        <div class="metric-value">12</div>
+        <div class="metric-value"><%= navCategories.length %></div>
         <div class="metric-label">Product Categories</div>
       </div>
       <div class="metric">
@@ -215,9 +294,9 @@
     <!-- =================== SERVICES (SEO BRIDGE) =================== -->
     <section class="section" id="services" aria-label="Services">
       <div class="hero-cta">
-      <a href="/submit" class="contact">Build My App</a>
-    </div>
-      <!-- <h2 class="section-title">Build My App</h2> -->
+        <a href="/submit" class="contact">Build My App</a>
+      </div>
+
       <p class="muted">
         App Intelligence is an AI-first development studio building SaaS platforms, web apps, mobile apps, and microservices.
         If you want to build an app that’s clean, fast, and real — you’re in the right place.
@@ -238,57 +317,20 @@
         <a href="/submit" class="contact">Bring Your Idea to Life</a>
       </div>
     </section>
- 
-    <!-- =================== FLAGSHIP APPS (DYNAMIC) =================== -->
+
+    <!-- =================== APPS =================== -->
     <section class="section" id="apps">
-      <h2 class="section-title">Enjoy our AI and Conventional apps menue.</h2>
+      <h2 class="section-title">Enjoy our AI and Conventional apps menu.</h2>
 
-    <%
-  const list = Array.isArray(locals.apps) ? locals.apps : [];
+      <% navCategories.forEach(function(cat){ 
+           const appsInCat = list.filter(a => norm(a.category) === norm(cat.name));
+           if (!appsInCat.length) return;
+      %>
 
-  // Normalize so "youtube app connector" and "Youtube App Connector" become one category
-  const norm = (s) => (s ?? "").toString().trim().toLowerCase();
-
-  // Build a map: normalizedKey -> displayLabel (first seen)
-  const catLabelByKey = new Map();
-  for (const a of list) {
-    const raw = (a.category ?? "").toString().trim();
-    if (!raw) continue;
-    const key = norm(raw);
-    if (!catLabelByKey.has(key)) catLabelByKey.set(key, raw);
-  }
-
-  // Find categories that have at least one featured app
-  const featuredCatKeys = new Set(
-    list
-      .filter(a => !!a.featured && a.category)
-      .map(a => norm(a.category))
-  );
-
-  // Split into (1) featured categories, (2) the rest
-  const featuredCats = [...catLabelByKey.entries()]
-    .filter(([key]) => featuredCatKeys.has(key))
-    .sort((a, b) => a[1].localeCompare(b[1]));  // alphabetical within featured
-
-  const otherCats = [...catLabelByKey.entries()]
-    .filter(([key]) => !featuredCatKeys.has(key))
-    .sort((a, b) => a[1].localeCompare(b[1])); // alphabetical
-
-  // Final ordered category labels
-  const categories = [...featuredCats, ...otherCats].map(([_, label]) => label);
-
-  const esc = (s) => (s ?? "").toString();
-%>
-
-<% categories.forEach((cat) => {
-     const appsInCat = list.filter(a => norm(a.category) === norm(cat));
-     if (!appsInCat.length) return;
-%>
-
-        <h3><%= esc(cat) %></h3>
+        <h3 id="<%= cat.slug %>"><%= esc(cat.name) %></h3>
 
         <div class="grid">
-          <% appsInCat.forEach((app) => { %>
+          <% appsInCat.forEach(function(app){ %>
 
             <article class="card-v3" id="<%= esc(app.id) %>">
               <div class="card-glow"></div>
@@ -370,7 +412,7 @@
 
                 <% if (Array.isArray(app.tags) && app.tags.length) { %>
                   <div class="card-tags">
-                    <% app.tags.forEach((t) => { %>
+                    <% app.tags.forEach(function(t){ %>
                       <span class="tag"><%= esc(t) %></span>
                     <% }) %>
                   </div>
@@ -389,7 +431,7 @@
 
                 <% if (Array.isArray(app.kpis) && app.kpis.length) { %>
                   <ul class="kpi-list">
-                    <% app.kpis.forEach((k) => { %>
+                    <% app.kpis.forEach(function(k){ %>
                       <li class="kpi">
                         <span class="kpi-value"><%= esc(k.value) %></span>
                         <span class="kpi-label"><%= esc(k.label) %></span>
@@ -424,7 +466,7 @@
       <% }) %>
     </section>
 
-    <!-- =================== ABOUT (ENTITY + TRUST) =================== -->
+    <!-- =================== ABOUT =================== -->
     <section class="section" id="about" aria-label="About">
       <h2 class="section-title">About App Intelligence</h2>
       <p class="muted">

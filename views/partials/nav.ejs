@@ -1,0 +1,38 @@
+<div class="cat-nav-wrap">
+  <nav class="cat-nav" aria-label="Category navigation">
+    <div class="cat-nav-inner">
+      <a class="cat-nav-brand" href="/#apps">Apps</a>
+
+      <!-- Desktop links (wrap) -->
+      <div class="cat-nav-links cat-nav-links--desktop">
+        <% (categories || []).forEach(function(c){ %>
+          <a class="cat-link" href="/#<%= c.slug %>"><%= c.name %></a>
+        <% }) %>
+      </div>
+
+      <a class="cat-nav-cta cat-nav-cta--desktop" href="/submit">Build My App</a>
+
+      <!-- Mobile hamburger -->
+      <button
+        class="cat-nav-burger"
+        type="button"
+        aria-label="Open category menu"
+        aria-expanded="false"
+        aria-controls="catMobileMenu"
+      >
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <!-- Mobile dropdown panel -->
+    <div class="cat-nav-mobile" id="catMobileMenu" hidden>
+      <div class="cat-nav-mobile-links">
+        <% (categories || []).forEach(function(c){ %>
+          <a class="cat-link cat-link--mobile" href="/#<%= c.slug %>"><%= c.name %></a>
+        <% }) %>
+      </div>
+
+      <a class="cat-nav-cta cat-nav-cta--mobile" href="/submit">Build My App</a>
+    </div>
+  </nav>
+</div>

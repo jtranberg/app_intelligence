@@ -9,6 +9,46 @@ const favicon = require("serve-favicon");
 const formRoutes = require("./routes/form");
 const trackRoutes = require("./routes/track"); // ✅ ADD THIS
 const apps = require("./data/apps"); // <-- load apps once
+const norm = (s) => (s ?? "").toString().trim().toLowerCase();
+const slugify = (s) =>
+  (s ?? "")
+    .toString()
+    .trim()
+    .toLowerCase()
+    .replace(/&/g, "and")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
+
+function buildCategories(apps) {
+  const labelByKey = new Map();
+
+  for (const a of apps) {
+    const raw = (a.category ?? "").toString().trim();
+    if (!raw) continue;
+    const key = norm(raw);
+    if (!labelByKey.has(key)) labelByKey.set(key, raw);
+  }
+
+  const featuredKeys = new Set(
+    apps.filter((a) => !!a.featured && a.category).map((a) => norm(a.category))
+  );
+
+  const featured = [...labelByKey.entries()]
+    .filter(([key]) => featuredKeys.has(key))
+    .sort((a, b) => a[1].localeCompare(b[1]));
+
+  const rest = [...labelByKey.entries()]
+    .filter(([key]) => !featuredKeys.has(key))
+    .sort((a, b) => a[1].localeCompare(b[1]));
+
+  return [...featured, ...rest].map(([_, name]) => ({
+    name,
+    slug: slugify(name),
+  }));
+}
+
+const categories = buildCategories(apps);
+
 
 dotenv.config();
 const app = express();
@@ -21,11 +61,13 @@ app.set("views", path.join(__dirname, "views"));
 app.use(
   cors({
     origin: [
-      "http://localhost:3000",
-      "http://localhost:5000",
-      "https://appintelligence.ca",
-      "https://www.appintelligence.ca",
-    ],
+  "http://localhost:5173",
+  "http://localhost:3000",
+  "http://localhost:5000",
+  "https://appintelligence.ca",
+  "https://www.appintelligence.ca",
+],
+
     credentials: true,
   })
 );
@@ -42,12 +84,13 @@ app.use(favicon(path.join(__dirname, "public", "favicon.ico")));
 app.use("/api", formRoutes);  // ✅ POST /api/submit and GET /api/admin
 app.use("/", trackRoutes);    // ✅ POST /track, GET /stats, GET /app-stats
 
+
 // (Optional) Convenience redirect so /admin works in browser
 app.get("/admin", (req, res) => res.redirect("/api/admin"));
 
 // Pages
 app.get("/", (req, res) => {
-  res.render("index", { apps });
+  res.render("index", { apps, categories });
 });
 
 app.get("/submit", (req, res) => {

@@ -130,3 +130,127 @@
     pointer-events:none;
   }
 }
+
+/* Category nav */
+.cat-nav-wrap{
+  width: 100%;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  backdrop-filter: blur(10px);
+  background: rgba(10, 14, 26, 0.72);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.cat-nav{
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 10px 14px;
+}
+
+.cat-nav-inner{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.cat-nav-brand{
+  font-weight: 800;
+  letter-spacing: .2px;
+  white-space: nowrap;
+  border-radius: 999px;
+  padding: 10px 12px;
+  color: #fff;
+  background: #6258e7;
+}
+
+/* Desktop links wrap (no horizontal scroll) */
+.cat-nav-links{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  flex: 1 1 520px;
+  min-width: 260px;
+}
+
+.cat-link{
+  white-space: nowrap;
+  padding: 8px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(119, 202, 223, 0.377);
+  color: #fff;
+}
+
+.cat-nav-cta{
+  white-space: nowrap;
+  margin-left: auto;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(124,92,255,.95), rgba(45,212,191,.55));
+  color: white;
+  font-weight: 700;
+}
+
+/* Burger */
+.cat-nav-burger{
+  display: none;
+  margin-left: auto;
+  width: 44px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(79, 127, 231, 0.979);
+  cursor: pointer;
+  padding: 10px;
+}
+
+.cat-nav-burger span{
+  display: block;
+  height: 2px;
+  margin: 5px 0;
+  background: rgba(255,255,255,0.9);
+  border-radius: 2px;
+}
+
+/* Mobile dropdown */
+.cat-nav-mobile{
+  width: 100%;
+  padding: 8px 0 2px;
+}
+
+.cat-nav-mobile-links{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 8px;
+}
+
+.cat-link--mobile{
+  background: rgba(224, 40, 40, 0.08);
+}
+
+.cat-nav-cta--mobile{
+  display: inline-block;
+  margin-top: 10px;
+}
+
+/* Mobile behavior */
+@media (max-width: 720px){
+  .cat-nav-links--desktop,
+  .cat-nav-cta--desktop{
+    display: none !important;
+  }
+
+  .cat-nav-burger{
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 720px){
+  .cat-nav-inner{ flex-wrap: nowrap; }
+  #catMobileMenu{ margin-top: 10px; }
+}
