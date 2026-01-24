@@ -232,6 +232,26 @@ const apps = [
   image: "/the-11-minute-ticket.png",
   featured: false,
 },
+{
+  id: "bank-pdf-magic",
+  title: "Bank PDF Magic",
+  category: "Finance & Automation",
+  tags: ["PDF Parsing", "Excel", "Budgeting"],
+  description:
+    "Upload bank statement PDFs/CSVs and instantly get a zipped budget bundle: cleaned transactions, monthly summaries, and a chart-ready Excel report.",
+  emphasis:
+    "Turns messy statements into usable data in one click — built for fast budgeting, audits, and sanity.",
+  kpis: [
+    { value: "ZIP", label: "Bundle Export" },
+    { value: "Excel", label: "Charts + Sheets" },
+    { value: "PDF+CSV", label: "Inputs" },
+  ],
+  linkUrl: "https://bank-pdf-magic.netlify.app/",
+  linkText: "",
+  image: "/pdf.svg",
+  featured: false,
+},
+
 
   {
     id: "vidocq",
