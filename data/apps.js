@@ -624,6 +624,40 @@ const apps = [
   image: "/contractors-little-black-book.png",
   featured: false,
 },
+{
+  id: "rift-arena",
+  title: "Rift Arena",
+  category: "Gaming",
+  tags: ["Phaser", "Arcade", "Web"],
+  description:
+    "Fast top-down arena shooter with dashing, portals, escalating rounds, and a boss fight loop.",
+  kpis: [
+    { value: "Phaser 3", label: "Engine" },
+    { value: "Rounds", label: "+Drag/+Speed" },
+    { value: "Boss", label: "Attack Patterns" },
+  ],
+  linkUrl: "https://rift-arena.netlify.app/",
+  linkText: "Play",
+  image: "/rift-arena.png",
+},
+{
+  id: "dodge-bomb",
+  title: "Dodge Bomb",
+  category: "Gaming",
+  tags: ["Phaser", "Arcade", "Physics"],
+  description:
+    "Fast-paced platform dodger built in Phaser 3. Jump between platforms, avoid rolling bombs, and survive escalating difficulty every 10 clears.",
+  kpis: [
+    { value: "Phaser 3", label: "Game Engine" },
+    { value: "Physics", label: "Rolling Bombs" },
+    { value: "Endless", label: "Scaling Difficulty" },
+  ],
+  linkUrl: "https://dodge-bomb.netlify.app/",
+  linkText: "Play Game",
+  image: "/dodge-bomb.png",
+}
+
+
 
 
 
