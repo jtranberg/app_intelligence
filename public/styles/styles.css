@@ -76,6 +76,33 @@
 .badge-civic { background: #06b6d4; color: #001; }      /* Civic & Public Interest Tools */
 .badge-media { background: #eab308; color: #111; }      /* Youtube App Connector */
 .badge-compare { background: #247997; color: #111; }    /* Comparative */
+/* Categories (examples) */
+.badge-health { background: #0ea5e9; color: #fff; }
+.badge-creative { background: #a855f7; color: #fff; }
+.badge-saas { background: #22c55e; color: #003; }
+.badge-web3 { background: #6366f1; color: #fff; }
+.badge-data { background: #14b8a6; color: #002; }
+.badge-brand { background: #64748b; color: #fff; }
+.badge-experimental { background: #f97316; color: #000; }
+/* Missing categories used in data/apps.js */
+.badge-community { background: #f59e0b; color: #111; }  /* Media & Community */
+.badge-safety { background: #ef4444; color: #fff; }     /* Public Safety & Travel */
+.badge-civic { background: #06b6d4; color: #001; }      /* Civic & Public Interest Tools */
+.badge-media { background: #eab308; color: #111; }      /* Youtube App Connector */
+.badge-compare { background: #247997; color: #111; }    /* Comparative */
+/* Gaming */
+.badge-gaming {
+  background: #0ea5e9;   /* arcade cyan */
+  color: #fff;
+}
+
+/* Finance */
+.badge-finance {
+  background: #16a34a;   /* money green */
+  color: #002;
+}
+
+
 
 
 /* Tags */
