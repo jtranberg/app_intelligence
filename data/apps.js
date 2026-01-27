@@ -655,8 +655,24 @@ const apps = [
   linkUrl: "https://dodge-bomb.netlify.app/",
   linkText: "Play Game",
   image: "/dodge-bomb.png",
-}
+},
 
+{
+  id: "blaasteroids",
+  title: "Blaasteroids",
+  category: "Gaming",
+  tags: ["Phaser 3", "Arcade", "Asteroids"],
+  description:
+    "Fast, physics-based space shooter with drifting controls, asteroid splitting, debris effects, and escalating difficulty. Inspired by classic Asteroids but with modern polish and particle effects.",
+  kpis: [
+    { value: "Asteroid Split", label: "Dynamic Fragments" },
+    { value: "Particles", label: "Debris FX" },
+    { value: "Smooth Drift", label: "Ship Inertia" },
+  ],
+  linkUrl: "https://blasteroids.netlify.app/",
+  linkText: "Play Game",
+  image: "/blaasteroids.png",
+}
 
 
 
