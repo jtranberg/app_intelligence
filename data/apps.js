@@ -661,10 +661,11 @@ const apps = [
   id: "blaasteroids",
   title: "Blaasteroids",
   category: "Gaming",
-  tags: ["Phaser 3", "Arcade", "Asteroids"],
+  tags: ["Phaser 3", "Arcade", "Asteroids", "PC & Mobile"],
   description:
-    "Fast, physics-based space shooter with drifting controls, asteroid splitting, debris effects, and escalating difficulty. Inspired by classic Asteroids but with modern polish and particle effects.",
+    "Fast, physics-based space shooter playable on desktop and mobile. Features drifting controls, asteroid splitting, debris effects, and escalating difficulty — inspired by classic Asteroids with modern polish and particle effects.",
   kpis: [
+    { value: "PC & Mobile", label: "Cross-Platform Play" },
     { value: "Asteroid Split", label: "Dynamic Fragments" },
     { value: "Particles", label: "Debris FX" },
     { value: "Smooth Drift", label: "Ship Inertia" },
