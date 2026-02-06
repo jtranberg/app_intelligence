@@ -239,7 +239,7 @@
   border-radius: 999px;
   padding: 10px 12px;
   color: #fff;
-  background: #6258e7;
+  background: #58aee7;
 }
 
 /* Desktop links wrap (no horizontal scroll) */
@@ -265,7 +265,7 @@
   margin-left: auto;
   padding: 8px 12px;
   border-radius: 999px;
-  background: linear-gradient(135deg, rgba(124,92,255,.95), rgba(45,212,191,.55));
+  background: linear-gradient(135deg, rgba(92, 176, 255, 0.95), rgba(45,212,191,.55));
   color: white;
   font-weight: 700;
 }
