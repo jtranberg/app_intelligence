@@ -265,7 +265,7 @@
   margin-left: auto;
   padding: 8px 12px;
   border-radius: 999px;
-  background: linear-gradient(135deg, rgba(92, 176, 255, 0.95), rgba(45,212,191,.55));
+  background: linear-gradient(135deg, rgba(92, 195, 255, 0.95), rgba(45,212,191,.55));
   color: white;
   font-weight: 700;
 }
@@ -278,7 +278,7 @@
   height: 40px;
   border-radius: 12px;
   border: 1px solid rgba(255,255,255,0.12);
-  background: rgba(79, 127, 231, 0.979);
+  background: rgba(79, 163, 231, 0.979);
   cursor: pointer;
   padding: 10px;
 }
