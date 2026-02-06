@@ -354,3 +354,21 @@
   align-items: center;
   gap: 14px;
 }
+
+
+.service-list {
+  flex-direction: start;
+  padding-left: 0;
+  margin: 12px 0;
+}
+@media (max-width: 520px) {
+  .role-card__top {
+    align-items: flex-start;
+  }
+
+  .role-card__avatar {
+    width: 48px;
+    height: 48px;
+  }
+}
+
