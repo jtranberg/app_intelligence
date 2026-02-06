@@ -331,3 +331,21 @@
   .cat-nav-inner{ flex-wrap: nowrap; }
   #catMobileMenu{ margin-top: 10px; }
 }
+
+
+.role-card__avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.role-card__avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
