@@ -349,3 +349,8 @@
   object-fit: cover;
   display: block;
 }
+.role-card__top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
