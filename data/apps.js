@@ -36,6 +36,22 @@ const apps = [
     // linkUrl: "https://covercraftspa.netlify.app/",
     image: "/covercraft.png",
   },
+{
+  id: "ana-sonic-syndicator",
+  title: "A.N.A. Sonic Syndicator",
+  category: "AI Operations & Automation",
+  tags: ["Amazon Nova", "Agentic AI", "SaaS", "React", "Express", "MongoDB"],
+  description:
+    "AI operations console for property portfolios. Read-only CMS integration, automated syndication feeds, and agentic AI auditing powered by Amazon Nova.",
+  kpis: [
+    { value: "Agentic", label: "AI Audit Layer" },
+    { value: "XML Export", label: "Syndication" },
+    { value: "Multi-Tenant", label: "SaaS Core" },
+  ],
+  image: "/ana-sonic-syndicator.png",
+},
+
+
 
   {
     id: "soundscapes-chill",

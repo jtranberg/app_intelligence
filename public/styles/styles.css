@@ -376,3 +376,49 @@
   }
 }
 
+.cat-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cat-nav-admin {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 999px;
+  text-decoration: none;
+  border: 1px solid rgba(255,255,255,0.18);
+  background: rgba(255,255,255,0.06);
+  color: rgba(255,255,255,0.92);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.cat-nav-admin:hover {
+  background: rgba(255,255,255,0.10);
+}
+
+/* On mobile, keep it full width like CTA */
+.cat-nav-admin--mobile {
+  width: 100%;
+  justify-content: center;
+  margin-top: 10px;
+}
+.footer-admin {
+  margin-top: 10px;
+  text-align: center;
+}
+
+.admin-link {
+  font-size: 12px;
+  opacity: 0.45;
+  text-decoration: none;
+  color: inherit;
+}
+
+.admin-link:hover {
+  opacity: 0.85;
+}
+
