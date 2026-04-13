@@ -301,7 +301,7 @@ const apps = [
     { value: "Global CO₂", label: "NOAA Data" },
     { value: "Insight UI", label: "Action Driven" },
   ],
-  linkUrl: "https://be-brave-to-breath.netlify.app/",
+  linkUrl: "https://be-brave-enough-to-breath.netlify.app/",
   image: "/beBraveEnoughToBreath.png",
 },
 
