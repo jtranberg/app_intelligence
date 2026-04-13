@@ -289,7 +289,21 @@ const apps = [
     featured: false,
   },
 
- 
+ {
+  id: "be-brave-to-breathe",
+  title: "Be Brave To Breathe",
+  category: "Environmental Intelligence",
+  tags: ["Weather", "Air Quality", "CO2", "React", "Node"],
+  description:
+    "Atmospheric intelligence platform that transforms weather, air quality, and global CO₂ data into real-time environmental insights and actionable awareness.",
+  kpis: [
+    { value: "Real-Time", label: "Weather + AQI" },
+    { value: "Global CO₂", label: "NOAA Data" },
+    { value: "Insight UI", label: "Action Driven" },
+  ],
+  linkUrl: "https://be-brave-to-breath.netlify.app/",
+  image: "/beBraveEnoughToBreath.png",
+},
 
   {
     id: "travel-checklist-plus",
