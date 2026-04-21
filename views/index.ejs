@@ -6,10 +6,7 @@
 
   <!-- Primary SEO -->
   <title>App Intelligence — AI Enabled App & SaaS Development Studio in Canada</title>
-  <meta
-    name="description"
-    content="App Intelligence is an AI-first development studio in Canada building SaaS, web apps, mobile apps, and microservices. Explore real shipped products: Dr. Epidermis, Covercraft, Color Mixer Pro, and more."
-  />
+  <meta name="description" content="App Intelligence is a custom app builder in Canada building SaaS, web apps, mobile apps, and AI-powered software. Build your app fast with real shipped products." />
   <link rel="canonical" href="https://appintelligence.ca/" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="App Intelligence" />
@@ -51,32 +48,40 @@
   />
   <meta name="twitter:image" content="https://appintelligence.ca/App_Intelligence.png" />
   <meta name="twitter:image:alt" content="App Intelligence logo and branding" />
-
+<meta name="keywords" content="app builder, custom app builder, AI app builder, SaaS development, web app development, mobile app development, Canada app developer, build my app, MVP development, AI software development">
   <!-- Styles -->
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="/styles/styles.css" />
 
   <!-- Schema.org JSON-LD -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "App Intelligence",
-    "url": "https://appintelligence.ca/",
-    "logo": "https://appintelligence.ca/App_Intelligence.png",
-    "description": "AI-first development studio building SaaS, web apps, mobile apps, and microservices.",
-    "areaServed": "CA",
-    "founder": {
-      "@type": "Person",
-      "name": "Jay Tranberg",
-      "url": "https://www.jaytranberg.com/"
-    },
-    "sameAs": [
-      "https://www.jaytranberg.com/",
-      "https://www.tranberginnovations.com/"
-    ]
-  }
-  </script>
+
+  
+ <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "App Intelligence",
+  "url": "https://appintelligence.ca/",
+  "logo": "https://appintelligence.ca/App_Intelligence.png",
+  "description": "AI-first development studio building SaaS, web apps, mobile apps, and microservices.",
+  "areaServed": "CA",
+  "knowsAbout": [
+    "App Development",
+    "Custom App Builder",
+    "AI Apps",
+    "SaaS Development"
+  ],
+  "founder": {
+    "@type": "Person",
+    "name": "Jay Tranberg",
+    "url": "https://www.jaytranberg.com/"
+  },
+  "sameAs": [
+    "https://www.jaytranberg.com/",
+    "https://www.tranberginnovations.com/"
+  ]
+}
+</script>
 
   <script type="application/ld+json">
   {
@@ -264,7 +269,7 @@ document.addEventListener("DOMContentLoaded", () => {
       <img src="/App_Intelligence.png" alt="App Intelligence company logo" class="logo" />
     </div>
 
-    <h1 class="hero-title">AI Enabled Apps & SaaS Development Studio in Canada</h1>
+    <h1 class="hero-title">Custom App Builder & AI App Development Studio in Canada</h1>
     <h2 class="hero-subtitle">We build web apps, mobile apps, and microservices — and we ship.</h2>
    
 
@@ -301,6 +306,13 @@ document.addEventListener("DOMContentLoaded", () => {
         App Intelligence is an AI-first development studio building SaaS platforms, web apps, mobile apps, and microservices.
         If you want to build an app that’s clean, fast, and real — you’re in the right place.
       </p>
+      <section class="section" id="app-builder">
+  <h2>Custom App Builder Services</h2>
+  <p>
+    We help founders and businesses build apps from scratch — from idea to live product.
+    Whether you need a web app, SaaS platform, or AI-powered tool, we act as your full-service app builder.
+  </p>
+</section>
 
       <ul class="service-list">
         <li><strong>MVP builds</strong> — validate fast, launch clean</li>
@@ -308,10 +320,13 @@ document.addEventListener("DOMContentLoaded", () => {
         <li><strong>Web apps</strong> — modern UX, responsive UI, performance</li>
         <li><strong>Microservices</strong> — APIs, integrations, automation</li>
       </ul>
-
+<p class="muted">
+Looking for an app builder in Canada? We design and build custom apps, SaaS platforms, and AI-powered tools from idea to launch.
+</p>
       <p class="muted">
         You own the code. No lock-in. Clear scope. Shipped results.
       </p>
+      
 
       
     </section>
@@ -566,23 +581,61 @@ document.addEventListener("DOMContentLoaded", () => {
 </div>
 
 </section>
-
+<%- include("partials/seo-boost") %>
 </main>
 
 <!-- =================== FOOTER =================== -->
 <footer class="footer">
-  <p>
-    &copy; 2025 App Intelligence.CA All rights reserved.
-  </p>
 
-  <div class="site-counter">
-    <span class="muted">Homepage Visits:</span>
-    <strong id="homeViews">—</strong>
+  <div class="footer-grid">
+
+    <!-- Brand -->
+    <div class="footer-col">
+      <h3 class="footer-logo">App Intelligence</h3>
+      <p class="muted">
+        Custom app builder in Canada creating AI-powered apps, SaaS platforms, and modern web solutions.
+      </p>
+    </div>
+
+    <!-- Navigation -->
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <ul class="footer-links">
+  <li><a href="/">Home</a></li>
+  <li><a href="#apps">Apps</a></li>
+  <li><a href="#services">Services</a></li>
+  <li><a href="/app-builder">App Builder</a></li>
+  <li><a href="/submit">Build My App</a></li>
+</ul>
+    </div>
+
+    <!-- Contact -->
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul class="footer-links">
+        <li><a href="/submit">Start a Project</a></li>
+        <li><a href="https://www.jaytranberg.com/" target="_blank">Portfolio</a></li>
+      </ul>
+
+      <div class="site-counter">
+        <span class="muted">Homepage Visits:</span>
+        <strong id="homeViews">—</strong>
+      </div>
+    </div>
+
   </div>
 
-  <!-- <div class="footer-admin">
-    <a href="/admin" class="admin-link">Admin</a>
-  </div> -->
+  <!-- Divider -->
+  <div class="footer-divider"></div>
+
+  <!-- Role Card SEO Block -->
+  
+
+  <!-- Bottom -->
+  <div class="footer-bottom">
+    <p>&copy; 2025 App Intelligence.CA All rights reserved.</p>
+  </div>
+
 </footer>
 
 

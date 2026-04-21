@@ -422,3 +422,149 @@
   opacity: 0.85;
 }
 
+.footer {
+  padding: 3rem 1.5rem;
+  background: #0b0f1a;
+  color: #e6e6e6;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.footer-col h4,
+.footer-logo {
+  margin-bottom: 0.75rem;
+  color: #ffffff;
+}
+
+.footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-links li {
+  margin-bottom: 0.5rem;
+}
+
+.footer-links a {
+  color: #b0b7c3;
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  color: #ffffff;
+}
+
+.footer-divider {
+  height: 1px;
+  background: rgba(255,255,255,0.1);
+  margin: 2rem 0;
+}
+
+.footer-role {
+  margin-bottom: 2rem;
+}
+
+.footer-bottom {
+  text-align: center;
+  font-size: 0.85rem;
+  color: #888;
+}
+.seo-boost {
+  margin-top: 2rem;
+}
+
+.seo-boost-card {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.seo-boost-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 1rem;
+  align-items: center;
+}
+
+.footer-mini-link {
+  color: #b7c2d0;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.footer-mini-link:hover {
+  color: #fff;
+}
+.seo-boost-card {
+  padding: 2rem;
+}
+
+.seo-boost-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 0.6fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.seo-boost-main {
+  text-align: left;
+}
+
+.seo-boost-main .role-card__title {
+  margin-bottom: 0.35rem;
+}
+
+.seo-boost-main .role-card__role {
+  margin-bottom: 1rem;
+}
+
+.seo-boost-main .role-card__desc {
+  max-width: 760px;
+  line-height: 1.6;
+  margin-bottom: 0.9rem;
+}
+
+.seo-boost-side {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+}
+
+.seo-boost-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  margin-top: 1.25rem;
+}
+
+.seo-boost-links .contact {
+  font-size: 1.1rem;
+  padding: 0.7rem 1.2rem;
+}
+
+.footer-mini-link {
+  color: #b8c2d1;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.footer-mini-link:hover {
+  color: #fff;
+}
+
+@media (max-width: 800px) {
+  .seo-boost-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .seo-boost-side {
+    justify-content: flex-start;
+  }
+}
