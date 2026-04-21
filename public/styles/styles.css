@@ -77,6 +77,31 @@ html {
 .card-collapsible:hover {
   transform: translateY(-2px);
 }
+.proof-section {
+  margin-top: 2.5rem;
+  padding: 2rem 1.5rem;
+  border-radius: 18px;
+
+  background: rgba(123, 205, 243, 0.113);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.25),
+    inset 0 0 0 1px rgba(255,255,255,0.02);
+}
+
+.proof-highlight {
+  margin-top: 1rem;
+  font-weight: 800;
+  font-size: 1.2rem;
+  color: #ffffff;
+  text-align: center;
+  letter-spacing: 0.02em;
+  text-shadow: 0 0 12px rgba(72,196,255,0.25);
+}
 
 /* =========================================================
    1. CARD MEDIA
