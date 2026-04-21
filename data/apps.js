@@ -40,9 +40,9 @@ const apps = [
   id: "ana-sonic-syndicator",
   title: "A.N.A. Sonic Syndicator",
   category: "AI Operations & Automation",
-  tags: ["Amazon Nova", "Agentic AI", "SaaS", "React", "Express", "MongoDB"],
+  tags: [ "Agentic AI", "SaaS", "React", "Express", "MongoDB"],
   description:
-    "AI operations console for property portfolios. Read-only CMS integration, automated syndication feeds, and agentic AI auditing powered by Amazon Nova.",
+    "AI operations console for property portfolios. Read-only CMS integration, automated syndication feeds, and agentic AI auditing.",
   kpis: [
     { value: "Agentic", label: "AI Audit Layer" },
     { value: "XML Export", label: "Syndication" },
