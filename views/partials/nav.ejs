@@ -1,38 +1,70 @@
 <div class="cat-nav-wrap">
-  <nav class="cat-nav" aria-label="Category navigation">
-    <div class="cat-nav-inner">
-      <a class="cat-nav-brand" href="/#apps">Apps</a>
+  <nav class="cat-nav" aria-label="Main navigation">
 
-      <!-- Desktop links (wrap) -->
-      <div class="cat-nav-links cat-nav-links--desktop">
-        <% (categories || []).forEach(function(c){ %>
-          <a class="cat-link" href="/#<%= c.slug %>"><%= c.name %></a>
-        <% }) %>
+    <!-- TOP ROW -->
+    <div class="cat-nav-inner">
+
+      <!-- LEFT: Brand -->
+      <a class="cat-nav-brand" href="/">
+        App Intelligence
+      </a>
+
+      <!-- CENTER: Core Nav -->
+      <div class="cat-nav-core cat-nav-core--desktop">
+        <a href="/#services">Services</a>
+        <a href="/#apps">Apps</a>
+        <a href="/#about">About</a>
       </div>
 
-      <a class="cat-nav-cta cat-nav-cta--desktop" href="/submit">Build My App</a>
+      <!-- RIGHT: Actions -->
+      <div class="cat-nav-actions">
+        <a class="cat-nav-cta cat-nav-cta--desktop" href="/submit">
+          Build My App
+        </a>
 
-      <!-- Mobile hamburger -->
-      <button
-        class="cat-nav-burger"
-        type="button"
-        aria-label="Open category menu"
-        aria-expanded="false"
-        aria-controls="catMobileMenu"
-      >
-        <span></span><span></span><span></span>
-      </button>
+        <!-- Mobile burger -->
+        <button
+          class="cat-nav-burger"
+          type="button"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="catMobileMenu"
+        >
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+
     </div>
 
-    <!-- Mobile dropdown panel -->
+    <!-- SECOND ROW: Categories desktop -->
+    <div class="cat-nav-links cat-nav-links--desktop">
+      <% (categories || []).forEach(function(c){ %>
+        <a class="cat-link" href="/#<%= c.slug %>"><%= c.name %></a>
+      <% }) %>
+    </div>
+
+    <!-- MOBILE MENU -->
     <div class="cat-nav-mobile" id="catMobileMenu" hidden>
+
+      <div class="cat-nav-mobile-core">
+        <a href="/#services">Services</a>
+        <a href="/#apps">Apps</a>
+        <a href="/#about">About</a>
+      </div>
+
       <div class="cat-nav-mobile-links">
         <% (categories || []).forEach(function(c){ %>
-          <a class="cat-link cat-link--mobile" href="/#<%= c.slug %>"><%= c.name %></a>
+          <a class="cat-link cat-link--mobile" href="/#<%= c.slug %>">
+            <%= c.name %>
+          </a>
         <% }) %>
       </div>
 
-      <a class="cat-nav-cta cat-nav-cta--mobile" href="/submit">Build My App</a>
+      <a class="cat-nav-cta cat-nav-cta--mobile" href="/submit">
+        Build My App
+      </a>
+
     </div>
+
   </nav>
 </div>

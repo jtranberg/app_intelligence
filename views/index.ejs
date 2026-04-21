@@ -5,11 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <!-- Primary SEO -->
-  <title>App Intelligence — AI Enabled App & SaaS Development Studio in Canada</title>
-  <meta name="description" content="App Intelligence is a custom app builder in Canada building SaaS, web apps, mobile apps, and AI-powered software. Build your app fast with real shipped products." />
+  <title>Custom App Builder in Canada | AI App Development & SaaS | App Intelligence</title>
+  <meta
+    name="description"
+    content="App Intelligence is a custom app builder in Canada building SaaS, web apps, mobile apps, and AI-powered software. Build your app fast with real shipped products."
+  />
   <link rel="canonical" href="https://appintelligence.ca/" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="App Intelligence" />
+  <meta
+    name="keywords"
+    content="app builder, custom app builder, AI app builder, SaaS development, web app development, mobile app development, Canada app developer, build my app, MVP development, AI software development"
+  />
 
   <!-- Performance: fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -26,10 +33,10 @@
 
   <!-- Open Graph -->
   <meta property="og:site_name" content="App Intelligence" />
-  <meta property="og:title" content="App Intelligence — AI-First App & SaaS Development Studio" />
+  <meta property="og:title" content="Custom App Builder in Canada | App Intelligence" />
   <meta
     property="og:description"
-    content="We build real, shipped products: SaaS, web, mobile, and microservices — powered by AI where it helps. Explore our flagship apps and live demos."
+    content="We build real, shipped products: SaaS, web apps, mobile apps, and microservices — powered by AI where it helps. Explore our flagship apps and live demos."
   />
   <meta property="og:image" content="https://appintelligence.ca/App_Intelligence.png" />
   <meta property="og:image:width" content="1200" />
@@ -41,172 +48,167 @@
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="App Intelligence — Build Smart SaaS with AI" />
+  <meta name="twitter:title" content="Custom App Builder in Canada | App Intelligence" />
   <meta
     name="twitter:description"
     content="AI-first studio building SaaS, web apps, mobile apps, and microservices. See live demos and flagship products."
   />
   <meta name="twitter:image" content="https://appintelligence.ca/App_Intelligence.png" />
   <meta name="twitter:image:alt" content="App Intelligence logo and branding" />
-<meta name="keywords" content="app builder, custom app builder, AI app builder, SaaS development, web app development, mobile app development, Canada app developer, build my app, MVP development, AI software development">
+
   <!-- Styles -->
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="/styles/styles.css" />
 
   <!-- Schema.org JSON-LD -->
-
-  
- <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "App Intelligence",
-  "url": "https://appintelligence.ca/",
-  "logo": "https://appintelligence.ca/App_Intelligence.png",
-  "description": "AI-first development studio building SaaS, web apps, mobile apps, and microservices.",
-  "areaServed": "CA",
-  "knowsAbout": [
-    "App Development",
-    "Custom App Builder",
-    "AI Apps",
-    "SaaS Development"
-  ],
-  "founder": {
-    "@type": "Person",
-    "name": "Jay Tranberg",
-    "url": "https://www.jaytranberg.com/"
-  },
-  "sameAs": [
-    "https://www.jaytranberg.com/",
-    "https://www.tranberginnovations.com/"
-  ]
-}
-</script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "App Intelligence",
+    "url": "https://appintelligence.ca/",
+    "logo": "https://appintelligence.ca/App_Intelligence.png",
+    "description": "AI-first development studio building SaaS, web apps, mobile apps, and microservices.",
+    "areaServed": "CA",
+    "knowsAbout": [
+      "App Development",
+      "Custom App Builder",
+      "AI Apps",
+      "SaaS Development"
+    ],
+    "founder": {
+      "@type": "Person",
+      "name": "Jay Tranberg",
+      "url": "https://www.jaytranberg.com/"
+    },
+    "sameAs": [
+      "https://www.jaytranberg.com/",
+      "https://www.tranberginnovations.com/"
+    ]
+  }
+  </script>
 
   <script type="application/ld+json">
   {
-    "@context":"https://schema.org",
-    "@type":"WebSite",
-    "name":"App Intelligence",
-    "url":"https://appintelligence.ca/"
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "App Intelligence",
+    "url": "https://appintelligence.ca/"
   }
   </script>
-
+<script src="/js/cards.js"></script>
   <!-- Tracking + counters -->
   <script>
-  async function postTrack(event, props = {}) {
-    try {
-      await fetch("/track", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          event,
-          props,
-          path: window.location.pathname,
-          ts: Date.now()
-        }),
-        keepalive: true
-      });
-    } catch (e) {}
-  }
+    async function postTrack(event, props = {}) {
+      try {
+        await fetch("/track", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            event,
+            props,
+            path: window.location.pathname,
+            ts: Date.now()
+          }),
+          keepalive: true
+        });
+      } catch (e) {}
+    }
 
-  async function getJSON(url) {
-    const r = await fetch(url, { cache: "no-store" });
-    return await r.json();
-  }
+    async function getJSON(url) {
+      const r = await fetch(url, { cache: "no-store" });
+      return await r.json();
+    }
 
-  document.addEventListener("DOMContentLoaded", async () => {
-    postTrack("home_view");
+    document.addEventListener("DOMContentLoaded", async () => {
+      postTrack("home_view");
 
-    try {
-      const stats = await getJSON("/stats");
-      const el = document.getElementById("homeViews");
-      if (el && typeof stats.homeViews !== "undefined") {
-        el.textContent = Number(stats.homeViews || 0).toLocaleString();
-      }
-    } catch (e) {}
+      try {
+        const stats = await getJSON("/stats");
+        const el = document.getElementById("homeViews");
+        if (el && typeof stats.homeViews !== "undefined") {
+          el.textContent = Number(stats.homeViews || 0).toLocaleString();
+        }
+      } catch (e) {}
 
-    document.addEventListener(
-      "click",
-      (e) => {
-        const a = e.target.closest && e.target.closest("a.store-link[data-appid]");
-        if (!a) return;
+      document.addEventListener(
+        "click",
+        (e) => {
+          const a = e.target.closest && e.target.closest("a.store-link[data-appid]");
+          if (!a) return;
 
-        const appId = a.getAttribute("data-appid");
-        if (!appId) return;
+          const appId = a.getAttribute("data-appid");
+          if (!appId) return;
 
-        postTrack("app_outclick", { appId });
+          postTrack("app_outclick", { appId });
 
-        try {
-          const el = document.querySelector(
-            '.appClicks[data-appid="' + CSS.escape(appId) + '"]'
-          );
-          if (el) {
-            const current = Number(String(el.textContent).replace(/,/g, "")) || 0;
-            el.textContent = (current + 1).toLocaleString();
-          }
-        } catch (err) {}
-      },
-      { capture: true }
-    );
+          try {
+            const el = document.querySelector(
+              '.appClicks[data-appid="' + CSS.escape(appId) + '"]'
+            );
+            if (el) {
+              const current = Number(String(el.textContent).replace(/,/g, "")) || 0;
+              el.textContent = (current + 1).toLocaleString();
+            }
+          } catch (err) {}
+        },
+        { capture: true }
+      );
 
-    const clickEls = Array.from(document.querySelectorAll(".appClicks[data-appid]"));
-    const uniqueAppIds = [
-      ...new Set(clickEls.map((x) => x.getAttribute("data-appid")).filter(Boolean)),
-    ];
+      const clickEls = Array.from(document.querySelectorAll(".appClicks[data-appid]"));
+      const uniqueAppIds = [
+        ...new Set(clickEls.map((x) => x.getAttribute("data-appid")).filter(Boolean)),
+      ];
 
-    await Promise.all(
-      uniqueAppIds.map(async (appId) => {
-        try {
-          const d = await getJSON("/app-stats?appId=" + encodeURIComponent(appId));
-          const clicks = Number(d.clicks || 0).toLocaleString();
-          document
-            .querySelectorAll('.appClicks[data-appid="' + CSS.escape(appId) + '"]')
-            .forEach((node) => {
-              node.textContent = clicks;
-            });
-        } catch (e) {}
-      })
-    );
-  });
-  
+      await Promise.all(
+        uniqueAppIds.map(async (appId) => {
+          try {
+            const d = await getJSON("/app-stats?appId=" + encodeURIComponent(appId));
+            const clicks = Number(d.clicks || 0).toLocaleString();
+            document
+              .querySelectorAll('.appClicks[data-appid="' + CSS.escape(appId) + '"]')
+              .forEach((node) => {
+                node.textContent = clicks;
+              });
+          } catch (e) {}
+        })
+      );
+    });
   </script>
- <script>
-document.addEventListener("DOMContentLoaded", () => {
-  const btn = document.querySelector(".cat-nav-burger");
-  const menu = document.getElementById("catMobileMenu");
-  if (!btn || !menu) return;
 
-  const closeMenu = () => {
-    menu.hidden = true;
-    btn.setAttribute("aria-expanded", "false");
-  };
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const btn = document.querySelector(".cat-nav-burger");
+      const menu = document.getElementById("catMobileMenu");
+      if (!btn || !menu) return;
 
-  const toggleMenu = () => {
-    const isOpen = !menu.hidden;
-    menu.hidden = isOpen;
-    btn.setAttribute("aria-expanded", String(!isOpen));
-  };
+      const closeMenu = () => {
+        menu.hidden = true;
+        btn.setAttribute("aria-expanded", "false");
+      };
 
-  btn.addEventListener("click", toggleMenu);
+      const toggleMenu = () => {
+        const isOpen = !menu.hidden;
+        menu.hidden = isOpen;
+        btn.setAttribute("aria-expanded", String(!isOpen));
+      };
 
-  menu.addEventListener("click", (e) => {
-    const a = e.target.closest("a");
-    if (a) closeMenu();
-  });
+      btn.addEventListener("click", toggleMenu);
 
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") closeMenu();
-  });
+      menu.addEventListener("click", (e) => {
+        const a = e.target.closest("a");
+        if (a) closeMenu();
+      });
 
-  window.addEventListener("resize", () => {
-    if (window.innerWidth > 720) closeMenu();
-  });
-});
-</script>
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeMenu();
+      });
 
-
-
+      window.addEventListener("resize", () => {
+        if (window.innerWidth > 720) closeMenu();
+      });
+    });
+  </script>
 </head>
 
 <body>
@@ -226,12 +228,9 @@ document.addEventListener("DOMContentLoaded", () => {
       .replace(/(^-|-$)/g, "");
 
   // -----------------------------
-  // BUILD NAV CATEGORIES: [{name, slug}]
-  // - featured categories first
-  // - then alphabetical
-  // - also normalizes category casing
+  // BUILD NAV CATEGORIES
   // -----------------------------
-  const catLabelByKey = new Map(); // key -> first seen label
+  const catLabelByKey = new Map();
   for (const a of list) {
     const raw = (a?.category ?? "").toString().trim();
     if (!raw) continue;
@@ -263,333 +262,324 @@ document.addEventListener("DOMContentLoaded", () => {
 
 <%- include("partials/nav", { categories: navCategories }) %>
 
-  <!-- =================== HERO =================== -->
-  <header class="hero">
-    <div class="hero-top">
-      <img src="/App_Intelligence.png" alt="App Intelligence company logo" class="logo" />
+<!-- =================== HERO =================== -->
+<header class="hero">
+  <div class="hero-top">
+    <img src="/App_Intelligence.png" alt="App Intelligence company logo" class="logo" />
+  </div>
+
+  <h1 class="hero-title">Custom App Builder & AI App Development Studio in Canada</h1>
+  <h2 class="hero-subtitle">We build web apps, mobile apps, and microservices — and we ship.</h2>
+
+  <section class="metrics-grid founder-metrics" aria-label="Studio metrics">
+    <div class="metric">
+      <div class="metric-value">30+</div>
+      <div class="metric-label">Apps, Tools & Experiments</div>
+    </div>
+    <div class="metric">
+      <div class="metric-value"><%= navCategories.length %></div>
+      <div class="metric-label">Product Categories</div>
+    </div>
+    <div class="metric">
+      <div class="metric-value">CI/CD</div>
+      <div class="metric-label">Ship Fast, Safely</div>
+    </div>
+    <div class="metric">
+      <div class="metric-value">Netlify + Render</div>
+      <div class="metric-label">Deploy Footprint</div>
+    </div>
+  </section>
+</header>
+
+<!-- =================== MAIN =================== -->
+<main class="container">
+
+  <!-- =================== SERVICES =================== -->
+  <section class="section" id="services" aria-label="Services">
+    <div class="hero-cta">
+      <a href="/submit" class="contact">Build My App</a>
     </div>
 
-    <h1 class="hero-title">Custom App Builder & AI App Development Studio in Canada</h1>
-    <h2 class="hero-subtitle">We build web apps, mobile apps, and microservices — and we ship.</h2>
-   
+    <p class="muted">
+      App Intelligence is an AI-first development studio building SaaS platforms, web apps, mobile apps, and microservices.
+      If you want to build an app that’s clean, fast, and real — you’re in the right place.
+    </p>
 
-    <section class="metrics-grid founder-metrics" aria-label="Studio metrics">
-      <div class="metric">
-        <div class="metric-value">30+</div>
-        <div class="metric-label">Apps, Tools & Experiments</div>
-      </div>
-      <div class="metric">
-        <div class="metric-value"><%= navCategories.length %></div>
-        <div class="metric-label">Product Categories</div>
-      </div>
-      <div class="metric">
-        <div class="metric-value">CI/CD</div>
-        <div class="metric-label">Ship Fast, Safely</div>
-      </div>
-      <div class="metric">
-        <div class="metric-value">Netlify + Render</div>
-        <div class="metric-label">Deploy Footprint</div>
-      </div>
-    </section>
-  </header>
+    <h2>Custom App Builder Services</h2>
+    <p class="muted">
+      We help founders and businesses build apps from scratch — from idea to live product.
+      Whether you need a web app, SaaS platform, or AI-powered tool, we act as your full-service app builder.
+    </p>
 
-  <!-- =================== MAIN =================== -->
-  <main class="container">
+    <ul class="service-list">
+      <li><strong>MVP builds</strong> — validate fast, launch clean</li>
+      <li><strong>SaaS platforms</strong> — auth, billing, dashboards, workflows</li>
+      <li><strong>Web apps</strong> — modern UX, responsive UI, performance</li>
+      <li><strong>Microservices</strong> — APIs, integrations, automation</li>
+    </ul>
 
-    <!-- =================== SERVICES (SEO BRIDGE) =================== -->
-    <section class="section" id="services" aria-label="Services">
-      <div class="hero-cta">
-        <a href="/submit" class="contact">Build My App</a>
-      </div>
+    <p class="muted">
+      Looking for an app builder in Canada? We design and build custom apps, SaaS platforms, and AI-powered tools from idea to launch.
+    </p>
 
-      <p class="muted">
-        App Intelligence is an AI-first development studio building SaaS platforms, web apps, mobile apps, and microservices.
-        If you want to build an app that’s clean, fast, and real — you’re in the right place.
-      </p>
-      <section class="section" id="app-builder">
-  <h2>Custom App Builder Services</h2>
-  <p>
-    We help founders and businesses build apps from scratch — from idea to live product.
-    Whether you need a web app, SaaS platform, or AI-powered tool, we act as your full-service app builder.
-  </p>
-</section>
+    <p class="muted">
+      You own the code. No lock-in. Clear scope. Shipped results.
+    </p>
+  </section>
 
-      <ul class="service-list">
-        <li><strong>MVP builds</strong> — validate fast, launch clean</li>
-        <li><strong>SaaS platforms</strong> — auth, billing, dashboards, workflows</li>
-        <li><strong>Web apps</strong> — modern UX, responsive UI, performance</li>
-        <li><strong>Microservices</strong> — APIs, integrations, automation</li>
-      </ul>
-<p class="muted">
-Looking for an app builder in Canada? We design and build custom apps, SaaS platforms, and AI-powered tools from idea to launch.
-</p>
-      <p class="muted">
-        You own the code. No lock-in. Clear scope. Shipped results.
-      </p>
-      
+  <!-- =================== APPS =================== -->
+  <!-- =================== APPS =================== -->
+  <section class="section" id="apps">
+    <h2 class="section-title">Enjoy our AI and Conventional apps menu.</h2>
 
-      
-    </section>
+    <% navCategories.forEach(function(cat){ 
+         const appsInCat = list.filter(a => norm(a.category) === norm(cat.name));
+         if (!appsInCat.length) return;
+    %>
 
-    <!-- =================== APPS =================== -->
-    <section class="section" id="apps">
-      <h2 class="section-title">Enjoy our AI and Conventional apps menu.</h2>
+      <h3 id="<%= cat.slug %>"><%= esc(cat.name) %></h3>
 
-      <% navCategories.forEach(function(cat){ 
-           const appsInCat = list.filter(a => norm(a.category) === norm(cat.name));
-           if (!appsInCat.length) return;
-      %>
+      <div class="grid">
+        <% appsInCat.forEach(function(app){ %>
 
-        <h3 id="<%= cat.slug %>"><%= esc(cat.name) %></h3>
+          <article class="card-v3 card-collapsible" id="<%= esc(app.id) %>">
+            <div class="card-glow"></div>
 
-        <div class="grid">
-          <% appsInCat.forEach(function(app){ %>
+            <% if (app.image) { %>
+              <div class="card-media">
+                <img
+                  src="<%= esc(app.image) %>"
+                  alt="<%= esc(app.title) %> screenshot"
+                  loading="lazy"
+                />
+              </div>
+            <% } %>
 
-            <article class="card-v3" id="<%= esc(app.id) %>">
-              <div class="card-glow"></div>
+            <div class="card-head">
+              <h4 class="card-title"><%= esc(app.title) %></h4>
 
-              <% if (app.image) { %>
-                <div class="card-media">
-                  <img
-                    src="<%= esc(app.image) %>"
-                    alt="<%= esc(app.title) %> screenshot"
-                    loading="lazy"
-                  />
+              <%
+                const catKey = esc(app.category || "");
+                const isFeatured = !!app.featured;
+
+                const isLive =
+                  (Array.isArray(app.kpis) &&
+                    app.kpis.some(k => (k?.value || "").toString().toLowerCase().includes("live")))
+                  || !!app.linkUrl;
+
+                const isInProgress =
+                  Array.isArray(app.kpis) && app.kpis.some(k => {
+                    const v = ((k?.value || "") + " " + (k?.label || "")).toLowerCase();
+                    return v.includes("in progress") || v.includes("planned") || v.includes("ongoing");
+                  });
+
+                const isAI =
+                  Array.isArray(app.tags) && app.tags.some(t => {
+                    const x = (t || "").toLowerCase();
+                    return x.includes("ai") || x.includes("genai") || x.includes("tensorflow") || x.includes("llm");
+                  });
+
+                const categoryClassMap = {
+                  "Healthcare & Diagnostics": "badge-health",
+                  "Creative & Media": "badge-creative",
+                  "SaaS & Productivity": "badge-saas",
+                  "Web3 & Blockchain": "badge-web3",
+                  "Civic & Public Interest Tools": "badge-civic",
+                  "Experimental & Explorations": "badge-experimental",
+                  "Brand & Web": "badge-brand",
+                  "Public Safety & Travel": "badge-safety",
+                  "Data & Analytics": "badge-data",
+                  "Media & Community": "badge-community",
+                  "Youtube App Connector": "badge-media",
+                  "youtube app connector": "badge-media",
+                  "Comparative": "badge-compare",
+                  "Gaming": "badge-gaming",
+                  "Finance & Automation": "badge-finance"
+                };
+
+                const catClass = categoryClassMap[catKey] || "badge-default";
+              %>
+
+              <div class="badge-row" aria-label="App badges">
+                <span class="badge badge-category <%= catClass %>">
+                  <span class="badge-dot"></span>
+                  <%= catKey || "Uncategorized" %>
+                </span>
+
+                <% if (isFeatured) { %>
+                  <span class="badge badge-featured">★ Featured</span>
+                <% } %>
+
+                <% if (isLive) { %>
+                  <span class="badge badge-live">● Live</span>
+                <% } %>
+
+                <% if (isInProgress) { %>
+                  <span class="badge badge-wip">⧗ In Progress</span>
+                <% } %>
+
+                <% if (isAI) { %>
+                  <span class="badge badge-ai">AI</span>
+                <% } %>
+              </div>
+
+              <% if (Array.isArray(app.tags) && app.tags.length) { %>
+                <div class="card-tags">
+                  <% app.tags.forEach(function(t){ %>
+                    <span class="tag"><%= esc(t) %></span>
+                  <% }) %>
                 </div>
               <% } %>
+            </div>
 
-              <div class="card-head">
-                <h4 class="card-title"><%= esc(app.title) %></h4>
+            <div class="card-body">
+              <% if (app.description) { %>
+                <p>
+                  <%= esc(app.description) %>
+                  <% if (app.emphasis) { %>
+                    <em> <%= esc(app.emphasis) %></em>
+                  <% } %>
+                </p>
+              <% } %>
 
-                <%
-                  const catKey = esc(app.category || "");
-                  const isFeatured = !!app.featured;
+              <% if (Array.isArray(app.kpis) && app.kpis.length) { %>
+                <ul class="kpi-list">
+                  <% app.kpis.forEach(function(k){ %>
+                    <li class="kpi">
+                      <span class="kpi-value"><%= esc(k.value) %></span>
+                      <span class="kpi-label"><%= esc(k.label) %></span>
+                    </li>
+                  <% }) %>
+                </ul>
+              <% } %>
 
-                  const isLive =
-                    (Array.isArray(app.kpis) && app.kpis.some(k => (k?.value || "").toString().toLowerCase().includes("live")))
-                    || !!app.linkUrl;
+              <% if (app.linkUrl) { %>
+                <p class="card-links">
+                  <a
+                    class="store-link"
+                    href="<%= esc(app.linkUrl) %>"
+                    target="_blank"
+                    rel="noopener"
+                    data-appid="<%= esc(app.id) %>"
+                  >
+                    <%= esc(app.linkText || "View") %>
+                  </a>
 
-                  const isInProgress =
-                    Array.isArray(app.kpis) && app.kpis.some(k => {
-                      const v = ((k?.value || "") + " " + (k?.label || "")).toLowerCase();
-                      return v.includes("in progress") || v.includes("planned") || v.includes("ongoing");
-                    });
-
-                  const isAI =
-                    Array.isArray(app.tags) && app.tags.some(t => {
-                      const x = (t || "").toLowerCase();
-                      return x.includes("ai") || x.includes("genai") || x.includes("tensorflow") || x.includes("llm");
-                    });
-
-                  const categoryClassMap = {
-  "Healthcare & Diagnostics": "badge-health",
-  "Creative & Media": "badge-creative",
-  "SaaS & Productivity": "badge-saas",
-  "Web3 & Blockchain": "badge-web3",
-  "Civic & Public Interest Tools": "badge-civic",
-  "Experimental & Explorations": "badge-experimental",
-  "Brand & Web": "badge-brand",
-  "Public Safety & Travel": "badge-safety",
-  "Data & Analytics": "badge-data",
-  "Media & Community": "badge-community",
-  "Youtube App Connector": "badge-media",
-  "youtube app connector": "badge-media",
-  "Comparative": "badge-compare",
-  "Gaming": "badge-gaming",
-  "Finance & Automation": "badge-finance",
-
-};
-
-
-                  const catClass = categoryClassMap[catKey] || "badge-default";
-                %>
-
-                <div class="badge-row" aria-label="App badges">
-                  <span class="badge badge-category <%= catClass %>">
-                    <span class="badge-dot"></span>
-                    <%= catKey || "Uncategorized" %>
+                  <span class="mini-counter muted">
+                    clicks: <strong class="appClicks" data-appid="<%= esc(app.id) %>">—</strong>
                   </span>
+                </p>
+              <% } %>
+            </div>
+          </article>
 
-                  <% if (isFeatured) { %>
-                    <span class="badge badge-featured">★ Featured</span>
-                  <% } %>
+        <% }) %>
+      </div>
 
-                  <% if (isLive) { %>
-                    <span class="badge badge-live">● Live</span>
-                  <% } %>
+    <% }) %>
+  </section>
 
-                  <% if (isInProgress) { %>
-                    <span class="badge badge-wip">⧗ In Progress</span>
-                  <% } %>
+  <!-- =================== ABOUT =================== -->
+  <section class="section" id="about" aria-label="About">
+    <h2 class="section-title">About The App Intelligence Team</h2>
+    <p class="muted">
+      App Intelligence is an independent software studio.
+      We build real shipped products — SaaS, web apps, mobile apps, web3/blockchain, and microservices — incorporating AI where it adds value.
+    </p>
 
-                  <% if (isAI) { %>
-                    <span class="badge badge-ai">AI</span>
-                  <% } %>
-                </div>
+    <div class="role-card" aria-label="Professional role">
+      <div class="role-card__top">
+        <div>
+          <h3 class="role-card__title">Jay Tranberg</h3>
+          <div class="role-card__avatar">
+            <img
+              src="/jay-tranberg.jpg"
+              alt="Jay Tranberg — Team Lead and Lead Full-Stack Contractor"
+              loading="lazy"
+            />
+          </div>
+          <p class="role-card__role">Team Lead · Lead Full-Stack Contractor</p>
+        </div>
+        <span class="role-card__badge">App Intelligence</span>
+      </div>
 
-                <% if (Array.isArray(app.tags) && app.tags.length) { %>
-                  <div class="card-tags">
-                    <% app.tags.forEach(function(t){ %>
-                      <span class="tag"><%= esc(t) %></span>
-                    <% }) %>
-                  </div>
-                <% } %>
-              </div>
+      <div class="role-card__meta">
+        <span><strong>Location:</strong> Canada · Remote</span>
+      </div>
 
-              <div class="card-body">
-                <% if (app.description) { %>
-                  <p>
-                    <%= esc(app.description) %>
-                    <% if (app.emphasis) { %>
-                      <em> <%= esc(app.emphasis) %></em>
-                    <% } %>
-                  </p>
-                <% } %>
+      <p class="role-card__desc muted">
+        Jay leads technical and product delivery for client platforms end-to-end:
+        discovery, architecture, frontend and backend implementation, API integration,
+        cloud deployment, and CI/CD. Acts as technical owner through launch, iteration,
+        and ongoing operations. Available for contract engagements and senior technical leadership roles.
+      </p>
+    </div>
 
-                <% if (Array.isArray(app.kpis) && app.kpis.length) { %>
-                  <ul class="kpi-list">
-                    <% app.kpis.forEach(function(k){ %>
-                      <li class="kpi">
-                        <span class="kpi-value"><%= esc(k.value) %></span>
-                        <span class="kpi-label"><%= esc(k.label) %></span>
-                      </li>
-                    <% }) %>
-                  </ul>
-                <% } %>
+    <div class="role-card" aria-label="Professional role">
+      <div class="role-card__top">
+        <div>
+          <h3 class="role-card__title">Art Szabo</h3>
+          <div class="role-card__avatar">
+            <img
+              src="/art-szabo.jpg"
+              alt="Art Szabo — Brand Architect and AI Strategist Contractor"
+              loading="lazy"
+            />
+          </div>
+          <p class="role-card__role">Brand Architect & AI Strategist Contractor</p>
+        </div>
+        <span class="role-card__badge">App Intelligence</span>
+      </div>
 
-                <% if (app.linkUrl) { %>
-                  <p class="card-links">
-                    <a
-                      class="store-link"
-                      href="<%= esc(app.linkUrl) %>"
-                      target="_blank"
-                      rel="noopener"
-                      data-appid="<%= esc(app.id) %>"
-                    >
-                      <%= esc(app.linkText || "View") %>
-                    </a>
+      <div class="role-card__meta">
+        <span><strong>Location:</strong> Canada · Remote</span>
+      </div>
 
-                    <span class="mini-counter muted">
-                      clicks: <strong class="appClicks" data-appid="<%= esc(app.id) %>">—</strong>
-                    </span>
-                  </p>
-                <% } %>
-              </div>
-            </article>
+      <p class="role-card__desc muted">
+        Art leads brand and AI strategy for client builds end-to-end: positioning, messaging systems,
+        AI use-case design, prompt architecture, and product narrative. Collaborates with engineering
+        and design to align brand, UX, and AI into cohesive platforms. Available for contract engagements
+        and strategic advisory work.
+      </p>
+    </div>
 
-          <% }) %>
+    <div class="role-card" aria-label="Professional role">
+      <div class="role-card__top">
+        <div>
+          <h3 class="role-card__title">Abdul Ghani</h3>
+          <div class="role-card__avatar">
+            <img
+              src="/abdul-ghani.jpg"
+              alt="Abdul Ghani — QA Engineer, Frontend Tester, and IT Network Consultant"
+              loading="lazy"
+            />
+          </div>
+          <p class="role-card__role">QA Engineer, Frontend Tester & <br />IT Network Consultant / Contractor</p>
         </div>
 
-      <% }) %>
-    </section>
-
- <!-- =================== ABOUT =================== -->
-<section class="section" id="about" aria-label="About">
-  <h2 class="section-title">About The App Intelligence Team</h2>
-  <p class="muted">
-    App Intelligence is an independent software studio.
-    We build real shipped products — SaaS, web apps, mobile apps, web3/ blockchain and microservices — Incorporating AI.
-  </p>
-
-  <!-- Role Card -->
-  <div class="role-card" aria-label="Professional role">
-    <div class="role-card__top">
-      <div>
-        <h3 class="role-card__title">Jay Tranberg</h3>
-         <div class="role-card__avatar">
-  <img
-    src="/jay-tranberg.jpg"
-    alt="Abdul Ghani — QA Engineer and IT Network Consultant"
-    loading="lazy"
-  />
-</div>
-        <p class="role-card__role">Team Lead · Lead Full-Stack Contractor</p>
+        <span class="role-card__badge">App Intelligence</span>
       </div>
-      <span class="role-card__badge">App Intelligence</span>
-    </div>
 
-    <div class="role-card__meta">
-      
-      <span><strong>Location:</strong> Canada · Remote</span>
-    </div>
-
-   
-  <p class="role-card__desc muted">
-  Jay leads technical and product delivery for client platforms end-to-end:
-  discovery, architecture, frontend and backend implementation, API integration,
-  cloud deployment, and CI/CD. Acts as technical owner through launch, iteration,
-  and ongoing operations.
-  Available for contract engagements and senior technical leadership roles.
- </p>
-  </div>
-  <div class="role-card" aria-label="Professional role">
-    <div class="role-card__top">
-      <div>
-        <h3 class="role-card__title">Art Szabo</h3>
-         <div class="role-card__avatar">
-  <img
-    src="/art-szabo.jpg"
-    alt="Abdul Ghani — QA Engineer and IT Network Consultant"
-    loading="lazy"
-  />
-</div>
-        <p class="role-card__role">Brand Architect & AI Strategist Contractor</p>
+      <div class="role-card__meta">
+        <span><strong>Location:</strong> Pakistan · Remote</span>
       </div>
-      <span class="role-card__badge">App Intelligence</span>
+
+      <p class="role-card__desc muted">
+        Abdul supports client platforms through quality assurance and frontend testing,
+        validating UI behavior, cross-browser compatibility, accessibility, and release readiness.
+        Provides IT and network consulting to ensure deployments, integrations, and environments
+        are stable, secure, and production-ready. Available for contract QA, testing, and technical support engagements.
+      </p>
     </div>
+  </section>
 
-    <div class="role-card__meta">
-      
-      <span><strong>Location:</strong> Canada · Remote</span>
-    </div>
-        <p class="role-card__desc muted">
-        Art leads brand and AI strategy for client builds end-to-end: positioning, messaging systems,
-        AI use-case design, prompt architecture, and product narrative. 
-        Collaborates with engineering and design to align brand, UX, and AI into cohesive platforms.
-        Available for contract engagements and strategic advisory work.
-        </p>
-  </div>
-  <div class="role-card" aria-label="Professional role">
-  <div class="role-card__top">
-    <div>
-     
-<h3 class="role-card__title">Abdul Ghani</h3> 
-<div class="role-card__avatar">
-  <img
-    src="/abdul-ghani.jpg"
-    alt="Abdul Ghani — QA Engineer and IT Network Consultant"
-    loading="lazy"
-  />
-</div>
-      <p class="role-card__role">QA Engineer, Frontend Tester & <br>IT Network Consultant / Contractor</p>
-    </div>
-
-    <span class="role-card__badge">App Intelligence</span>
-  </div>
-
-  <div class="role-card__meta">
-    <span><strong>Location:</strong> Pakistan · Remote</span>
-  </div>
-
-  <p class="role-card__desc muted">
-    Abdul supports client platforms through quality assurance and frontend testing,
-    validating UI behavior, cross-browser compatibility, accessibility, and release readiness.
-    Provides IT and network consulting to ensure deployments, integrations, and environments
-    are stable, secure, and production-ready.
-    Available for contract QA, testing, and technical support engagements.
-  </p>
-</div>
-
-</section>
-<%- include("partials/seo-boost") %>
+  <%- include("partials/seo-boost") %>
 </main>
 
 <!-- =================== FOOTER =================== -->
 <footer class="footer">
-
   <div class="footer-grid">
 
-    <!-- Brand -->
     <div class="footer-col">
       <h3 class="footer-logo">App Intelligence</h3>
       <p class="muted">
@@ -597,24 +587,22 @@ Looking for an app builder in Canada? We design and build custom apps, SaaS plat
       </p>
     </div>
 
-    <!-- Navigation -->
     <div class="footer-col">
       <h4>Explore</h4>
       <ul class="footer-links">
-  <li><a href="/">Home</a></li>
-  <li><a href="#apps">Apps</a></li>
-  <li><a href="#services">Services</a></li>
-  <li><a href="/app-builder">App Builder</a></li>
-  <li><a href="/submit">Build My App</a></li>
-</ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="#apps">Apps</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="/app-builder">App Builder</a></li>
+        <li><a href="/submit">Build My App</a></li>
+      </ul>
     </div>
 
-    <!-- Contact -->
     <div class="footer-col">
       <h4>Contact</h4>
       <ul class="footer-links">
         <li><a href="/submit">Start a Project</a></li>
-        <li><a href="https://www.jaytranberg.com/" target="_blank">Portfolio</a></li>
+        <li><a href="https://www.jaytranberg.com/" target="_blank" rel="noopener">Portfolio</a></li>
       </ul>
 
       <div class="site-counter">
@@ -625,20 +613,12 @@ Looking for an app builder in Canada? We design and build custom apps, SaaS plat
 
   </div>
 
-  <!-- Divider -->
   <div class="footer-divider"></div>
 
-  <!-- Role Card SEO Block -->
-  
-
-  <!-- Bottom -->
   <div class="footer-bottom">
     <p>&copy; 2025 App Intelligence.CA All rights reserved.</p>
   </div>
-
 </footer>
-
-
 
 </body>
 </html>
