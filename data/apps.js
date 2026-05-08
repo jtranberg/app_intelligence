@@ -48,7 +48,7 @@ const apps = [
     { value: "XML Export", label: "Syndication" },
     { value: "Multi-Tenant", label: "SaaS Core" },
   ],
-  image: "/ana-sonic-syndicator.png",
+  image: "/sonic-syndicator.png",
 },
 
 
