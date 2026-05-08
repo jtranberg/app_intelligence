@@ -38,9 +38,7 @@ function buildCategories(apps) {
   }
 
   const featuredKeys = new Set(
-    apps
-      .filter((a) => !!a.featured && a.category)
-      .map((a) => norm(a.category))
+    apps.filter((a) => !!a.featured && a.category).map((a) => norm(a.category))
   );
 
   const featured = [...labelByKey.entries()]
@@ -62,6 +60,9 @@ const categories = buildCategories(apps);
 // View engine setup
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
+
+// Needed for secure cookies on Render/proxy HTTPS
+app.set("trust proxy", 1);
 
 // CORS setup
 app.use(
