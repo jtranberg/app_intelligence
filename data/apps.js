@@ -39,10 +39,10 @@ const apps = [
 {
   id: "sonic-syndicator",
   title: "Sonic Syndicator",
-  category: "AI Operations & Automation",
-  tags: [ "Agentic AI", "SaaS", "React", "Express", "MongoDB"],
+  category: "Automation",
+  tags: [  "SaaS", "React", "Express", "MongoDB"],
   description:
-    "AI operations console for property portfolios. Read-only CMS integration, automated syndication feeds, and agentic AI auditing.",
+    "Operations console for property portfolios. Read-only CMS integration, automated syndication feeds, and agentic AI auditing.",
   kpis: [
     { value: "Agentic", label: "AI Audit Layer" },
     { value: "XML Export", label: "Syndication" },
