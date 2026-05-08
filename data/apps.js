@@ -42,7 +42,7 @@ const apps = [
   category: "Automation",
   tags: [  "SaaS", "React", "Express", "MongoDB"],
   description:
-    "Operations console for property portfolios. Read-only CMS integration, automated syndication feeds, and agentic AI auditing.",
+    "Database Integration Operations console for property portfolios. Read-only CMS integration, automated syndication feeds, and agentic AI auditing.",
   kpis: [
     { value: "Agentic", label: "AI Audit Layer" },
     { value: "XML Export", label: "Syndication" },
