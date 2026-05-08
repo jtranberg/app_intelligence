@@ -963,3 +963,298 @@ header.hero,
     margin-top: 2rem;
   }
 }
+/* =========================================================
+   ADMIN SUBMISSIONS PAGE
+   ========================================================= */
+
+.admin-page {
+  background:
+    radial-gradient(circle at top, rgba(200, 149, 93, 0.14), transparent 34%),
+    radial-gradient(circle at 50% 12%, rgba(47, 111, 115, 0.1), transparent 42%),
+    var(--bg-color);
+  min-height: 100vh;
+  padding: 8rem 1.5rem 4rem;
+}
+
+.admin-shell {
+  margin: 0 auto;
+  max-width: 1180px;
+}
+
+.admin-header {
+  margin: 0 auto 2.5rem;
+  max-width: 780px;
+  text-align: center;
+}
+
+.admin-header h1 {
+  margin-bottom: 1rem;
+}
+
+.admin-header p {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 680px;
+}
+
+.admin-table-card {
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid var(--border);
+  border-radius: 26px;
+  box-shadow: 0 24px 70px rgba(29, 36, 48, 0.1);
+  overflow-x: auto;
+  padding: 1rem;
+}
+
+.admin-table {
+  border-collapse: collapse;
+  min-width: 900px;
+  width: 100%;
+}
+
+.admin-table th,
+.admin-table td {
+  border-bottom: 1px solid rgba(29, 36, 48, 0.08);
+  padding: 0.95rem 1rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.admin-table th {
+  color: var(--accent-deep);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.admin-table td {
+  color: var(--text-color);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.admin-table tr:last-child td {
+  border-bottom: none;
+}
+
+.admin-table tbody tr {
+  transition:
+    background 0.22s ease,
+    transform 0.22s ease;
+}
+
+.admin-table tbody tr:hover {
+  background: rgba(47, 111, 115, 0.06);
+}
+
+.admin-table a {
+  color: var(--accent-deep);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.admin-table a:hover {
+  text-decoration: underline;
+}
+
+.admin-message {
+  max-width: 360px;
+}
+
+@media (max-width: 700px) {
+  .admin-page {
+    padding: 7rem 1rem 3rem;
+  }
+
+  .admin-table-card {
+    border-radius: 20px;
+    padding: 0.75rem;
+  }
+}
+/* =========================================================
+   IDEA SUBMISSION PAGE
+   ========================================================= */
+
+.idea-page {
+  background:
+    radial-gradient(circle at top, rgba(200, 149, 93, 0.14), transparent 34%),
+    radial-gradient(circle at 50% 12%, rgba(47, 111, 115, 0.10), transparent 42%),
+    var(--bg-color);
+
+  min-height: 100vh;
+  padding: 8rem 1.5rem 4rem;
+}
+
+.idea-shell {
+  margin: 0 auto;
+  max-width: 920px;
+}
+
+.idea-header {
+  margin: 0 auto 3rem;
+  max-width: 760px;
+  text-align: center;
+}
+
+.idea-header h1 {
+  margin-bottom: 1rem;
+}
+
+.idea-subtitle {
+  margin: 0 auto 1rem;
+  max-width: 700px;
+}
+
+.idea-card {
+  backdrop-filter: blur(18px);
+
+  background: rgba(255, 255, 255, 0.76);
+
+  border: 1px solid rgba(29, 36, 48, 0.08);
+
+  border-radius: 30px;
+
+  box-shadow:
+    0 24px 70px rgba(29, 36, 48, 0.10),
+    0 2px 10px rgba(29, 36, 48, 0.04);
+
+  padding: 2rem;
+}
+
+.idea-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.form-grid {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.form-field label {
+  color: var(--accent-deep);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.form-field input,
+.form-field textarea {
+  background: rgba(255, 255, 255, 0.65);
+
+  border: 1px solid rgba(29, 36, 48, 0.10);
+
+  border-radius: 18px;
+
+  color: var(--text-color);
+
+  font-family: var(--font-main);
+
+  font-size: 0.95rem;
+
+  padding: 1rem;
+
+  resize: vertical;
+
+  transition:
+    border-color 0.22s ease,
+    box-shadow 0.22s ease,
+    background 0.22s ease;
+}
+
+.form-field input:focus,
+.form-field textarea:focus {
+  background: rgba(255, 255, 255, 0.9);
+
+  border-color: rgba(47, 111, 115, 0.35);
+
+  box-shadow:
+    0 0 0 4px rgba(47, 111, 115, 0.08);
+
+  outline: none;
+}
+
+.idea-submit-btn {
+  align-items: center;
+
+  background: var(--accent-deep);
+
+  border: none;
+
+  border-radius: 999px;
+
+  box-shadow:
+    0 12px 24px rgba(22, 63, 66, 0.14);
+
+  color: #fff;
+
+  cursor: pointer;
+
+  display: inline-flex;
+
+  font-size: 0.92rem;
+
+  font-weight: 750;
+
+  justify-content: center;
+
+  margin-top: 0.5rem;
+
+  min-height: 50px;
+
+  padding: 0.9rem 1.4rem;
+
+  transition:
+    background 0.22s ease,
+    box-shadow 0.22s ease,
+    transform 0.22s ease;
+}
+
+.idea-submit-btn:hover {
+  background: var(--text-color);
+
+  box-shadow:
+    0 16px 32px rgba(29, 36, 48, 0.16);
+
+  transform: translateY(-2px);
+}
+
+.idea-back-link {
+  color: var(--accent-deep);
+
+  display: inline-block;
+
+  font-size: 0.92rem;
+
+  font-weight: 700;
+
+  margin-top: 2rem;
+
+  text-decoration: none;
+}
+
+.idea-back-link:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 700px) {
+
+  .idea-page {
+    padding: 7rem 1rem 3rem;
+  }
+
+  .idea-card {
+    border-radius: 24px;
+    padding: 1.25rem;
+  }
+
+}

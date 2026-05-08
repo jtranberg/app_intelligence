@@ -3,112 +3,143 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
   <title>Submit Your Idea | App Intelligence</title>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css" />
-  <style>
-    body {
-      background-color: #0b0f1a;
-      color: #fff;
-      font-family: 'Inter', sans-serif;
-      margin: 0;
-      padding: 2rem;
-    }
 
-    h1 {
-      font-family: 'Orbitron', sans-serif;
-      color: #00bcd4;
-      text-align: center;
-    }
-
-    form {
-      max-width: 600px;
-      margin: 2rem auto;
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-
-    input, textarea, button {
-      padding: 0.75rem;
-      border: none;
-      border-radius: 4px;
-      font-size: 1rem;
-    }
-
-    input, textarea {
-      background-color: #1c1f2b;
-      color: #fff;
-    }
-
-    button {
-      background-color: #00bcd4;
-      color: #000;
-      font-weight: bold;
-      cursor: pointer;
-      transition: background 0.3s;
-    }
-
-    button:hover {
-      background-color: #00acc1;
-    }
-
-    .back-link {
-      display: block;
-      text-align: center;
-      margin-top: 2rem;
-      color: #00bcd4;
-      text-decoration: none;
-    }
-  </style>
+  <link rel="stylesheet" href="/styles/styles.css" />
 </head>
+
 <body>
-  <h1>Bring Your Idea to Light!</h1>
-  <form id="idea-form">
-    <input type="text" name="name" placeholder="Your Name" required />
-    <input type="email" name="email" placeholder="Your Email" required />
-    <input type="text" name="subject" placeholder="Idea Title" required />
-    <textarea name="message" rows="6" placeholder="What would you like your app to do?..." required></textarea>
-    <button type="submit">Submit your request here.</button>
-  </form>
 
-  <a href="/" class="back-link">← Back to Home</a>
+  <main class="idea-page">
 
- <script>
-  const form = document.getElementById("idea-form");
+    <section class="idea-shell">
 
-  form.addEventListener("submit", async (e) => {
-    e.preventDefault();
+      <div class="idea-header">
+        <p class="section-kicker">
+          Start Your Build
+        </p>
 
-    const formData = new FormData(form);
-    const data = Object.fromEntries(formData.entries());
+        <h1>
+          Bring your idea to life.
+        </h1>
 
-    console.log("📥 Received data:", data);
+        <p class="idea-subtitle">
+          Tell us what you're imagining — automation, operational tools,
+          intelligent workflows, dashboards, customer systems, portals,
+          or entirely new platforms.
+        </p>
 
-    const baseURL = window.location.hostname.includes("localhost")
-      ? "http://localhost:5000"
-      : "https://app-intelligence.onrender.com";
+        <p class="idea-subtitle muted">
+          We build software experiences designed to create clarity,
+          connection, and momentum.
+        </p>
+      </div>
 
-    try {
-      const response = await fetch(`${baseURL}/api/submit`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
-      });
+      <div class="idea-card">
 
-      if (response.ok) {
-        window.location.href = "/thank-you";
-      } else {
-        const result = await response.json();
-        alert("Submission failed: " + (result.error || "Unknown error"));
+        <form id="idea-form" class="idea-form">
+
+          <div class="form-grid">
+
+            <div class="form-field">
+              <label>Your Name</label>
+              <input
+                type="text"
+                name="name"
+                placeholder="Name"
+                required
+              />
+            </div>
+
+            <div class="form-field">
+              <label>Email Address</label>
+              <input
+                type="email"
+                name="email"
+                placeholder="name@company.com"
+                required
+              />
+            </div>
+
+          </div>
+
+          <div class="form-field">
+            <label>Project Title</label>
+            <input
+              type="text"
+              name="subject"
+              placeholder="Your proposed title"
+              required
+            />
+          </div>
+
+          <div class="form-field">
+            <label>Your Vision</label>
+
+            <textarea
+              name="message"
+              rows="8"
+              placeholder="What would you like your app, workflow, or system to do or know?"
+              required
+            ></textarea>
+          </div>
+
+          <button type="submit" class="idea-submit-btn">
+            Submit Project Request
+          </button>
+
+        </form>
+
+      </div>
+
+      <a href="/" class="idea-back-link">
+        ← Back to Home
+      </a>
+
+    </section>
+
+  </main>
+
+  <script>
+    const form = document.getElementById("idea-form");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const formData = new FormData(form);
+      const data = Object.fromEntries(formData.entries());
+
+      const baseURL = window.location.hostname.includes("localhost")
+        ? "http://localhost:5000"
+        : "https://app-intelligence.onrender.com";
+
+      try {
+        const response = await fetch(`${baseURL}/api/submit`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(data),
+        });
+
+        if (response.ok) {
+          window.location.href = "/thank-you";
+        } else {
+          const result = await response.json();
+
+          alert(
+            "Submission failed: " +
+            (result.error || "Unknown error")
+          );
+        }
+
+      } catch (err) {
+        console.error("Submission error:", err);
+        alert("Something went wrong submitting the form.");
       }
-    } catch (err) {
-      console.error("🔥 Client-side submission error:", err);
-      alert("Something went wrong submitting the form.");
-    }
-  });
-</script>
-
+    });
+  </script>
 
 </body>
 </html>
