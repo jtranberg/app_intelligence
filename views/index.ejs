@@ -844,17 +844,33 @@
     </div>
 
     <div class="footer-col">
-      <h4>Contact</h4>
-      <ul class="footer-links">
-        <li><a href="/submit">Start a Project</a></li>
-        <li><a href="https://www.jaytranberg.com/" target="_blank" rel="noopener">Portfolio</a></li>
-      </ul>
+  <h4>Contact</h4>
 
-      <div class="site-counter">
-        <span class="muted">Homepage Visits:</span>
-        <strong id="homeViews">—</strong>
-      </div>
-    </div>
+  <ul class="footer-links">
+    <li><a href="/submit">Start a Project</a></li>
+
+    <li>
+      <a
+        href="https://www.jaytranberg.com/"
+        target="_blank"
+        rel="noopener"
+      >
+        Portfolio
+      </a>
+    </li>
+
+    <li>
+      <a href="#" id="adminAccessBtn">
+        Admin Access
+      </a>
+    </li>
+  </ul>
+
+  <div class="site-counter">
+    <span class="muted">Homepage Visits:</span>
+    <strong id="homeViews">—</strong>
+  </div>
+</div>
 
   </div>
 
@@ -905,6 +921,38 @@
       if (stateText) stateText.textContent = "Reading Signal: Calm";
     }, 2500);
   });
+</script>
+<script>
+  const adminBtn = document.getElementById("adminAccessBtn");
+
+  if (adminBtn) {
+    adminBtn.addEventListener("click", async (e) => {
+      e.preventDefault();
+
+      const password = prompt("Enter admin password");
+
+      if (!password) return;
+
+      try {
+        const response = await fetch("/admin-login", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ password }),
+        });
+
+        if (response.ok) {
+          window.location.href = "/admin";
+        } else {
+          alert("Incorrect password");
+        }
+      } catch (err) {
+        console.error("Admin login error:", err);
+        alert("Admin login failed");
+      }
+    });
+  }
 </script>
 </body>
 </html>

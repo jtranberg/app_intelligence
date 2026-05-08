@@ -1258,3 +1258,43 @@ header.hero,
   }
 
 }
+.admin-actions {
+  align-items: center;
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-top: 1.5rem;
+}
+
+.admin-back-btn,
+.admin-logout-btn {
+  align-items: center;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(29, 36, 48, 0.10);
+  border-radius: 999px;
+  color: var(--text-color);
+  cursor: pointer;
+  display: inline-flex;
+  font-size: 0.82rem;
+  font-weight: 700;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0.7rem 1rem;
+  text-decoration: none;
+  transition:
+    background 0.22s ease,
+    transform 0.22s ease,
+    box-shadow 0.22s ease;
+}
+
+.admin-back-btn:hover,
+.admin-logout-btn:hover {
+  background: #fff;
+  box-shadow: 0 12px 28px rgba(29, 36, 48, 0.08);
+  transform: translateY(-1px);
+}
+
+.admin-logout-btn {
+  background: var(--accent-deep);
+  color: #fff;
+}

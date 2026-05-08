@@ -7,7 +7,6 @@
   <title>Admin - Submissions | App Intelligence</title>
 
   <link rel="stylesheet" href="/styles/styles.css" />
-  
 </head>
 
 <body>
@@ -15,11 +14,23 @@
     <section class="admin-shell">
       <div class="admin-header">
         <p class="section-kicker">Admin Dashboard</p>
+
         <h1>All Submissions</h1>
+
         <p>
           Review incoming project requests, client messages, and inquiry history
           from the App Intelligence website.
         </p>
+
+        <div class="admin-actions">
+          <a href="/" class="admin-back-btn">
+            ← Back Home
+          </a>
+
+          <button id="logoutBtn" class="admin-logout-btn">
+            Logout
+          </button>
+        </div>
       </div>
 
       <div class="admin-table-card">
@@ -38,14 +49,22 @@
             <% entries.forEach(entry => { %>
               <tr>
                 <td><%= entry.name %></td>
+
                 <td>
                   <a href="mailto:<%= entry.email %>">
                     <%= entry.email %>
                   </a>
                 </td>
+
                 <td><%= entry.subject %></td>
-                <td class="admin-message"><%= entry.message %></td>
-                <td><%= new Date(entry.submittedAt).toLocaleString() %></td>
+
+                <td class="admin-message">
+                  <%= entry.message %>
+                </td>
+
+                <td>
+                  <%= new Date(entry.submittedAt).toLocaleString() %>
+                </td>
               </tr>
             <% }) %>
           </tbody>
@@ -53,5 +72,28 @@
       </div>
     </section>
   </main>
+
+  <script>
+    const logoutBtn = document.getElementById("logoutBtn");
+
+    if (logoutBtn) {
+      logoutBtn.addEventListener("click", async () => {
+        try {
+          const response = await fetch("/admin-logout", {
+            method: "POST",
+          });
+
+          if (response.ok) {
+            window.location.href = "/";
+          } else {
+            alert("Logout failed");
+          }
+        } catch (err) {
+          console.error("Admin logout error:", err);
+          alert("Logout failed");
+        }
+      });
+    }
+  </script>
 </body>
 </html>
