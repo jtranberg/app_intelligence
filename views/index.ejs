@@ -297,6 +297,7 @@
     <a href="#apps" class="contact primary-cta">Explore Live Systems</a>
     <a href="/submit" class="contact secondary-cta">Build Operational Intelligence</a>
   </div>
+  
 
   <section class="metrics-grid founder-metrics intelligence-metrics" aria-label="Studio metrics">
     <div class="metric metric-pulse">
@@ -443,6 +444,74 @@
       </article>
     </div>
   </section>
+
+  <!-- =================== HUMAN STATE LAYER =================== -->
+<section class="section emotion-layer-section" aria-label="Human state layer">
+
+  <p class="section-kicker">The Human State Layer</p>
+
+  <h2 class="section-title">
+    Operational Systems Have Emotion — Whether You Visualize It Or Not
+  </h2>
+
+  <p class="muted lead-copy">
+    Teams rarely fail because they lack information.
+    They fail because friction, uncertainty, escalation, overload,
+    and momentum remain invisible until it is too late.
+  </p>
+
+  <div class="emotion-grid">
+
+    <article class="emotion-card">
+      <span class="emotion-label">Confidence</span>
+      <h3>Decision Clarity</h3>
+      <p class="muted">
+        Interfaces that communicate certainty, ambiguity,
+        and operational trust in real time.
+      </p>
+    </article>
+
+    <article class="emotion-card">
+      <span class="emotion-label">Momentum</span>
+      <h3>Workflow Energy</h3>
+      <p class="muted">
+        Systems that reveal movement, engagement,
+        responsiveness, and operational rhythm.
+      </p>
+    </article>
+
+    <article class="emotion-card">
+      <span class="emotion-label">Friction</span>
+      <h3>Attention Signals</h3>
+      <p class="muted">
+        Detecting pressure points before they become outages,
+        churn, escalation, or human fatigue.
+      </p>
+    </article>
+
+    <article class="emotion-card">
+      <span class="emotion-label">Trust</span>
+      <h3>Readable Systems</h3>
+      <p class="muted">
+        Making software understandable enough that people
+        feel confident operating inside it.
+      </p>
+    </article>
+
+  </div>
+
+  <div class="emotion-quote">
+    <p>
+      “The future of operational intelligence is not more dashboards.
+      It is software that communicates health, confidence, friction,
+      and human state clearly.”
+    </p>
+  </div>
+
+</section>
+
+
+
 
   <!-- =================== PROOF =================== -->
   <section class="section proof-section">
@@ -806,6 +875,35 @@
     } else {
       nav.classList.remove("is-scrolled");
     }
+  });
+</script>
+<script>
+  const stateText = document.getElementById("siteStateText");
+  let lastScroll = 0;
+  let scrollBursts = 0;
+
+  window.addEventListener("scroll", () => {
+    const now = window.scrollY;
+    const speed = Math.abs(now - lastScroll);
+
+    if (speed > 80) scrollBursts++;
+    lastScroll = now;
+
+    if (!stateText) return;
+
+    if (scrollBursts > 6) {
+      stateText.textContent = "Reading Signal: Searching";
+    } else if (now > 600) {
+      stateText.textContent = "Reading Signal: Engaged";
+    } else {
+      stateText.textContent = "Reading Signal: Calm";
+    }
+
+    clearTimeout(window.__stateReset);
+    window.__stateReset = setTimeout(() => {
+      scrollBursts = 0;
+      if (stateText) stateText.textContent = "Reading Signal: Calm";
+    }, 2500);
   });
 </script>
 </body>
