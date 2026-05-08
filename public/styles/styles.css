@@ -980,11 +980,8 @@ header.hero,
 }
 
 /* compact inner row */
-.cat-nav-wrap.is-scrolled .cat-nav-inner {
-  align-items: center;
-  display: flex;
-  flex: 0 0 auto;
-  gap: 0.5rem;
+.cat-nav-wrap.is-scrolled:not(:hover) .cat-nav-inner {
+  display: none !important;
 }
 
 /* smaller brand */
@@ -1006,13 +1003,15 @@ header.hero,
    TICKER
    --------------------------------------------------------- */
 
+
 .cat-nav-wrap.is-scrolled:not(:hover) .cat-nav-message {
-  color: var(--muted-text);
-  display: block;
-  flex: 1;
-  font-size: 0.68rem;
-  font-weight: 700;
+  color: var(--accent-deep);
+  display: block !important;
+  flex: 1 1 auto;
+  font-size: 0.72rem;
+  font-weight: 800;
   letter-spacing: 0.08em;
+  min-width: 0;
   overflow: hidden;
   text-transform: uppercase;
   white-space: nowrap;
