@@ -866,3 +866,200 @@ header.hero,
     margin-top: 2rem;
   }
 }
+/* =========================================================
+   SCROLLED NAV MESSAGE MODE
+   Compact ticker by default, links return on hover
+   ========================================================= */
+
+.cat-nav-message {
+  display: none;
+}
+
+/* compact scrolled shell */
+.cat-nav-wrap.is-scrolled .cat-nav {
+  align-items: center;
+  display: flex;
+  gap: 1rem;
+  max-width: 860px;
+  overflow: hidden;
+}
+
+/* brand stays visible */
+.cat-nav-wrap.is-scrolled .cat-nav-inner {
+  align-items: center;
+  display: flex;
+  flex: 0 0 auto;
+  gap: 0.75rem;
+}
+
+/* hide links/actions only while scrolled AND not hovering */
+.cat-nav-wrap.is-scrolled:not(:hover) .cat-nav-core,
+.cat-nav-wrap.is-scrolled:not(:hover) .cat-nav-links,
+.cat-nav-wrap.is-scrolled:not(:hover) .cat-nav-actions {
+  display: none;
+}
+
+/* show ticker only while scrolled AND not hovering */
+.cat-nav-wrap.is-scrolled:not(:hover) .cat-nav-message {
+  color: var(--muted-text);
+  display: block;
+  flex: 1;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  overflow: hidden;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* ticker movement */
+.cat-nav-wrap.is-scrolled:not(:hover) .cat-nav-message span {
+  animation: navTicker 14s linear infinite;
+  display: inline-block;
+  padding-left: 100%;
+}
+
+/* on hover, restore nav layout */
+.cat-nav-wrap.is-scrolled:hover .cat-nav {
+  display: block;
+  max-width: 1120px;
+  overflow: visible;
+}
+
+/* on hover, hide ticker */
+.cat-nav-wrap.is-scrolled:hover .cat-nav-message {
+  display: none;
+}
+
+/* on hover, show normal rows again */
+.cat-nav-wrap.is-scrolled:hover .cat-nav-inner {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+}
+
+.cat-nav-wrap.is-scrolled:hover .cat-nav-core,
+.cat-nav-wrap.is-scrolled:hover .cat-nav-links,
+.cat-nav-wrap.is-scrolled:hover .cat-nav-actions {
+  display: flex;
+}
+
+@keyframes navTicker {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+/* =========================================================
+   FINAL SCROLLED NAV OVERRIDES
+   ========================================================= */
+
+.cat-nav-message {
+  display: none;
+}
+
+/* ---------------------------------------------------------
+   SHRUNK MODE
+   --------------------------------------------------------- */
+
+.cat-nav-wrap.is-scrolled {
+  padding: 0.2rem 1rem;
+}
+
+.cat-nav-wrap.is-scrolled .cat-nav {
+  align-items: center;
+  border-radius: 14px;
+  display: flex;
+  gap: 1rem;
+  max-width: 760px;
+  overflow: hidden;
+  padding: 0.35rem 0.75rem;
+}
+
+/* compact inner row */
+.cat-nav-wrap.is-scrolled .cat-nav-inner {
+  align-items: center;
+  display: flex;
+  flex: 0 0 auto;
+  gap: 0.5rem;
+}
+
+/* smaller brand */
+.cat-nav-wrap.is-scrolled .cat-nav-brand {
+  font-size: 0.92rem;
+  line-height: 1;
+  margin: 0;
+  padding: 0;
+}
+
+/* hide navigation while compact */
+.cat-nav-wrap.is-scrolled:not(:hover) .cat-nav-core,
+.cat-nav-wrap.is-scrolled:not(:hover) .cat-nav-links,
+.cat-nav-wrap.is-scrolled:not(:hover) .cat-nav-actions {
+  display: none !important;
+}
+
+/* ---------------------------------------------------------
+   TICKER
+   --------------------------------------------------------- */
+
+.cat-nav-wrap.is-scrolled:not(:hover) .cat-nav-message {
+  color: var(--muted-text);
+  display: block;
+  flex: 1;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  overflow: hidden;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.cat-nav-wrap.is-scrolled:not(:hover) .cat-nav-message span {
+  animation: navTicker 18s linear infinite;
+  display: inline-block;
+  padding-left: 100%;
+}
+
+/* ---------------------------------------------------------
+   HOVER RESTORE
+   --------------------------------------------------------- */
+
+.cat-nav-wrap.is-scrolled:hover .cat-nav {
+  display: block;
+  max-width: 1120px;
+  overflow: visible;
+  padding: 0.85rem 1rem 0.85rem 1.25rem;
+}
+
+.cat-nav-wrap.is-scrolled:hover .cat-nav-inner {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+}
+
+.cat-nav-wrap.is-scrolled:hover .cat-nav-core,
+.cat-nav-wrap.is-scrolled:hover .cat-nav-links,
+.cat-nav-wrap.is-scrolled:hover .cat-nav-actions {
+  display: flex !important;
+}
+
+.cat-nav-wrap.is-scrolled:hover .cat-nav-message {
+  display: none;
+}
+
+/* ---------------------------------------------------------
+   ANIMATION
+   --------------------------------------------------------- */
+
+@keyframes navTicker {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-100%);
+  }
+}

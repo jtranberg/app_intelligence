@@ -1,7 +1,9 @@
 <div class="cat-nav-wrap">
   <nav class="cat-nav" aria-label="Main navigation">
 
-    <!-- TOP ROW -->
+    <!-- =====================================================
+         TOP ROW
+         ===================================================== -->
     <div class="cat-nav-inner">
 
       <!-- LEFT: Brand -->
@@ -30,20 +32,40 @@
           aria-expanded="false"
           aria-controls="catMobileMenu"
         >
-          <span></span><span></span><span></span>
+          <span></span>
+          <span></span>
+          <span></span>
         </button>
       </div>
 
     </div>
 
-    <!-- SECOND ROW: Categories desktop -->
+    <!-- =====================================================
+         SCROLL MESSAGE MODE
+         Appears when nav shrinks
+         ===================================================== -->
+    <div class="cat-nav-message" aria-hidden="true">
+      <span>
+        App Intelligence · Systems that explain themselves ·
+        Operational clarity · Human-centered workflows ·
+        Visualized intelligence · Systems with feeling ·
+      </span>
+    </div>
+
+    <!-- =====================================================
+         SECOND ROW: Categories desktop
+         ===================================================== -->
     <div class="cat-nav-links cat-nav-links--desktop">
       <% (categories || []).forEach(function(c){ %>
-        <a class="cat-link" href="/#<%= c.slug %>"><%= c.name %></a>
+        <a class="cat-link" href="/#<%= c.slug %>">
+          <%= c.name %>
+        </a>
       <% }) %>
     </div>
 
-    <!-- MOBILE MENU -->
+    <!-- =====================================================
+         MOBILE MENU
+         ===================================================== -->
     <div class="cat-nav-mobile" id="catMobileMenu" hidden>
 
       <div class="cat-nav-mobile-core">
