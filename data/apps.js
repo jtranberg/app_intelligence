@@ -37,8 +37,8 @@ const apps = [
     image: "/covercraft.png",
   },
 {
-  id: "ana-sonic-syndicator",
-  title: "A.N.A. Sonic Syndicator",
+  id: "sonic-syndicator",
+  title: "Sonic Syndicator",
   category: "AI Operations & Automation",
   tags: [ "Agentic AI", "SaaS", "React", "Express", "MongoDB"],
   description:
