@@ -260,6 +260,94 @@
     name: label,
     slug: slugify(label),
   }));
+
+  // -----------------------------
+  // FEATURED SYSTEMS + ARCHIVE DRAWERS
+  // -----------------------------
+  const titleHas = (app, terms = []) => {
+    const title = norm(app?.title);
+    const id = norm(app?.id);
+    const desc = norm(app?.description);
+    return terms.some(term => {
+      const x = norm(term);
+      return title.includes(x) || id.includes(x) || desc.includes(x);
+    });
+  };
+
+  const findSystem = (terms = []) => list.find(app => titleHas(app, terms));
+
+  const featuredSystems = [
+    {
+      label: "Automotive Intelligence",
+      app: findSystem(["Fan7", "The Technician", "Technician Intelligence"]),
+      fallbackTitle: "Fan7",
+      fallbackDescription: "Operational intelligence, customer retention, advisor engagement, and Shopmonkey-powered service department visibility.",
+      fallbackLink: "#apps"
+    },
+    {
+      label: "Connected Care",
+      app: findSystem(["BetaPulse", "Beta Pulse"]),
+      fallbackTitle: "BetaPulse",
+      fallbackDescription: "Human signal intelligence for connected care, practitioner visibility, and patient check-in storytelling.",
+      fallbackLink: "#apps"
+    },
+    {
+      label: "Environmental Telemetry",
+      app: findSystem(["Project Snowman", "Snowman"]),
+      fallbackTitle: "Project Snowman",
+      fallbackDescription: "IoT telemetry, emissions intelligence, sensor dashboards, and environmental monitoring infrastructure.",
+      fallbackLink: "#apps"
+    },
+    {
+      label: "Synchronization Infrastructure",
+      app: findSystem(["Sonic Syndicator", "Property Syndicator", "Syndicator"]),
+      fallbackTitle: "Sonic Syndicator",
+      fallbackDescription: "Production feed synchronization, data normalization, validation, and multi-platform property listing infrastructure.",
+      fallbackLink: "#apps"
+    }
+  ];
+
+  const archiveDrawers = [
+  {
+    title: "Operations Division",
+    note: "Workflow clarity, retention intelligence, business operations, and internal decision visibility.",
+    match: ["SaaS & Productivity", "Data & Analytics", "Finance & Automation", "Comparative"]
+  },
+  {
+    title: "Human Signals Lab",
+    note: "Care, diagnostics, check-ins, wellness signals, and human-state interfaces.",
+    match: ["Healthcare & Diagnostics"]
+  },
+  {
+    title: "Telemetry Bay",
+    note: "Hardware signals, environmental systems, dashboards, live sensor data, and field intelligence.",
+    match: ["Environmental & Telemetry", "Public Safety & Travel"]
+  },
+  {
+    title: "Creative Engine",
+    note: "AI creative tooling, music, media production, generative workflows, and storytelling systems.",
+    match: ["Creative & Media", "Media & Community", "Youtube App Connector", "youtube app connector"]
+  },
+  {
+    title: "Public Interfaces",
+    note: "Websites, brand systems, public portals, client-facing platforms, and civic tools.",
+    match: ["Brand & Web", "Civic & Public Interest Tools"]
+  },
+  {
+    title: "The Game Room",
+    note: "Games, simulations, Web3 experiments, playful builds, and future-facing interactive systems.",
+    match: ["Experimental & Explorations", "Gaming", "Web3 & Blockchain"]
+  }
+];
+
+  const drawerApps = (drawer) =>
+    list.filter(app => drawer.match.some(cat => norm(cat) === norm(app.category)));
+
+  const usedDrawerIds = new Set(
+    archiveDrawers.flatMap(drawer => drawerApps(drawer).map(app => app.id))
+  );
+
+  const uncategorizedArchive = list.filter(app => !usedDrawerIds.has(app.id));
 %>
 
 <%- include("partials/nav", { categories: navCategories }) %>
@@ -532,194 +620,303 @@
     </p>
   </section>
 
-  <!-- =================== FEATURED SYSTEM TYPES =================== -->
-  <section class="section systems-map" aria-label="Systems map">
-    <p class="section-kicker">Signals Across The Portfolio</p>
-    <h2 class="section-title">One Philosophy Across Many Systems</h2>
+  <!-- =================== FEATURED SYSTEMS =================== -->
+  <section class="section featured-systems-section" id="featured-systems" aria-label="Featured systems">
+    <p class="section-kicker">Featured Systems</p>
+    <h2 class="section-title">Flagship Platforms, Not A Wall Of Apps</h2>
 
-    <div class="systems-timeline">
-      <article class="timeline-node">
-        <span class="timeline-dot"></span>
-        <h3>SignalForge</h3>
-        <p class="muted">DFIR-inspired anomaly detection and observability dashboarding for threat interpretation.</p>
-      </article>
+    <p class="muted lead-copy">
+      App Intelligence is organized around a small set of flagship systems that demonstrate the studio’s core capabilities:
+      operational intelligence, human signal design, environmental telemetry, synchronization infrastructure,
+      and production-grade SaaS delivery.
+    </p>
 
-      <article class="timeline-node">
-        <span class="timeline-dot"></span>
-        <h3>CareTeam AI</h3>
-        <p class="muted">Multi-agent orchestration with observable clinical workflow state and risk-aware routing.</p>
-      </article>
+    <div class="featured-systems-grid">
+      <% featuredSystems.forEach(function(item){ 
+           const app = item.app || {};
+           const title = app.title || item.fallbackTitle;
+           const description = app.description || item.fallbackDescription;
+           const linkUrl = app.linkUrl || item.fallbackLink;
+           const linkText = app.linkText || "View System";
+      %>
+        <article class="featured-system-card <%= app.featured ? 'is-featured' : '' %>">
+          <div class="featured-system-topline">
+            <span class="featured-system-label"><%= esc(item.label) %></span>
 
-      <article class="timeline-node">
-        <span class="timeline-dot"></span>
-        <h3>Property Syndicator</h3>
-        <p class="muted">Production middleware for data normalization, feed validation, and listing synchronization.</p>
-      </article>
+            <% if (app.featured) { %>
+              <span class="featured-system-pill">Flagship</span>
+            <% } else { %>
+              <span class="featured-system-pill muted-pill">Strategic</span>
+            <% } %>
+          </div>
 
-      <article class="timeline-node">
-        <span class="timeline-dot"></span>
-        <h3>The Technician</h3>
-        <p class="muted">Customer retention and service-team momentum through relationship and engagement signals.</p>
-      </article>
+          <% if (app.image) { %>
+            <div class="featured-system-media">
+              <img
+                src="<%= esc(app.image) %>"
+                alt="<%= esc(title) %> interface preview"
+                loading="lazy"
+              />
+            </div>
+          <% } %>
 
-      <article class="timeline-node">
-        <span class="timeline-dot"></span>
-        <h3>Project Snowman</h3>
-        <p class="muted">Sensor telemetry, live dashboards, hardware data, and operational state visualization.</p>
-      </article>
+          <h3><%= esc(title) %></h3>
+
+          <p class="muted">
+            <%= esc(description) %>
+            <% if (app.emphasis) { %>
+              <em> <%= esc(app.emphasis) %></em>
+            <% } %>
+          </p>
+
+          <% if (Array.isArray(app.kpis) && app.kpis.length) { %>
+            <ul class="featured-kpis">
+              <% app.kpis.slice(0, 3).forEach(function(k){ %>
+                <li>
+                  <strong><%= esc(k.value) %></strong>
+                  <span><%= esc(k.label) %></span>
+                </li>
+              <% }) %>
+            </ul>
+          <% } %>
+
+          <% if (Array.isArray(app.tags) && app.tags.length) { %>
+            <div class="card-tags">
+              <% app.tags.slice(0, 5).forEach(function(t){ %>
+                <span class="tag"><%= esc(t) %></span>
+              <% }) %>
+            </div>
+          <% } %>
+
+          <div class="featured-system-actions">
+            <a
+              class="store-link"
+              href="<%= esc(linkUrl) %>"
+              <%= linkUrl && linkUrl.startsWith('http') ? 'target="_blank" rel="noopener"' : '' %>
+              data-appid="<%= esc(app.id || slugify(title)) %>"
+            >
+              <%= esc(linkText) %>
+            </a>
+
+            <% if (app.linkUrl) { %>
+              <span class="mini-counter muted">
+                clicks: <strong class="appClicks" data-appid="<%= esc(app.id) %>">—</strong>
+              </span>
+            <% } %>
+          </div>
+        </article>
+      <% }) %>
     </div>
   </section>
 
-  <!-- =================== APPS =================== -->
-  <section class="section" id="apps">
-    <p class="section-kicker">Live Systems Menu</p>
-    <h2 class="section-title">Explore Our AI, Operational, and Conventional Apps</h2>
+  <!-- =================== SYSTEM ARCHIVE =================== -->
+  <section class="section systems-archive-section" id="apps" aria-label="System archive">
+    <p class="section-kicker">System Archive</p>
+    <h2 class="section-title">A Filing Cabinet For The Full Portfolio</h2>
 
-    <% navCategories.forEach(function(cat){ 
-         const appsInCat = list.filter(a => norm(a.category) === norm(cat.name));
-         if (!appsInCat.length) return;
-    %>
+    <p class="muted lead-copy">
+      The archive keeps the full body of work accessible without making every system compete for the same attention.
+      Open a drawer to explore shipped platforms, experiments, client systems, and research builds by operational purpose.
+    </p>
 
-      <h3 id="<%= cat.slug %>" class="category-heading"><%= esc(cat.name) %></h3>
+    <div class="archive-cabinet">
+      <% archiveDrawers.forEach(function(drawer, index){ 
+           const appsInDrawer = drawerApps(drawer);
+           if (!appsInDrawer.length) return;
+      %>
+        <details class="archive-drawer" <%= index === 0 ? "open" : "" %>>
+          <summary>
+            <span class="drawer-main">
+              <span class="drawer-icon" aria-hidden="true">▣</span>
+              <span>
+                <strong><%= esc(drawer.title) %></strong>
+                <small><%= esc(drawer.note) %></small>
+              </span>
+            </span>
 
-      <div class="grid">
-        <% appsInCat.forEach(function(app){ %>
+            <span class="drawer-count"><%= appsInDrawer.length %> systems</span>
+          </summary>
 
-          <article class="card-v3 card-collapsible" id="<%= esc(app.id) %>">
-            <div class="card-glow"></div>
+          <div class="drawer-grid">
+            <% appsInDrawer.forEach(function(app){ %>
 
-            <% if (app.image) { %>
-              <div class="card-media">
-                <img
-                  src="<%= esc(app.image) %>"
-                  alt="<%= esc(app.title) %> screenshot"
-                  loading="lazy"
-                />
-              </div>
-            <% } %>
+              <article class="card-v3 archive-system-card card-collapsible" id="<%= esc(app.id) %>">
+                <div class="card-glow"></div>
 
-            <div class="card-head">
-              <h4 class="card-title"><%= esc(app.title) %></h4>
-
-              <%
-                const catKey = esc(app.category || "");
-                const isFeatured = !!app.featured;
-
-                const isLive =
-                  (Array.isArray(app.kpis) &&
-                    app.kpis.some(k => (k?.value || "").toString().toLowerCase().includes("live")))
-                  || !!app.linkUrl;
-
-                const isInProgress =
-                  Array.isArray(app.kpis) && app.kpis.some(k => {
-                    const v = ((k?.value || "") + " " + (k?.label || "")).toLowerCase();
-                    return v.includes("in progress") || v.includes("planned") || v.includes("ongoing");
-                  });
-
-                const isAI =
-                  Array.isArray(app.tags) && app.tags.some(t => {
-                    const x = (t || "").toLowerCase();
-                    return x.includes("ai") || x.includes("genai") || x.includes("tensorflow") || x.includes("llm");
-                  });
-
-                const categoryClassMap = {
-                  "Healthcare & Diagnostics": "badge-health",
-                  "Creative & Media": "badge-creative",
-                  "SaaS & Productivity": "badge-saas",
-                  "Web3 & Blockchain": "badge-web3",
-                  "Civic & Public Interest Tools": "badge-civic",
-                  "Experimental & Explorations": "badge-experimental",
-                  "Brand & Web": "badge-brand",
-                  "Public Safety & Travel": "badge-safety",
-                  "Data & Analytics": "badge-data",
-                  "Media & Community": "badge-community",
-                  "Youtube App Connector": "badge-media",
-                  "youtube app connector": "badge-media",
-                  "Comparative": "badge-compare",
-                  "Gaming": "badge-gaming",
-                  "Finance & Automation": "badge-finance"
-                };
-
-                const catClass = categoryClassMap[catKey] || "badge-default";
-              %>
-
-              <div class="badge-row" aria-label="App badges">
-                <span class="badge badge-category <%= catClass %>">
-                  <span class="badge-dot"></span>
-                  <%= catKey || "Uncategorized" %>
-                </span>
-
-                <% if (isFeatured) { %>
-                  <span class="badge badge-featured">★ Featured</span>
+                <% if (app.image) { %>
+                  <div class="card-media">
+                    <img
+                      src="<%= esc(app.image) %>"
+                      alt="<%= esc(app.title) %> screenshot"
+                      loading="lazy"
+                    />
+                  </div>
                 <% } %>
 
-                <% if (isLive) { %>
-                  <span class="badge badge-live">● Live</span>
-                <% } %>
+                <div class="card-head">
+                  <h4 class="card-title"><%= esc(app.title) %></h4>
 
-                <% if (isInProgress) { %>
-                  <span class="badge badge-wip">⧗ In Progress</span>
-                <% } %>
+                  <%
+                    const catKey = esc(app.category || "");
+                    const isFeatured = !!app.featured;
 
-                <% if (isAI) { %>
-                  <span class="badge badge-ai">AI</span>
-                <% } %>
-              </div>
+                    const isLive =
+                      (Array.isArray(app.kpis) &&
+                        app.kpis.some(k => (k?.value || "").toString().toLowerCase().includes("live")))
+                      || !!app.linkUrl;
 
-              <% if (Array.isArray(app.tags) && app.tags.length) { %>
-                <div class="card-tags">
-                  <% app.tags.forEach(function(t){ %>
-                    <span class="tag"><%= esc(t) %></span>
-                  <% }) %>
-                </div>
-              <% } %>
-            </div>
+                    const isInProgress =
+                      Array.isArray(app.kpis) && app.kpis.some(k => {
+                        const v = ((k?.value || "") + " " + (k?.label || "")).toLowerCase();
+                        return v.includes("in progress") || v.includes("planned") || v.includes("ongoing");
+                      });
 
-            <div class="card-body">
-              <% if (app.description) { %>
-                <p>
-                  <%= esc(app.description) %>
-                  <% if (app.emphasis) { %>
-                    <em> <%= esc(app.emphasis) %></em>
+                    const isAI =
+                      Array.isArray(app.tags) && app.tags.some(t => {
+                        const x = (t || "").toLowerCase();
+                        return x.includes("ai") || x.includes("genai") || x.includes("tensorflow") || x.includes("llm");
+                      });
+
+                    const categoryClassMap = {
+                      "Healthcare & Diagnostics": "badge-health",
+                      "Creative & Media": "badge-creative",
+                      "SaaS & Productivity": "badge-saas",
+                      "Web3 & Blockchain": "badge-web3",
+                      "Civic & Public Interest Tools": "badge-civic",
+                      "Experimental & Explorations": "badge-experimental",
+                      "Brand & Web": "badge-brand",
+                      "Public Safety & Travel": "badge-safety",
+                      "Data & Analytics": "badge-data",
+                      "Media & Community": "badge-community",
+                      "Youtube App Connector": "badge-media",
+                      "youtube app connector": "badge-media",
+                      "Comparative": "badge-compare",
+                      "Gaming": "badge-gaming",
+                      "Finance & Automation": "badge-finance"
+                    };
+
+                    const catClass = categoryClassMap[catKey] || "badge-default";
+                  %>
+
+                  <div class="badge-row" aria-label="App badges">
+                    <span class="badge badge-category <%= catClass %>">
+                      <span class="badge-dot"></span>
+                      <%= catKey || "Uncategorized" %>
+                    </span>
+
+                    <% if (isFeatured) { %>
+                      <span class="badge badge-featured">★ Featured</span>
+                    <% } %>
+
+                    <% if (isLive) { %>
+                      <span class="badge badge-live">● Live</span>
+                    <% } %>
+
+                    <% if (isInProgress) { %>
+                      <span class="badge badge-wip">⧗ In Progress</span>
+                    <% } %>
+
+                    <% if (isAI) { %>
+                      <span class="badge badge-ai">AI</span>
+                    <% } %>
+                  </div>
+
+                  <% if (Array.isArray(app.tags) && app.tags.length) { %>
+                    <div class="card-tags">
+                      <% app.tags.slice(0, 6).forEach(function(t){ %>
+                        <span class="tag"><%= esc(t) %></span>
+                      <% }) %>
+                    </div>
                   <% } %>
-                </p>
-              <% } %>
+                </div>
 
-              <% if (Array.isArray(app.kpis) && app.kpis.length) { %>
-                <ul class="kpi-list">
-                  <% app.kpis.forEach(function(k){ %>
-                    <li class="kpi">
-                      <span class="kpi-value"><%= esc(k.value) %></span>
-                      <span class="kpi-label"><%= esc(k.label) %></span>
-                    </li>
-                  <% }) %>
-                </ul>
-              <% } %>
+                <div class="card-body">
+                  <% if (app.description) { %>
+                    <p>
+                      <%= esc(app.description) %>
+                      <% if (app.emphasis) { %>
+                        <em> <%= esc(app.emphasis) %></em>
+                      <% } %>
+                    </p>
+                  <% } %>
 
-              <% if (app.linkUrl) { %>
-                <p class="card-links">
-                  <a
-                    class="store-link"
-                    href="<%= esc(app.linkUrl) %>"
-                    target="_blank"
-                    rel="noopener"
-                    data-appid="<%= esc(app.id) %>"
-                  >
-                    <%= esc(app.linkText || "View") %>
-                  </a>
+                  <% if (Array.isArray(app.kpis) && app.kpis.length) { %>
+                    <ul class="kpi-list">
+                      <% app.kpis.slice(0, 4).forEach(function(k){ %>
+                        <li class="kpi">
+                          <span class="kpi-value"><%= esc(k.value) %></span>
+                          <span class="kpi-label"><%= esc(k.label) %></span>
+                        </li>
+                      <% }) %>
+                    </ul>
+                  <% } %>
 
-                  <span class="mini-counter muted">
-                    clicks: <strong class="appClicks" data-appid="<%= esc(app.id) %>">—</strong>
-                  </span>
-                </p>
-              <% } %>
-            </div>
-          </article>
+                  <% if (app.linkUrl) { %>
+                    <p class="card-links">
+                      <a
+                        class="store-link"
+                        href="<%= esc(app.linkUrl) %>"
+                        target="_blank"
+                        rel="noopener"
+                        data-appid="<%= esc(app.id) %>"
+                      >
+                        <%= esc(app.linkText || "View") %>
+                      </a>
 
-        <% }) %>
-      </div>
+                      <span class="mini-counter muted">
+                        clicks: <strong class="appClicks" data-appid="<%= esc(app.id) %>">—</strong>
+                      </span>
+                    </p>
+                  <% } %>
+                </div>
+              </article>
 
-    <% }) %>
+            <% }) %>
+          </div>
+        </details>
+      <% }) %>
+
+      <% if (uncategorizedArchive.length) { %>
+        <details class="archive-drawer">
+          <summary>
+            <span class="drawer-main">
+              <span class="drawer-icon" aria-hidden="true">▣</span>
+              <span>
+                <strong>Additional Systems</strong>
+                <small>Systems that do not yet belong to a cabinet drawer.</small>
+              </span>
+            </span>
+
+            <span class="drawer-count"><%= uncategorizedArchive.length %> systems</span>
+          </summary>
+
+          <div class="drawer-grid">
+            <% uncategorizedArchive.forEach(function(app){ %>
+              <article class="card-v3 archive-system-card" id="<%= esc(app.id) %>">
+                <div class="card-head">
+                  <h4 class="card-title"><%= esc(app.title) %></h4>
+                  <p class="muted"><%= esc(app.description || "") %></p>
+
+                  <% if (app.linkUrl) { %>
+                    <p class="card-links">
+                      <a
+                        class="store-link"
+                        href="<%= esc(app.linkUrl) %>"
+                        target="_blank"
+                        rel="noopener"
+                        data-appid="<%= esc(app.id) %>"
+                      >
+                        <%= esc(app.linkText || "View") %>
+                      </a>
+                    </p>
+                  <% } %>
+                </div>
+              </article>
+            <% }) %>
+          </div>
+        </details>
+      <% } %>
+    </div>
   </section>
 
   <!-- =================== ABOUT =================== -->
