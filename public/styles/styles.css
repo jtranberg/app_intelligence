@@ -1594,3 +1594,20 @@ header.hero,
     grid-template-columns: 1fr;
   }
 }
+.state-panel {
+  max-width: 520px;
+
+  width: 100%;
+
+  margin: 0 auto;
+
+  align-self: center;
+}.split-layout {
+  display: grid;
+
+  grid-template-columns: 1.2fr 0.8fr;
+
+  gap: 64px;
+
+  align-items: center;
+}
