@@ -724,7 +724,11 @@
            const appsInDrawer = drawerApps(drawer);
            if (!appsInDrawer.length) return;
       %>
-        <details class="archive-drawer" <%= index === 0 ? "open" : "" %>>
+        <details
+  class="archive-drawer"
+  id="<%= slugify(drawer.title) %>"
+  <%= index === 0 ? "open" : "" %>
+>
           <summary>
             <span class="drawer-main">
               <span class="drawer-icon" aria-hidden="true">▣</span>

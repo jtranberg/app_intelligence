@@ -1611,3 +1611,14 @@ header.hero,
 
   align-items: center;
 }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 170px;
+}
+
+.archive-drawer,
+.featured-systems-section,
+.systems-archive-section,
+.section {
+  scroll-margin-top: 150px;
+}

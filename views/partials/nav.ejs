@@ -60,16 +60,17 @@
 </div>
 
 <!-- =====================================================
-     SECOND ROW: Categories desktop
+     SECOND ROW: Drawer navigation desktop
      ===================================================== -->
 <div class="cat-nav-links cat-nav-links--desktop">
-  <% (categories || []).forEach(function(c){ %>
-    <a class="cat-link" href="/#<%= c.slug %>">
-      <%= c.name %>
-    </a>
-  <% }) %>
+  <a class="cat-link" href="/#featured-systems">Featured Systems</a>
+  <a class="cat-link" href="/#operations-division">Operations Division</a>
+  <a class="cat-link" href="/#human-signals-lab">Human Signals Lab</a>
+  <a class="cat-link" href="/#telemetry-bay">Telemetry Bay</a>
+  <a class="cat-link" href="/#creative-engine">Creative Engine</a>
+  <a class="cat-link" href="/#public-interfaces">Public Interfaces</a>
+  <a class="cat-link" href="/#the-game-room">The Game Room</a>
 </div>
-
     <!-- =====================================================
          MOBILE MENU
          ===================================================== -->
@@ -82,12 +83,14 @@
       </div>
 
       <div class="cat-nav-mobile-links">
-        <% (categories || []).forEach(function(c){ %>
-          <a class="cat-link cat-link--mobile" href="/#<%= c.slug %>">
-            <%= c.name %>
-          </a>
-        <% }) %>
-      </div>
+  <a class="cat-link cat-link--mobile" href="/#featured-systems">Featured Systems</a>
+  <a class="cat-link cat-link--mobile" href="/#operations-division">Operations Division</a>
+  <a class="cat-link cat-link--mobile" href="/#human-signals-lab">Human Signals Lab</a>
+  <a class="cat-link cat-link--mobile" href="/#telemetry-bay">Telemetry Bay</a>
+  <a class="cat-link cat-link--mobile" href="/#creative-engine">Creative Engine</a>
+  <a class="cat-link cat-link--mobile" href="/#public-interfaces">Public Interfaces</a>
+  <a class="cat-link cat-link--mobile" href="/#the-game-room">The Game Room</a>
+</div>
 
       <a class="cat-nav-cta cat-nav-cta--mobile" href="/submit">
         Build My App
