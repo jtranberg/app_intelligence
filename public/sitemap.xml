@@ -1,54 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
-  <!-- Core pages -->
+  <!-- Homepage -->
   <url>
     <loc>https://appintelligence.ca/</loc>
-    <priority>1.0</priority>
+    <lastmod>2026-06-24</lastmod>
     <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
   </url>
 
+  <!-- Project Submission -->
   <url>
     <loc>https://appintelligence.ca/submit</loc>
-    <priority>0.8</priority>
+    <lastmod>2026-06-24</lastmod>
     <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
 
+  <!-- Thank You -->
   <url>
     <loc>https://appintelligence.ca/thank-you</loc>
-    <priority>0.3</priority>
+    <lastmod>2026-06-24</lastmod>
     <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
   </url>
-
-  <!-- App anchors (cards) -->
-  <url><loc>https://appintelligence.ca/#dr-epidermis</loc></url>
-  <url><loc>https://appintelligence.ca/#covercraft</loc></url>
-  <url><loc>https://appintelligence.ca/#soundscapes-chill</loc></url>
-  <url><loc>https://appintelligence.ca/#historically-accurate</loc></url>
-  <url><loc>https://appintelligence.ca/#tour-de-force</loc></url>
-  <url><loc>https://appintelligence.ca/#the-interviewer</loc></url>
-  <url><loc>https://appintelligence.ca/#the-real-mystery</loc></url>
-  <url><loc>https://appintelligence.ca/#contact-hub</loc></url>
-  <url><loc>https://appintelligence.ca/#color-mixer-pro</loc></url>
-  <url><loc>https://appintelligence.ca/#blockchain-voting-dapp</loc></url>
-  <url><loc>https://appintelligence.ca/#frontend-contract</loc></url>
-  <url><loc>https://appintelligence.ca/#technician</loc></url>
-  <url><loc>https://appintelligence.ca/#the-11-minute-ticket</loc></url>
-  <url><loc>https://appintelligence.ca/#vidocq</loc></url>
-  <url><loc>https://appintelligence.ca/#in-and-out-app</loc></url>
-  <url><loc>https://appintelligence.ca/#travel-checklist-plus</loc></url>
-  <url><loc>https://appintelligence.ca/#safe-spaces</loc></url>
-  <url><loc>https://appintelligence.ca/#tenant-portal</loc></url>
-  <url><loc>https://appintelligence.ca/#agent-screenshot</loc></url>
-  <url><loc>https://appintelligence.ca/#poll-share</loc></url>
-  <url><loc>https://appintelligence.ca/#erc4337-smart-wallet</loc></url>
-  <url><loc>https://appintelligence.ca/#universal-wallet</loc></url>
-  <url><loc>https://appintelligence.ca/#proprobets</loc></url>
-  <url><loc>https://appintelligence.ca/#project-snowman</loc></url>
-  <url><loc>https://appintelligence.ca/#resume-hub</loc></url>
-  <url><loc>https://appintelligence.ca/#capitals-fundraising</loc></url>
-  <url><loc>https://appintelligence.ca/#jay-tranberg-portfolio</loc></url>
-  <url><loc>https://appintelligence.ca/#jaytranberg-com</loc></url>
-  <url><loc>https://appintelligence.ca/#tranberg-innovations</loc></url>
 
 </urlset>
