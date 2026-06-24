@@ -159,6 +159,13 @@ app.get("/", (req, res) => {
   });
 });
 
+app.get("/intelligent-engineering", (req, res) => {
+  res.render("intelligentEngineering", {
+    apps,
+    categories,
+  });
+});
+
 app.get("/submit", (req, res) => {
   res.render("submit");
 });

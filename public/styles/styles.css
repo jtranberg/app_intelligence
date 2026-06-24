@@ -1622,3 +1622,48 @@ html {
 .section {
   scroll-margin-top: 150px;
 }
+
+.hero-mini-logo {
+  margin: 48px auto 0;
+  width: 82px;
+  height: 82px;
+  border-radius: 24px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 24px 70px rgba(19, 48, 50, 0.12);
+  border: 1px solid rgba(43, 86, 88, 0.12);
+}
+
+.hero-mini-logo img {
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+}
+
+.intelligent-manifesto {
+  max-width: 960px;
+  margin-inline: auto;
+}
+
+.intelligent-manifesto .proof-highlight {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(2rem, 4vw, 3.75rem);
+  line-height: 1.05;
+  max-width: 900px;
+  margin: 28px auto;
+}
+
+.intelligent-flow-section .capability-card {
+  text-align: center;
+}
+
+.production-examples-section .featured-system-card {
+  min-height: 280px;
+}
+
+@media (min-width: 900px) {
+  .section {
+    padding-block: 120px;
+  }
+}
