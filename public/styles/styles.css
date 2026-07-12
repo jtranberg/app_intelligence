@@ -1489,6 +1489,10 @@ header.hero,
   font-weight: 300;
   line-height: 1;
   transition: transform 180ms ease;
+  background: #72a6eb43;
+  height: 32px;
+  width: 40px;
+  border-radius: 8px;
 }
 
 .archive-drawer[open] summary::after {
@@ -1515,10 +1519,20 @@ header.hero,
   width: 42px;
 }
 
-.drawer-main strong {
-  color: #0f172a;
+/* .drawer-main strong {
+  color: #1f1f1c;
+  display: block;
+  
+  font-size: 1.05rem;
+} */
+
+.drawer-main > span:not(.drawer-icon) > strong {
+  color: #1f1f1c;
   display: block;
   font-size: 1.05rem;
+  position: relative;
+  left: 1px;
+  text-align: left;
 }
 
 .drawer-main small {
@@ -1526,9 +1540,12 @@ header.hero,
   display: block;
   line-height: 1.45;
   margin-top: 4px;
+  text-align: left;
 }
 
 .drawer-count {
+  margin-left: auto;
+
   background: rgba(15, 23, 42, 0.055);
   border: 1px solid rgba(15, 23, 42, 0.08);
   border-radius: 999px;
@@ -1539,6 +1556,8 @@ header.hero,
   padding: 8px 12px;
   white-space: nowrap;
 }
+
+
 
 .drawer-grid {
   border-top: 1px solid rgba(15, 23, 42, 0.08);
@@ -1580,11 +1599,13 @@ header.hero,
     flex-direction: column;
   }
 
-  .archive-drawer summary::after {
+  
+
+  /* .archive-drawer summary::after {
     position: absolute;
     right: 22px;
     top: 22px;
-  }
+  } */
 
   .drawer-count {
     margin-left: 56px;
