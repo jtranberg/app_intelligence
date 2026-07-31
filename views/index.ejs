@@ -66,6 +66,62 @@ Canada"
   
   <link rel="stylesheet" href="/styles/styles.css" />
 
+  <!-- Project Falcon featured-system additions -->
+  <style>
+    .featured-system-title-row {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-top: 1rem;
+    }
+
+    .featured-system-title-row h3 {
+      margin: 0;
+    }
+
+    .featured-system-icon {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+      border-radius: 12px;
+      flex: 0 0 auto;
+    }
+
+    .featured-system-media.falcon-media-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+
+    .featured-system-media.falcon-media-grid img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 14px;
+    }
+
+    .featured-system-actions.falcon-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .featured-system-actions .secondary-system-link {
+      opacity: 0.82;
+    }
+
+    @media (max-width: 720px) {
+      .featured-system-media.falcon-media-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .featured-system-media.falcon-media-grid img {
+        height: auto;
+      }
+    }
+  </style>
+
   <!-- Schema.org JSON-LD -->
   <script type="application/ld+json">
   {
@@ -306,6 +362,56 @@ Canada"
   const findSystem = (terms = []) => list.find(app => titleHas(app, terms));
 
   const featuredSystems = [
+    {
+  label: "Distributed IoT Intelligence",
+  app: {
+    id: "project-falcon",
+    title: "Project Falcon",
+    description:
+      "A distributed IoT drone telemetry and command platform built during a focused two-day engineering sprint. Falcon connects a C++ drone client, MQTT messaging, a Node.js gateway, gRPC alert processing, MongoDB persistence, Socket.IO telemetry, Dockerized services, and two React interfaces.",
+
+    emphasis:
+      "A complete real-time platform that makes aircraft state, commands, health, and operational signals immediately understandable.",
+
+    icon: "/falcon-icon.png",
+    image: "/drone-falcon-dashboard.png",
+    secondaryImage: "/drone-console.png",
+
+    // Primary CTA
+    linkUrl: "https://project-falcon-iot.netlify.app/",
+    linkText: "Open Telemetry Dashboard",
+
+    // Secondary CTA
+    secondaryLinkUrl: "https://drone-console.netlify.app/",
+    secondaryLinkText: "Launch Drone Console",
+
+    
+
+    featured: true,
+
+    kpis: [
+      { value: "6", label: "Applications & Services" },
+      { value: "500 ms", label: "Telemetry Cadence" },
+      { value: "LIVE", label: "Distributed Platform" }
+    ],
+
+    tags: [
+      "C++",
+      "MQTT",
+      "gRPC",
+      "React",
+      "MongoDB",
+      "Docker"
+    ]
+  },
+
+  fallbackTitle: "Project Falcon",
+
+  fallbackDescription:
+    "Distributed IoT telemetry, command routing, operational dashboards, and drone-control infrastructure.",
+
+  fallbackLink: "https://project-falcon-iot.netlify.app/"
+},
     {
       label: "Automotive Intelligence",
       app: findSystem(["Fan7", "The Technician", "Technician Intelligence"]),
@@ -679,16 +785,36 @@ Canada"
           </div>
 
           <% if (app.image) { %>
-            <div class="featured-system-media">
+            <div class="featured-system-media <%= app.secondaryImage ? 'falcon-media-grid' : '' %>">
               <img
                 src="<%= esc(app.image) %>"
                 alt="<%= esc(title) %> interface preview"
                 loading="lazy"
               />
+
+              <% if (app.secondaryImage) { %>
+                <img
+                  src="<%= esc(app.secondaryImage) %>"
+                  alt="<%= esc(title) %> command console preview"
+                  loading="lazy"
+                />
+              <% } %>
             </div>
           <% } %>
 
-          <h3><%= esc(title) %></h3>
+          <div class="featured-system-title-row">
+            <% if (app.icon) { %>
+              <img
+                class="featured-system-icon"
+                src="<%= esc(app.icon) %>"
+                alt=""
+                aria-hidden="true"
+                loading="lazy"
+              />
+            <% } %>
+
+            <h3><%= esc(title) %></h3>
+          </div>
 
           <p class="muted">
             <%= esc(description) %>
@@ -716,7 +842,7 @@ Canada"
             </div>
           <% } %>
 
-          <div class="featured-system-actions">
+          <div class="featured-system-actions <%= app.secondaryLinkUrl ? 'falcon-actions' : '' %>">
             <a
               class="store-link"
               href="<%= esc(linkUrl) %>"
@@ -725,6 +851,18 @@ Canada"
             >
               <%= esc(linkText) %>
             </a>
+
+            <% if (app.secondaryLinkUrl) { %>
+              <a
+                class="store-link secondary-system-link"
+                href="<%= esc(app.secondaryLinkUrl) %>"
+                target="_blank"
+                rel="noopener"
+                data-appid="<%= esc((app.id || slugify(title)) + '-github') %>"
+              >
+                <%= esc(app.secondaryLinkText || "View Source") %>
+              </a>
+            <% } %>
 
             <% if (app.linkUrl) { %>
               <span class="mini-counter muted">
