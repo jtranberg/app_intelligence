@@ -174,6 +174,10 @@ app.get("/thank-you", (req, res) => {
   res.render("thank_you");
 });
 
+app.get("/experience-intelligence", (req, res) => {
+  res.render("experienceIntelligence");
+});
+
 const PORT = process.env.PORT || 5000;
 
 mongoose

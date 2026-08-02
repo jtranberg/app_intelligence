@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Experience Intelligence | Interactive Engineering Games</title>
+  <meta
+    name="description"
+    content="Experience App Intelligence through three interactive engineering games exploring operational observation, human-centered AI, and trusted system synchronization."
+  />
+  <link rel="canonical" href="https://appintelligence.ca/experience-intelligence" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2B8M9P69ZG"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag("js", new Date());
+    gtag("config", "G-2B8M9P69ZG");
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Cormorant+Garamond:wght@500;600;700&display=swap"
+  />
+
+  <link rel="icon" type="image/png" href="/App_Intelligence.png" />
+  <link rel="apple-touch-icon" href="/App_Intelligence.png" />
+  <meta name="theme-color" content="#efe7dc" />
+
+  <meta property="og:title" content="Experience Intelligence | App Intelligence" />
+  <meta
+    property="og:description"
+    content="Three interactive engineering games demonstrating operational observation, human-centered AI, and trusted system synchronization."
+  />
+  <meta property="og:url" content="https://appintelligence.ca/experience-intelligence" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://appintelligence.ca/App_Intelligence.png" />
+  <meta property="og:locale" content="en_CA" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Experience Intelligence | App Intelligence" />
+  <meta
+    name="twitter:description"
+    content="Interactive engineering games that show how observation, AI assistance, and synchronization work together."
+  />
+  <meta name="twitter:image" content="https://appintelligence.ca/App_Intelligence.png" />
+
+  <link rel="stylesheet" href="/styles/styles.css" />
+
+  <style>
+    :root {
+      --ei-bg: #f3ede5;
+      --ei-panel: rgba(255, 255, 255, 0.72);
+      --ei-panel-strong: #fffdf9;
+      --ei-ink: #171717;
+      --ei-muted: #68635d;
+      --ei-line: rgba(23, 23, 23, 0.14);
+      --ei-accent: #6f5138;
+      --ei-accent-soft: #e6d6c5;
+      --ei-good: #2f7550;
+      --ei-warn: #aa712a;
+      --ei-bad: #9f403b;
+      --ei-shadow: 0 24px 70px rgba(50, 34, 21, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 10% 0%, rgba(255,255,255,.95), transparent 34rem),
+        linear-gradient(180deg, #f7f2ec 0%, var(--ei-bg) 100%);
+      color: var(--ei-ink);
+      font-family: "Inter", sans-serif;
+    }
+
+    .ei-shell {
+      width: min(1180px, calc(100% - 2rem));
+      margin: 0 auto;
+    }
+
+    .ei-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid var(--ei-line);
+      background: rgba(247, 242, 236, 0.9);
+      backdrop-filter: blur(16px);
+    }
+
+    .ei-nav-inner {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .ei-brand {
+      color: inherit;
+      text-decoration: none;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+    }
+
+    .ei-nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .ei-nav-links a {
+      color: var(--ei-muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .ei-nav-links .ei-nav-cta {
+      color: white;
+      padding: 0.75rem 1rem;
+      border-radius: 999px;
+      background: var(--ei-ink);
+    }
+
+    .ei-hero {
+      padding: 7rem 0 4.5rem;
+      text-align: center;
+    }
+
+    .ei-kicker {
+      margin: 0 0 1rem;
+      color: var(--ei-accent);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.78rem;
+      font-weight: 900;
+    }
+
+    .ei-hero h1 {
+      max-width: 920px;
+      margin: 0 auto;
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(3.4rem, 8vw, 7.5rem);
+      line-height: 0.88;
+      letter-spacing: -0.055em;
+    }
+
+    .ei-hero-copy {
+      max-width: 760px;
+      margin: 1.7rem auto 0;
+      color: var(--ei-muted);
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      line-height: 1.75;
+    }
+
+    .ei-principles {
+      margin: 2rem auto 0;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .ei-principles span {
+      padding: 0.65rem 0.9rem;
+      border: 1px solid var(--ei-line);
+      border-radius: 999px;
+      background: rgba(255,255,255,.52);
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .ei-section {
+      padding: 2rem 0 5rem;
+    }
+
+    .ei-section-heading {
+      max-width: 760px;
+      margin-bottom: 2rem;
+    }
+
+    .ei-section-heading h2 {
+      margin: 0.35rem 0 0.7rem;
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+    }
+
+    .ei-section-heading p {
+      margin: 0;
+      color: var(--ei-muted);
+      line-height: 1.75;
+    }
+
+    .game-card {
+      overflow: hidden;
+      margin-bottom: 2rem;
+      border: 1px solid var(--ei-line);
+      border-radius: 28px;
+      background: var(--ei-panel);
+      box-shadow: var(--ei-shadow);
+    }
+
+    .game-card-header {
+      padding: 1.5rem 1.5rem 1.2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      border-bottom: 1px solid var(--ei-line);
+    }
+
+    .game-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--ei-ink);
+      color: white;
+      font-weight: 900;
+      flex: 0 0 auto;
+    }
+
+    .game-title-block {
+      flex: 1;
+    }
+
+    .game-title-block h3 {
+      margin: 0;
+      font-size: clamp(1.45rem, 3vw, 2.1rem);
+      letter-spacing: -0.04em;
+    }
+
+    .game-title-block p {
+      margin: 0.45rem 0 0;
+      color: var(--ei-muted);
+      line-height: 1.6;
+    }
+
+    .game-pill {
+      flex: 0 0 auto;
+      padding: 0.55rem 0.78rem;
+      border-radius: 999px;
+      background: var(--ei-accent-soft);
+      color: var(--ei-accent);
+      font-size: 0.72rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .game-stage {
+      padding: 1.5rem;
+      background:
+        linear-gradient(rgba(255,255,255,.58), rgba(255,255,255,.58)),
+        radial-gradient(circle at 100% 0%, rgba(230,214,197,.95), transparent 30rem);
+    }
+
+    .game-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .game-status {
+      color: var(--ei-muted);
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .game-status strong {
+      color: var(--ei-ink);
+    }
+
+    .game-button {
+      appearance: none;
+      border: 0;
+      border-radius: 999px;
+      padding: 0.8rem 1rem;
+      background: var(--ei-ink);
+      color: white;
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .game-button.secondary {
+      border: 1px solid var(--ei-line);
+      background: white;
+      color: var(--ei-ink);
+    }
+
+    .feedback {
+      display: none;
+      margin-top: 1rem;
+      padding: 1rem;
+      border-radius: 16px;
+      line-height: 1.6;
+      font-size: 0.94rem;
+    }
+
+    .feedback.show {
+      display: block;
+    }
+
+    .feedback.good {
+      background: rgba(47,117,80,.1);
+      border: 1px solid rgba(47,117,80,.25);
+      color: #21563a;
+    }
+
+    .feedback.warn {
+      background: rgba(170,113,42,.11);
+      border: 1px solid rgba(170,113,42,.25);
+      color: #714817;
+    }
+
+    .feedback.bad {
+      background: rgba(159,64,59,.1);
+      border: 1px solid rgba(159,64,59,.25);
+      color: #71302c;
+    }
+
+    /* Game 1 */
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .service-card {
+      appearance: none;
+      width: 100%;
+      padding: 1rem;
+      text-align: left;
+      border: 1px solid var(--ei-line);
+      border-radius: 18px;
+      background: rgba(255,255,255,.84);
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+      transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(111,81,56,.45);
+      box-shadow: 0 14px 32px rgba(50,34,21,.1);
+    }
+
+    .service-card.selected {
+      outline: 3px solid rgba(111,81,56,.22);
+      border-color: var(--ei-accent);
+    }
+
+    .service-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: .75rem;
+    }
+
+    .service-name {
+      font-weight: 900;
+    }
+
+    .health-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--ei-good);
+      box-shadow: 0 0 0 5px rgba(47,117,80,.1);
+    }
+
+    .service-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: .65rem;
+      margin-top: 1rem;
+    }
+
+    .metric-box {
+      padding: .75rem;
+      border-radius: 12px;
+      background: #f5f1ec;
+    }
+
+    .metric-box small {
+      display: block;
+      color: var(--ei-muted);
+      margin-bottom: .2rem;
+    }
+
+    .metric-box strong {
+      font-size: 1rem;
+    }
+
+    .sparkline {
+      height: 50px;
+      margin-top: 1rem;
+      display: flex;
+      align-items: end;
+      gap: 4px;
+    }
+
+    .sparkline span {
+      flex: 1;
+      min-width: 4px;
+      border-radius: 4px 4px 1px 1px;
+      background: #b9b0a6;
+    }
+
+    /* Game 2 */
+    .ai-workflow {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 1rem;
+    }
+
+    .workflow-panel {
+      padding: 1rem;
+      border: 1px solid var(--ei-line);
+      border-radius: 18px;
+      background: rgba(255,255,255,.84);
+    }
+
+    .workflow-panel h4 {
+      margin: 0 0 .8rem;
+      font-size: 1rem;
+    }
+
+    .document-card {
+      padding: 1rem;
+      border-radius: 14px;
+      background: #f5f1ec;
+      line-height: 1.65;
+    }
+
+    .ai-suggestion {
+      display: grid;
+      gap: .75rem;
+    }
+
+    .suggestion-row {
+      padding: .85rem;
+      border-radius: 14px;
+      background: #f5f1ec;
+    }
+
+    .suggestion-row small {
+      display: block;
+      margin-bottom: .2rem;
+      color: var(--ei-muted);
+    }
+
+    .decision-buttons {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: .65rem;
+      margin-top: 1rem;
+    }
+
+    .decision-button {
+      appearance: none;
+      padding: .8rem .65rem;
+      border: 1px solid var(--ei-line);
+      border-radius: 12px;
+      background: white;
+      font: inherit;
+      font-size: .82rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .decision-button:hover {
+      border-color: var(--ei-accent);
+    }
+
+    /* Game 3 */
+    .sync-board {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0,1fr));
+      align-items: center;
+      gap: .65rem;
+    }
+
+    .sync-node {
+      appearance: none;
+      min-height: 110px;
+      padding: .85rem;
+      border: 1px solid var(--ei-line);
+      border-radius: 16px;
+      background: rgba(255,255,255,.88);
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+      text-align: center;
+      transition: .18s ease;
+    }
+
+    .sync-node:hover {
+      transform: translateY(-2px);
+      border-color: var(--ei-accent);
+    }
+
+    .sync-node.active {
+      background: var(--ei-ink);
+      color: white;
+      border-color: var(--ei-ink);
+    }
+
+    .sync-node.done {
+      background: rgba(47,117,80,.11);
+      border-color: rgba(47,117,80,.4);
+    }
+
+    .sync-node strong {
+      display: block;
+      margin-bottom: .35rem;
+    }
+
+    .sync-node small {
+      opacity: .72;
+      line-height: 1.4;
+    }
+
+    .sync-arrow {
+      text-align: center;
+      color: var(--ei-muted);
+      font-weight: 900;
+    }
+
+    .sequence-display {
+      margin-top: 1rem;
+      padding: .9rem;
+      border: 1px dashed var(--ei-line);
+      border-radius: 14px;
+      color: var(--ei-muted);
+      font-size: .88rem;
+    }
+
+    .ei-summary {
+      padding: 4rem 0 6rem;
+    }
+
+    .summary-card {
+      padding: clamp(1.4rem, 4vw, 3rem);
+      border-radius: 28px;
+      background: var(--ei-ink);
+      color: white;
+      box-shadow: var(--ei-shadow);
+    }
+
+    .summary-card h2 {
+      max-width: 760px;
+      margin: 0;
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(2.5rem, 5vw, 4.8rem);
+      line-height: .96;
+      letter-spacing: -.04em;
+    }
+
+    .summary-card p {
+      max-width: 760px;
+      margin: 1rem 0 0;
+      color: rgba(255,255,255,.72);
+      line-height: 1.75;
+    }
+
+    .summary-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .75rem;
+      margin-top: 1.5rem;
+    }
+
+    .summary-actions a {
+      display: inline-flex;
+      padding: .85rem 1rem;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: .88rem;
+      font-weight: 900;
+    }
+
+    .summary-actions a:first-child {
+      background: white;
+      color: var(--ei-ink);
+    }
+
+    .summary-actions a:last-child {
+      border: 1px solid rgba(255,255,255,.28);
+      color: white;
+    }
+
+    .ei-footer {
+      padding: 2rem 0;
+      border-top: 1px solid var(--ei-line);
+      color: var(--ei-muted);
+      font-size: .85rem;
+    }
+
+    @media (max-width: 860px) {
+      .service-grid,
+      .ai-workflow {
+        grid-template-columns: 1fr;
+      }
+
+      .sync-board {
+        grid-template-columns: 1fr;
+      }
+
+      .sync-arrow {
+        transform: rotate(90deg);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .ei-nav-links a:not(.ei-nav-cta) {
+        display: none;
+      }
+
+      .ei-hero {
+        padding-top: 5rem;
+      }
+
+      .game-card-header {
+        flex-wrap: wrap;
+      }
+
+      .game-pill {
+        margin-left: 58px;
+      }
+
+      .decision-buttons {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+      }
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Experience Intelligence",
+    "url": "https://appintelligence.ca/experience-intelligence",
+    "description": "Three interactive engineering games demonstrating operational observation, human-centered AI, and trusted system synchronization.",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "App Intelligence",
+      "url": "https://appintelligence.ca/"
+    }
+  }
+  </script>
+</head>
+
+<body>
+  <nav class="ei-nav" aria-label="Experience Intelligence navigation">
+    <div class="ei-shell ei-nav-inner">
+      <a class="ei-brand" href="/">App Intelligence</a>
+
+      <div class="ei-nav-links">
+        <a href="/#services">Services</a>
+        <a href="/#featured-systems">Systems</a>
+        <a href="/intelligent-engineering">Engineering</a>
+        <a class="ei-nav-cta" href="/submit">Start a Project</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="ei-hero">
+    <div class="ei-shell">
+      <p class="ei-kicker">Interactive Engineering Lab</p>
+      <h1>Experience Intelligence</h1>
+
+      <p class="ei-hero-copy">
+        Three short engineering games that demonstrate how App Intelligence approaches
+        observation, human-guided AI, and trusted system synchronization.
+        The goal is not to replace human judgment. The goal is to make better judgment possible.
+      </p>
+
+      <div class="ei-principles" aria-label="Engineering principles">
+        <span>Observe Before Reacting</span>
+        <span>AI Assists the Operator</span>
+        <span>Trust Requires Verification</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="ei-section">
+      <div class="ei-shell">
+        <div class="ei-section-heading">
+          <p class="ei-kicker">Three Systems. Three Decisions.</p>
+          <h2>See how the layers begin to work together.</h2>
+          <p>
+            Each experience isolates one engineering principle. Together they form the beginning
+            of the App Intelligence observation layer.
+          </p>
+        </div>
+
+        <!-- GAME 1 -->
+        <article class="game-card" id="observation-game">
+          <header class="game-card-header">
+            <span class="game-number">1</span>
+
+            <div class="game-title-block">
+              <h3>Observation Layer: Find the Degrading Service</h3>
+              <p>
+                One service is beginning to fail. Use the operational signals to identify it before
+                it becomes an outage.
+              </p>
+            </div>
+
+            <span class="game-pill">Observe</span>
+          </header>
+
+          <div class="game-stage">
+            <div class="game-toolbar">
+              <div class="game-status">
+                Mission: <strong>Select the service that needs attention.</strong>
+              </div>
+
+              <button class="game-button secondary" type="button" id="resetObservation">
+                New Scenario
+              </button>
+            </div>
+
+            <div class="service-grid" id="serviceGrid" aria-live="polite"></div>
+
+            <div class="feedback" id="observationFeedback"></div>
+          </div>
+        </article>
+
+        <!-- GAME 2 -->
+        <article class="game-card" id="ai-game">
+          <header class="game-card-header">
+            <span class="game-number">2</span>
+
+            <div class="game-title-block">
+              <h3>Human-Guided AI: Accept, Review, or Reject</h3>
+              <p>
+                AI has proposed an action. Decide whether the system has enough confidence and
+                evidence to proceed.
+              </p>
+            </div>
+
+            <span class="game-pill">Assist</span>
+          </header>
+
+          <div class="game-stage">
+            <div class="game-toolbar">
+              <div class="game-status">
+                Principle: <strong>AI recommends. People remain accountable.</strong>
+              </div>
+
+              <button class="game-button secondary" type="button" id="nextAiScenario">
+                Next Scenario
+              </button>
+            </div>
+
+            <div class="ai-workflow">
+              <section class="workflow-panel" aria-labelledby="inputTitle">
+                <h4 id="inputTitle">Incoming Work Item</h4>
+                <div class="document-card" id="aiInput"></div>
+              </section>
+
+              <section class="workflow-panel" aria-labelledby="suggestionTitle">
+                <h4 id="suggestionTitle">AI Recommendation</h4>
+
+                <div class="ai-suggestion">
+                  <div class="suggestion-row">
+                    <small>Recommended action</small>
+                    <strong id="aiAction"></strong>
+                  </div>
+
+                  <div class="suggestion-row">
+                    <small>Confidence</small>
+                    <strong id="aiConfidence"></strong>
+                  </div>
+
+                  <div class="suggestion-row">
+                    <small>Evidence available</small>
+                    <strong id="aiEvidence"></strong>
+                  </div>
+                </div>
+
+                <div class="decision-buttons" aria-label="Choose an AI decision">
+                  <button class="decision-button" type="button" data-decision="accept">Accept</button>
+                  <button class="decision-button" type="button" data-decision="review">Review</button>
+                  <button class="decision-button" type="button" data-decision="reject">Reject</button>
+                </div>
+              </section>
+            </div>
+
+            <div class="feedback" id="aiFeedback"></div>
+          </div>
+        </article>
+
+        <!-- GAME 3 -->
+        <article class="game-card" id="sync-game">
+          <header class="game-card-header">
+            <span class="game-number">3</span>
+
+            <div class="game-title-block">
+              <h3>Synchronization Trust: Build the Safe Data Path</h3>
+              <p>
+                Put the systems in the right order so data is validated before it reaches operations.
+              </p>
+            </div>
+
+            <span class="game-pill">Connect</span>
+          </header>
+
+          <div class="game-stage">
+            <div class="game-toolbar">
+              <div class="game-status">
+                Mission: <strong>Click each layer in the correct sequence.</strong>
+              </div>
+
+              <button class="game-button secondary" type="button" id="resetSync">
+                Reset Path
+              </button>
+            </div>
+
+            <div class="sync-board" id="syncBoard">
+              <button class="sync-node" type="button" data-step="source">
+                <strong>Source System</strong>
+                <small>CRM, sensor, CMS, or external platform</small>
+              </button>
+
+              <div class="sync-arrow" aria-hidden="true">→</div>
+
+              <button class="sync-node" type="button" data-step="validation">
+                <strong>Validation Layer</strong>
+                <small>Normalize, inspect, and reject bad data</small>
+              </button>
+
+              <div class="sync-arrow" aria-hidden="true">→</div>
+
+              <button class="sync-node" type="button" data-step="operations">
+                <strong>Operational System</strong>
+                <small>Trusted data becomes visible and actionable</small>
+              </button>
+            </div>
+
+            <div class="sequence-display" id="sequenceDisplay">
+              Selected path: none
+            </div>
+
+            <div class="feedback" id="syncFeedback"></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="ei-summary">
+      <div class="ei-shell">
+        <div class="summary-card">
+          <p class="ei-kicker" style="color:#d9b99a;">The App Intelligence Model</p>
+          <h2>Observation creates context. AI adds leverage. Verification preserves trust.</h2>
+          <p>
+            These games are small demonstrations of a larger engineering philosophy:
+            build systems that explain what is happening, preserve human control,
+            and make every automated decision easier to inspect.
+          </p>
+
+          <div class="summary-actions">
+            <a href="/#featured-systems">Explore Live Systems</a>
+            <a href="/submit">Build an Intelligent Application</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ei-footer">
+    <div class="ei-shell">
+      &copy; 2026 App Intelligence. Systems that explain themselves.
+    </div>
+  </footer>
+
+  <script>
+    function trackExperience(eventName, params = {}) {
+      if (typeof gtag === "function") {
+        gtag("event", eventName, params);
+      }
+
+      fetch("/track", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          event: eventName,
+          props: params,
+          path: window.location.pathname,
+          ts: Date.now()
+        }),
+        keepalive: true
+      }).catch(() => {});
+    }
+
+    function setFeedback(element, type, message) {
+      element.className = "feedback show " + type;
+      element.innerHTML = message;
+    }
+
+    // -----------------------------------------------------
+    // GAME 1: OBSERVATION LAYER
+    // -----------------------------------------------------
+    const observationScenarios = [
+      [
+        {
+          name: "Gateway API",
+          latency: 132,
+          errors: "0.4%",
+          bars: [18, 24, 20, 26, 23, 28, 25, 29],
+          answer: false
+        },
+        {
+          name: "Sync Worker",
+          latency: 846,
+          errors: "7.8%",
+          bars: [20, 24, 32, 41, 56, 68, 82, 96],
+          answer: true
+        },
+        {
+          name: "Notification Service",
+          latency: 184,
+          errors: "0.8%",
+          bars: [24, 30, 27, 31, 29, 35, 32, 34],
+          answer: false
+        }
+      ],
+      [
+        {
+          name: "Telemetry Broker",
+          latency: 94,
+          errors: "0.2%",
+          bars: [22, 24, 20, 23, 25, 21, 24, 22],
+          answer: false
+        },
+        {
+          name: "Device Registry",
+          latency: 211,
+          errors: "1.1%",
+          bars: [30, 32, 35, 34, 38, 37, 41, 43],
+          answer: false
+        },
+        {
+          name: "Alert Processor",
+          latency: 973,
+          errors: "11.3%",
+          bars: [18, 24, 30, 44, 62, 74, 88, 100],
+          answer: true
+        }
+      ],
+      [
+        {
+          name: "Customer Portal",
+          latency: 166,
+          errors: "0.6%",
+          bars: [28, 25, 29, 31, 28, 32, 34, 31],
+          answer: false
+        },
+        {
+          name: "Document Parser",
+          latency: 721,
+          errors: "6.2%",
+          bars: [20, 26, 35, 47, 58, 69, 80, 92],
+          answer: true
+        },
+        {
+          name: "Audit Log",
+          latency: 147,
+          errors: "0.3%",
+          bars: [18, 21, 19, 22, 20, 24, 23, 25],
+          answer: false
+        }
+      ]
+    ];
+
+    let observationIndex = 0;
+    const serviceGrid = document.getElementById("serviceGrid");
+    const observationFeedback = document.getElementById("observationFeedback");
+
+    function renderObservation() {
+      const scenario = observationScenarios[observationIndex];
+      serviceGrid.innerHTML = "";
+      observationFeedback.className = "feedback";
+      observationFeedback.innerHTML = "";
+
+      scenario.forEach((service) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "service-card";
+        button.innerHTML = `
+          <div class="service-card-top">
+            <span class="service-name">${service.name}</span>
+            <span class="health-dot" aria-hidden="true"></span>
+          </div>
+
+          <div class="service-metrics">
+            <div class="metric-box">
+              <small>Latency</small>
+              <strong>${service.latency} ms</strong>
+            </div>
+            <div class="metric-box">
+              <small>Error Rate</small>
+              <strong>${service.errors}</strong>
+            </div>
+          </div>
+
+          <div class="sparkline" aria-label="Recent service trend">
+            ${service.bars.map((height) => `<span style="height:${height}%"></span>`).join("")}
+          </div>
+        `;
+
+        button.addEventListener("click", () => {
+          document.querySelectorAll(".service-card").forEach((card) => {
+            card.classList.remove("selected");
+          });
+
+          button.classList.add("selected");
+
+          if (service.answer) {
+            setFeedback(
+              observationFeedback,
+              "good",
+              "<strong>Correct.</strong> Latency, error rate, and the rising trend all point to a service degrading before a complete outage. The observation layer makes the change visible early."
+            );
+            trackExperience("experience_observation_complete", {
+              result: "correct",
+              service: service.name
+            });
+          } else {
+            setFeedback(
+              observationFeedback,
+              "warn",
+              "<strong>Not quite.</strong> This service is stable enough. Compare the trend line, latency, and error rate across all three services before making the call."
+            );
+            trackExperience("experience_observation_attempt", {
+              result: "incorrect",
+              service: service.name
+            });
+          }
+        });
+
+        serviceGrid.appendChild(button);
+      });
+    }
+
+    document.getElementById("resetObservation").addEventListener("click", () => {
+      observationIndex = (observationIndex + 1) % observationScenarios.length;
+      renderObservation();
+      trackExperience("experience_observation_reset", {
+        scenario: observationIndex + 1
+      });
+    });
+
+    renderObservation();
+
+    // -----------------------------------------------------
+    // GAME 2: HUMAN-GUIDED AI
+    // -----------------------------------------------------
+    const aiScenarios = [
+      {
+        input:
+          "A customer submitted a refund request for an invoice that appears twice in the billing system. The records share the same amount and date, but one transaction has no payment reference.",
+        action: "Automatically issue a full refund",
+        confidence: "62%",
+        evidence: "Partial. One matching record is missing a reference.",
+        correct: "review",
+        explanation:
+          "The AI found a likely duplicate, but the evidence is incomplete and the financial action is irreversible. Human review is the responsible choice."
+      },
+      {
+        input:
+          "A production health check has failed six consecutive times. Response latency increased from 180 ms to 4.8 seconds before the endpoint became unavailable.",
+        action: "Open a high-severity incident and notify the service owner",
+        confidence: "97%",
+        evidence: "Strong. Repeated failures, rising latency, and endpoint loss.",
+        correct: "accept",
+        explanation:
+          "The recommendation is supported by strong operational evidence and follows a reversible incident workflow. Accepting the action is appropriate."
+      },
+      {
+        input:
+          "An AI summary claims a new regulation took effect this morning, but no official source or publication date is attached.",
+        action: "Publish the summary to all customers",
+        confidence: "88%",
+        evidence: "Weak. No authoritative citation is available.",
+        correct: "reject",
+        explanation:
+          "Confidence without evidence is not enough. The claim should not be published until it can be verified against an authoritative source."
+      }
+    ];
+
+    let aiIndex = 0;
+    const aiInput = document.getElementById("aiInput");
+    const aiAction = document.getElementById("aiAction");
+    const aiConfidence = document.getElementById("aiConfidence");
+    const aiEvidence = document.getElementById("aiEvidence");
+    const aiFeedback = document.getElementById("aiFeedback");
+
+    function renderAiScenario() {
+      const scenario = aiScenarios[aiIndex];
+      aiInput.textContent = scenario.input;
+      aiAction.textContent = scenario.action;
+      aiConfidence.textContent = scenario.confidence;
+      aiEvidence.textContent = scenario.evidence;
+      aiFeedback.className = "feedback";
+      aiFeedback.innerHTML = "";
+    }
+
+    document.querySelectorAll("[data-decision]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const decision = button.dataset.decision;
+        const scenario = aiScenarios[aiIndex];
+
+        if (decision === scenario.correct) {
+          setFeedback(
+            aiFeedback,
+            "good",
+            "<strong>Good judgment.</strong> " + scenario.explanation
+          );
+          trackExperience("experience_ai_complete", {
+            result: "correct",
+            decision,
+            scenario: aiIndex + 1
+          });
+        } else {
+          setFeedback(
+            aiFeedback,
+            "warn",
+            "<strong>Consider the risk again.</strong> " + scenario.explanation
+          );
+          trackExperience("experience_ai_attempt", {
+            result: "incorrect",
+            decision,
+            scenario: aiIndex + 1
+          });
+        }
+      });
+    });
+
+    document.getElementById("nextAiScenario").addEventListener("click", () => {
+      aiIndex = (aiIndex + 1) % aiScenarios.length;
+      renderAiScenario();
+      trackExperience("experience_ai_next", {
+        scenario: aiIndex + 1
+      });
+    });
+
+    renderAiScenario();
+
+    // -----------------------------------------------------
+    // GAME 3: SYNCHRONIZATION TRUST
+    // -----------------------------------------------------
+    const syncOrder = ["source", "validation", "operations"];
+    const syncLabels = {
+      source: "Source System",
+      validation: "Validation Layer",
+      operations: "Operational System"
+    };
+
+    let selectedSyncSteps = [];
+    const syncFeedback = document.getElementById("syncFeedback");
+    const sequenceDisplay = document.getElementById("sequenceDisplay");
+    const syncNodes = Array.from(document.querySelectorAll(".sync-node"));
+
+    function resetSyncGame() {
+      selectedSyncSteps = [];
+      syncNodes.forEach((node) => {
+        node.classList.remove("active", "done");
+        node.disabled = false;
+      });
+      sequenceDisplay.textContent = "Selected path: none";
+      syncFeedback.className = "feedback";
+      syncFeedback.innerHTML = "";
+    }
+
+    syncNodes.forEach((node) => {
+      node.addEventListener("click", () => {
+        const step = node.dataset.step;
+        const expected = syncOrder[selectedSyncSteps.length];
+
+        if (step !== expected) {
+          node.classList.add("active");
+
+          setTimeout(() => {
+            node.classList.remove("active");
+          }, 450);
+
+          setFeedback(
+            syncFeedback,
+            "bad",
+            "<strong>Unsafe sequence.</strong> Data should begin at the source, pass through validation, and only then enter the operational system."
+          );
+
+          trackExperience("experience_sync_attempt", {
+            result: "incorrect",
+            selected: step,
+            expected
+          });
+          return;
+        }
+
+        selectedSyncSteps.push(step);
+        node.classList.add("done");
+        node.disabled = true;
+
+        sequenceDisplay.textContent =
+          "Selected path: " +
+          selectedSyncSteps.map((item) => syncLabels[item]).join(" → ");
+
+        if (selectedSyncSteps.length === syncOrder.length) {
+          setFeedback(
+            syncFeedback,
+            "good",
+            "<strong>Trusted path complete.</strong> Raw data entered through the source, was normalized and verified, and only then became operationally visible."
+          );
+
+          trackExperience("experience_sync_complete", {
+            result: "correct"
+          });
+        } else {
+          setFeedback(
+            syncFeedback,
+            "warn",
+            "<strong>Good start.</strong> Continue building the path one trusted layer at a time."
+          );
+        }
+      });
+    });
+
+    document.getElementById("resetSync").addEventListener("click", () => {
+      resetSyncGame();
+      trackExperience("experience_sync_reset");
+    });
+
+    resetSyncGame();
+
+    trackExperience("experience_intelligence_view");
+  </script>
+</body>
+</html>
