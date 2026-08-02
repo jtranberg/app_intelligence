@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Application Architect | Build Your Software Blueprint</title>
+  <meta
+    name="description"
+    content="Use the App Intelligence Application Architect to design a custom software blueprint by selecting users, features, AI capabilities, integrations, and observation tools."
+  />
+  <link rel="canonical" href="https://appintelligence.ca/application-architect" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="author" content="App Intelligence" />
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2B8M9P69ZG"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag("js", new Date());
+    gtag("config", "G-2B8M9P69ZG");
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Cormorant+Garamond:wght@500;600;700&display=swap"
+  />
+
+  <link rel="icon" type="image/png" href="/App_Intelligence.png" />
+  <link rel="apple-touch-icon" href="/App_Intelligence.png" />
+  <meta name="theme-color" content="#efe7dc" />
+
+  <meta property="og:title" content="Application Architect | App Intelligence" />
+  <meta
+    property="og:description"
+    content="Build a custom software blueprint by choosing the users, capabilities, AI assistance, integrations, and observation layers your application needs."
+  />
+  <meta property="og:url" content="https://appintelligence.ca/application-architect" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://appintelligence.ca/App_Intelligence.png" />
+  <meta property="og:locale" content="en_CA" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Application Architect | App Intelligence" />
+  <meta
+    name="twitter:description"
+    content="Design your application and watch the software blueprint assemble in real time."
+  />
+  <meta name="twitter:image" content="https://appintelligence.ca/App_Intelligence.png" />
+
+  <link rel="stylesheet" href="/styles/styles.css" />
+
+  <style>
+    :root {
+      --aa-bg: #f3ede5;
+      --aa-panel: rgba(255, 255, 255, 0.78);
+      --aa-panel-strong: #fffdf9;
+      --aa-ink: #171717;
+      --aa-muted: #68635d;
+      --aa-line: rgba(23, 23, 23, 0.14);
+      --aa-accent: #6f5138;
+      --aa-accent-soft: #e6d6c5;
+      --aa-good: #2f7550;
+      --aa-warn: #aa712a;
+      --aa-shadow: 0 24px 70px rgba(50, 34, 21, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 12% 0%, rgba(255,255,255,.98), transparent 34rem),
+        linear-gradient(180deg, #f8f3ed 0%, var(--aa-bg) 100%);
+      color: var(--aa-ink);
+      font-family: "Inter", sans-serif;
+    }
+
+    button,
+    input,
+    textarea {
+      font: inherit;
+    }
+
+    .aa-shell {
+      width: min(1240px, calc(100% - 2rem));
+      margin: 0 auto;
+    }
+
+    .aa-nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      border-bottom: 1px solid var(--aa-line);
+      background: rgba(247, 242, 236, 0.92);
+      backdrop-filter: blur(16px);
+    }
+
+    .aa-nav-inner {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .aa-brand {
+      color: inherit;
+      text-decoration: none;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+    }
+
+    .aa-nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .aa-nav-links a {
+      color: var(--aa-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+
+    .aa-nav-links .aa-nav-cta {
+      color: white;
+      padding: 0.75rem 1rem;
+      border-radius: 999px;
+      background: var(--aa-ink);
+    }
+
+    .aa-hero {
+      padding: 6.5rem 0 3.5rem;
+      text-align: center;
+    }
+
+    .aa-kicker {
+      margin: 0 0 0.9rem;
+      color: var(--aa-accent);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.76rem;
+      font-weight: 900;
+    }
+
+    .aa-hero h1 {
+      max-width: 980px;
+      margin: 0 auto;
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(3.4rem, 8vw, 7.3rem);
+      line-height: 0.9;
+      letter-spacing: -0.055em;
+    }
+
+    .aa-hero-copy {
+      max-width: 760px;
+      margin: 1.5rem auto 0;
+      color: var(--aa-muted);
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      line-height: 1.75;
+    }
+
+    .aa-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(360px, 0.95fr);
+      gap: 1.5rem;
+      align-items: start;
+      padding-bottom: 5rem;
+    }
+
+    .architect-panel,
+    .blueprint-panel {
+      border: 1px solid var(--aa-line);
+      border-radius: 28px;
+      background: var(--aa-panel);
+      box-shadow: var(--aa-shadow);
+      overflow: hidden;
+    }
+
+    .panel-header {
+      padding: 1.4rem 1.5rem 1.1rem;
+      border-bottom: 1px solid var(--aa-line);
+      background: rgba(255,255,255,.56);
+    }
+
+    .panel-header h2 {
+      margin: 0;
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      letter-spacing: -0.04em;
+    }
+
+    .panel-header p {
+      margin: 0.45rem 0 0;
+      color: var(--aa-muted);
+      line-height: 1.6;
+    }
+
+    .steps {
+      padding: 1.25rem;
+      display: grid;
+      gap: 1rem;
+    }
+
+    .step-card {
+      border: 1px solid var(--aa-line);
+      border-radius: 20px;
+      background: rgba(255,255,255,.74);
+      overflow: hidden;
+    }
+
+    .step-heading {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      padding: 1rem 1rem 0.8rem;
+    }
+
+    .step-number {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 auto;
+      background: var(--aa-ink);
+      color: white;
+      font-size: 0.82rem;
+      font-weight: 900;
+    }
+
+    .step-heading h3 {
+      margin: 0;
+      font-size: 1.05rem;
+    }
+
+    .step-heading p {
+      margin: 0.25rem 0 0;
+      color: var(--aa-muted);
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 0.7rem;
+      padding: 0 1rem 1rem;
+    }
+
+    .choice-grid.three {
+      grid-template-columns: repeat(3, minmax(0,1fr));
+    }
+
+    .choice-button {
+      appearance: none;
+      width: 100%;
+      min-height: 86px;
+      padding: 0.85rem;
+      border: 1px solid var(--aa-line);
+      border-radius: 15px;
+      background: var(--aa-panel-strong);
+      color: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: transform .18s ease, border-color .18s ease, background .18s ease;
+    }
+
+    .choice-button:hover {
+      transform: translateY(-2px);
+      border-color: rgba(111,81,56,.5);
+    }
+
+    .choice-button.active {
+      border-color: var(--aa-accent);
+      background: var(--aa-accent-soft);
+      box-shadow: inset 0 0 0 2px rgba(111,81,56,.14);
+    }
+
+    .choice-button strong {
+      display: block;
+      margin-bottom: 0.3rem;
+      font-size: 0.93rem;
+    }
+
+    .choice-button small {
+      color: var(--aa-muted);
+      line-height: 1.4;
+    }
+
+    .check-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 0.65rem;
+      padding: 0 1rem 1rem;
+    }
+
+    .check-option {
+      position: relative;
+    }
+
+    .check-option input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .check-option label {
+      display: flex;
+      align-items: center;
+      min-height: 48px;
+      padding: 0.7rem 0.8rem;
+      border: 1px solid var(--aa-line);
+      border-radius: 13px;
+      background: var(--aa-panel-strong);
+      cursor: pointer;
+      font-size: 0.86rem;
+      font-weight: 800;
+      transition: .18s ease;
+    }
+
+    .check-option input:checked + label {
+      border-color: var(--aa-accent);
+      background: var(--aa-accent-soft);
+    }
+
+    .notes-wrap {
+      padding: 0 1rem 1rem;
+    }
+
+    .notes-wrap textarea {
+      width: 100%;
+      min-height: 110px;
+      resize: vertical;
+      border: 1px solid var(--aa-line);
+      border-radius: 14px;
+      padding: 0.9rem;
+      background: var(--aa-panel-strong);
+      color: var(--aa-ink);
+    }
+
+    .blueprint-panel {
+      position: sticky;
+      top: 92px;
+    }
+
+    .blueprint-body {
+      padding: 1.25rem;
+    }
+
+    .blueprint-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .blueprint-title-row h2 {
+      margin: 0;
+      font-size: 1.8rem;
+      letter-spacing: -0.05em;
+    }
+
+    .blueprint-id {
+      flex: 0 0 auto;
+      padding: 0.55rem 0.75rem;
+      border-radius: 999px;
+      background: var(--aa-accent-soft);
+      color: var(--aa-accent);
+      font-size: 0.72rem;
+      font-weight: 900;
+    }
+
+    .architecture-map {
+      display: grid;
+      gap: 0.75rem;
+      margin: 1rem 0;
+    }
+
+    .architecture-layer {
+      position: relative;
+      padding: 0.9rem;
+      border: 1px solid var(--aa-line);
+      border-radius: 15px;
+      background: var(--aa-panel-strong);
+    }
+
+    .architecture-layer::after {
+      content: "↓";
+      position: absolute;
+      left: 50%;
+      bottom: -1rem;
+      transform: translateX(-50%);
+      color: var(--aa-muted);
+      font-weight: 900;
+      z-index: 2;
+    }
+
+    .architecture-layer:last-child::after {
+      display: none;
+    }
+
+    .architecture-layer small {
+      display: block;
+      color: var(--aa-muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .architecture-layer strong {
+      display: block;
+    }
+
+    .blueprint-section {
+      margin-top: 1.2rem;
+    }
+
+    .blueprint-section h3 {
+      margin: 0 0 0.6rem;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--aa-muted);
+    }
+
+    .chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .chip {
+      padding: 0.55rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid var(--aa-line);
+      background: white;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .empty-chip {
+      color: var(--aa-muted);
+      font-weight: 700;
+    }
+
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.65rem;
+      margin-top: 1rem;
+    }
+
+    .score-box {
+      padding: 0.8rem;
+      border-radius: 14px;
+      background: #f5f1ec;
+    }
+
+    .score-box small {
+      display: block;
+      color: var(--aa-muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .score-box strong {
+      font-size: 0.98rem;
+    }
+
+    .blueprint-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.7rem;
+      margin-top: 1.25rem;
+    }
+
+    .blueprint-actions button,
+    .blueprint-actions a {
+      appearance: none;
+      border: 0;
+      border-radius: 999px;
+      padding: 0.85rem 1rem;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 900;
+    }
+
+    .primary-action {
+      background: var(--aa-ink);
+      color: white;
+    }
+
+    .secondary-action {
+      border: 1px solid var(--aa-line) !important;
+      background: white;
+      color: var(--aa-ink);
+    }
+
+    .blueprint-feedback {
+      display: none;
+      margin-top: 0.8rem;
+      padding: 0.8rem;
+      border-radius: 12px;
+      background: rgba(47,117,80,.1);
+      border: 1px solid rgba(47,117,80,.22);
+      color: #21563a;
+      font-size: 0.84rem;
+      line-height: 1.5;
+    }
+
+    .blueprint-feedback.show {
+      display: block;
+    }
+
+    .aa-footer {
+      padding: 2rem 0;
+      border-top: 1px solid var(--aa-line);
+      color: var(--aa-muted);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 980px) {
+      .aa-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .blueprint-panel {
+        position: static;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .aa-nav-links a:not(.aa-nav-cta) {
+        display: none;
+      }
+
+      .choice-grid,
+      .choice-grid.three,
+      .check-grid,
+      .score-grid,
+      .blueprint-actions {
+        grid-template-columns: 1fr;
+      }
+
+      .aa-hero {
+        padding-top: 5rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+      }
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Application Architect",
+    "url": "https://appintelligence.ca/application-architect",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "description": "An interactive application planning tool that creates a custom software blueprint from selected users, features, AI capabilities, integrations, and observation requirements.",
+    "creator": {
+      "@type": "Organization",
+      "name": "App Intelligence",
+      "url": "https://appintelligence.ca/"
+    }
+  }
+  </script>
+</head>
+
+<body>
+  <nav class="aa-nav" aria-label="Application Architect navigation">
+    <div class="aa-shell aa-nav-inner">
+      <a class="aa-brand" href="/">App Intelligence</a>
+
+      <div class="aa-nav-links">
+        <a href="/#services">Services</a>
+        <a href="/#featured-systems">Systems</a>
+        <a href="/experience-intelligence">Experience</a>
+        <a class="aa-nav-cta" href="/submit">Start a Project</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="aa-hero">
+    <div class="aa-shell">
+      <p class="aa-kicker">Interactive Software Planning</p>
+      <h1>Application Architect</h1>
+      <p class="aa-hero-copy">
+        Build your application by selecting the people, functions, intelligence,
+        integrations, and observation capabilities it needs. Your software blueprint
+        updates as you make decisions.
+      </p>
+    </div>
+  </header>
+
+  <main class="aa-shell aa-layout">
+    <section class="architect-panel" aria-labelledby="architectHeading">
+      <header class="panel-header">
+        <h2 id="architectHeading">Design Your Application</h2>
+        <p>Choose what fits. There are no wrong answers and nothing is submitted automatically.</p>
+      </header>
+
+      <div class="steps">
+        <article class="step-card">
+          <div class="step-heading">
+            <span class="step-number">1</span>
+            <div>
+              <h3>What are you building?</h3>
+              <p>Select the closest starting point.</p>
+            </div>
+          </div>
+
+          <div class="choice-grid three" id="projectTypeChoices">
+            <button class="choice-button" type="button" data-project-type="SaaS Platform">
+              <strong>SaaS Platform</strong>
+              <small>A subscription product used by multiple customers.</small>
+            </button>
+
+            <button class="choice-button" type="button" data-project-type="Internal Business Tool">
+              <strong>Internal Tool</strong>
+              <small>Software that improves an existing business workflow.</small>
+            </button>
+
+            <button class="choice-button" type="button" data-project-type="Customer Portal">
+              <strong>Customer Portal</strong>
+              <small>A secure experience for customers, clients, or members.</small>
+            </button>
+
+            <button class="choice-button" type="button" data-project-type="Operational Dashboard">
+              <strong>Dashboard</strong>
+              <small>Live visibility into performance, activity, or system health.</small>
+            </button>
+
+            <button class="choice-button" type="button" data-project-type="Mobile Application">
+              <strong>Mobile App</strong>
+              <small>A field, consumer, or workforce application.</small>
+            </button>
+
+            <button class="choice-button" type="button" data-project-type="Connected IoT Platform">
+              <strong>IoT Platform</strong>
+              <small>Devices, telemetry, commands, and operational monitoring.</small>
+            </button>
+          </div>
+        </article>
+
+        <article class="step-card">
+          <div class="step-heading">
+            <span class="step-number">2</span>
+            <div>
+              <h3>Who will use it?</h3>
+              <p>Choose every audience that needs a distinct experience or permission level.</p>
+            </div>
+          </div>
+
+          <div class="check-grid" id="userChoices">
+            <div class="check-option">
+              <input type="checkbox" id="usersCustomers" value="Customers" data-group="users" />
+              <label for="usersCustomers">Customers</label>
+            </div>
+
+            <div class="check-option">
+              <input type="checkbox" id="usersEmployees" value="Employees" data-group="users" />
+              <label for="usersEmployees">Employees</label>
+            </div>
+
+            <div class="check-option">
+              <input type="checkbox" id="usersManagers" value="Managers" data-group="users" />
+              <label for="usersManagers">Managers</label>
+            </div>
+
+            <div class="check-option">
+              <input type="checkbox" id="usersAdmins" value="Administrators" data-group="users" />
+              <label for="usersAdmins">Administrators</label>
+            </div>
+
+            <div class="check-option">
+              <input type="checkbox" id="usersVendors" value="Vendors or Partners" data-group="users" />
+              <label for="usersVendors">Vendors or Partners</label>
+            </div>
+
+            <div class="check-option">
+              <input type="checkbox" id="usersPublic" value="Public Visitors" data-group="users" />
+              <label for="usersPublic">Public Visitors</label>
+            </div>
+          </div>
+        </article>
+
+        <article class="step-card">
+          <div class="step-heading">
+            <span class="step-number">3</span>
+            <div>
+              <h3>What should it do?</h3>
+              <p>Select the core functions your users need.</p>
+            </div>
+          </div>
+
+          <div class="check-grid" id="featureChoices">
+            <div class="check-option">
+              <input type="checkbox" id="featureAuth" value="Authentication" data-group="features" />
+              <label for="featureAuth">User Login</label>
+            </div>
+
+            <div class="check-option">
+              <input type="checkbox" id="featureRoles" value="Role-Based Access" data-group="features" />
+              <label for="featureRoles">Role-Based Access</label>
+            </div>
+
+            <div class="check-option">
+              <input type="checkbox" id="featureAdmin" value="Admin Portal" data-group="features" />
+              <label for="featureAdmin">Admin Portal</label>
+            </div>
+
+            <div class="check-option">
+              <input type="checkbox" id="featurePayments" value="Payments and Subscriptions" data-group="features" />
+              <label for="featurePayments">Payments</label>
+            </div>
+
+            <div class="check-option">
+              <input type="checkbox" id="featureScheduling" value="Scheduling and Booking" data-group="features" />
+              <label for="featureScheduling">Scheduling</label>
+            </div>
+
+            <div class="check-option">
+              <input type="checkbox" id="featureMessaging" value="Messaging or Chat" data-group="features" />
+              <label for="featureMessaging">Messaging</label>
+            </div>
+
+            <div class="check-option">
+              <input type="checkbox" id="featureNotifications" value="Notifications" data-group="features" />
+              <label for="featureNotifications">Notifications</label>
+            </div>
+
+            <div class="check-option">
+              <input type="checkbox" id="featureDocuments" value="Document Upload and Management" data-group="features" />
+              <label for="featureDocuments">Documents</label>
+            </div>
+
+            <div class="check-option">
+              <input type="checkbox" id="featureSearch" value="Search and Filtering" data-group="features" />
+              <label for="featureSearch">Search and Filtering</label>
+            </div>
+
+            <div class="check-option">
+              <input type="checkbox" id="featureReporting" value="Reporting and Exports" data-group="features" />
+              <label for="featureReporting">Reporting</label>
+            </div>
+
+            <div class="check-option">
+              <input type="checkbox" id="featureMaps" value="Maps and Geolocation" data-group="features" />
+              <label for="featureMaps">Maps and Location</label>
+            </div>
+
+            <div class="check-option">
+              <input type="checkbox" id="featureRealtime" value="Real-Time Updates" data-group="features" />
+              <label for="featureRealtime">Real-Time Updates</label>
+            </div>
+          </div>
+        </article>
+
+        <article class="step-card">
+          <div class="step-heading">
+            <span class="step-number">4</span>
+            <div>
+              <h3>How should AI help?</h3>
+              <p>Choose practical assistance rather than AI for its own sake.</p>
+            </div>
+          </div>
+
+          <div class="check-grid" id="aiChoices">
+            <div class="check-option">
+              <input type="checkbox" id="aiAssistant" value="AI Assistant" data-group="ai" />
+              <label for="aiAssistant">Answer Questions</label>
+            </div>
+
+            <div class="check-option">
+              <input type="checkbox" id="aiSearch" value="Knowledge Search" data-group="ai" />
+              <label for="aiSearch">Search Company Knowledge</label>
+            </div>
+
+            <div class="check-option">
+              <input type="checkbox" id="aiDocuments" value="Document Intelligence" data-group="ai" />
+              <label for="aiDocuments">Analyze Documents</label>
+            </div>
+
+            <div class="check-option">
+              <input type="checkbox" id="aiReports" value="AI-Generated Reports" data-group="ai" />
+              <label for="aiReports">Generate Reports</label>
+            </div>
+
+            <div class="check-option">
+              <input type="checkbox" id="aiWorkflow" value="Workflow Automation" data-group="ai" />
+              <label for="aiWorkflow">Automate Workflows</label>
+            </div>
+
+            <div class="check-option">
+              <input type="checkbox" id="aiDecision" value="Decision Support" data-group="ai" />
+              <label for="aiDecision">Assist Decisions</label>
+            </div>
+
+            <div class="check-option">
+              <input type="checkbox" id="aiSummary" value="Summarization" data-group="ai" />
+              <label for="aiSummary">Summarize Activity</label>
+            </div>
+
+            <div class="check-option">
+              <input type="checkbox" id="aiEnrichment" value="Data Enrichment" data-group="ai" />
+              <label for="aiEnrichment">Enrich Data</label>
+            </div>
+          </div>
+        </article>
+
+        <article class="step-card">
+          <div class="step-heading">
+            <span class="step-number">5</span>
+            <div>
+              <h3>What must it connect to?</h3>
+              <p>Select the systems or channels that need reliable integration.</p>
+            </div>
+          </div>
+
+          <div class="check-grid" id="integrationChoices">
+            <div class="check-option">
+              <input type="checkbox" id="intPayments" value="Payment Provider" data-group="integrations" />
+              <label for="intPayments">Payment Provider</label>
+            </div>
+
+            <div class="check-option">
+              <input type="checkbox" id="intEmail" value="Email or SMS Provider" data-group="integrations" />
+              <label for="intEmail">Email or SMS</label>
+            </div>
+
+            <div class="check-option">
+              <input type="checkbox" id="intCRM" value="CRM or ERP" data-group="integrations" />
+              <label for="intCRM">CRM or ERP</label>
+            </div>
+
+            <div class="check-option">
+              <input type="checkbox" id="intExternal" value="External APIs" data-group="integrations" />
+              <label for="intExternal">External APIs</label>
+            </div>
+
+            <div class="check-option">
+              <input type="checkbox" id="intDevices" value="IoT Devices or Sensors" data-group="integrations" />
+              <label for="intDevices">Devices or Sensors</label>
+            </div>
+
+            <div class="check-option">
+              <input type="checkbox" id="intFiles" value="File or Data Feeds" data-group="integrations" />
+              <label for="intFiles">File or Data Feeds</label>
+            </div>
+          </div>
+        </article>
+
+        <article class="step-card">
+          <div class="step-heading">
+            <span class="step-number">6</span>
+            <div>
+              <h3>What should the system observe?</h3>
+              <p>Add the operational layer that keeps the application understandable.</p>
+            </div>
+          </div>
+
+          <div class="check-grid" id="observationChoices">
+            <div class="check-option">
+              <input type="checkbox" id="obsHealth" value="Health Monitoring" data-group="observation" />
+              <label for="obsHealth">Health Monitoring</label>
+            </div>
+
+            <div class="check-option">
+              <input type="checkbox" id="obsErrors" value="Error Tracking" data-group="observation" />
+              <label for="obsErrors">Error Tracking</label>
+            </div>
+
+            <div class="check-option">
+              <input type="checkbox" id="obsPerformance" value="Performance Monitoring" data-group="observation" />
+              <label for="obsPerformance">Performance</label>
+            </div>
+
+            <div class="check-option">
+              <input type="checkbox" id="obsUsage" value="Usage Analytics" data-group="observation" />
+              <label for="obsUsage">Usage Analytics</label>
+            </div>
+
+            <div class="check-option">
+              <input type="checkbox" id="obsAlerts" value="Operational Alerts" data-group="observation" />
+              <label for="obsAlerts">Alerts</label>
+            </div>
+
+            <div class="check-option">
+              <input type="checkbox" id="obsAudit" value="Audit History" data-group="observation" />
+              <label for="obsAudit">Audit History</label>
+            </div>
+
+            <div class="check-option">
+              <input type="checkbox" id="obsDashboard" value="Operational Dashboard" data-group="observation" />
+              <label for="obsDashboard">Operations Dashboard</label>
+            </div>
+
+            <div class="check-option">
+              <input type="checkbox" id="obsIncidents" value="Incident Tracking" data-group="observation" />
+              <label for="obsIncidents">Incident Tracking</label>
+            </div>
+          </div>
+        </article>
+
+        <article class="step-card">
+          <div class="step-heading">
+            <span class="step-number">7</span>
+            <div>
+              <h3>Anything else?</h3>
+              <p>Add context, goals, constraints, or a problem you want the application to solve.</p>
+            </div>
+          </div>
+
+          <div class="notes-wrap">
+            <textarea
+              id="projectNotes"
+              placeholder="Example: We currently manage this process in spreadsheets and email. We need a secure customer portal with approvals, notifications, and a clear operational dashboard."
+            ></textarea>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <aside class="blueprint-panel" aria-labelledby="blueprintHeading">
+      <header class="panel-header">
+        <div class="blueprint-title-row">
+          <div>
+            <p class="aa-kicker" style="margin-bottom:.35rem;">Live Blueprint</p>
+            <h2 id="blueprintHeading">Your Application</h2>
+          </div>
+
+          <span class="blueprint-id" id="blueprintId">Blueprint</span>
+        </div>
+
+        <p>Your design updates automatically as you select capabilities.</p>
+      </header>
+
+      <div class="blueprint-body">
+        <div class="architecture-map" id="architectureMap"></div>
+
+        <section class="blueprint-section">
+          <h3>Users</h3>
+          <div class="chip-list" id="usersOutput"></div>
+        </section>
+
+        <section class="blueprint-section">
+          <h3>Core Features</h3>
+          <div class="chip-list" id="featuresOutput"></div>
+        </section>
+
+        <section class="blueprint-section">
+          <h3>AI Layer</h3>
+          <div class="chip-list" id="aiOutput"></div>
+        </section>
+
+        <section class="blueprint-section">
+          <h3>Integrations</h3>
+          <div class="chip-list" id="integrationsOutput"></div>
+        </section>
+
+        <section class="blueprint-section">
+          <h3>Observation Layer</h3>
+          <div class="chip-list" id="observationOutput"></div>
+        </section>
+
+        <div class="score-grid">
+          <div class="score-box">
+            <small>Complexity</small>
+            <strong id="complexityOutput">Starter</strong>
+          </div>
+
+          <div class="score-box">
+            <small>Estimated Phase</small>
+            <strong id="timelineOutput">2–4 weeks</strong>
+          </div>
+
+          <div class="score-box">
+            <small>Architecture</small>
+            <strong id="architectureOutput">Web App</strong>
+          </div>
+        </div>
+
+        <div class="blueprint-actions">
+          <button class="primary-action" type="button" id="emailBlueprint">
+            Email Blueprint
+          </button>
+
+          <button class="secondary-action" type="button" id="copyBlueprint">
+            Copy Blueprint
+          </button>
+
+          <button class="secondary-action" type="button" id="resetBlueprint">
+            Start Over
+          </button>
+
+          <a class="secondary-action" href="/submit">
+            Project Contact
+          </a>
+        </div>
+
+        <div class="blueprint-feedback" id="blueprintFeedback"></div>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="aa-footer">
+    <div class="aa-shell">
+      &copy; 2026 App Intelligence. Systems that explain themselves.
+    </div>
+  </footer>
+
+  <script>
+    const CONTACT_EMAIL = "appintelligence.ca@gmail.com";
+
+    const architectState = {
+      projectType: "",
+      users: [],
+      features: [],
+      ai: [],
+      integrations: [],
+      observation: [],
+      notes: ""
+    };
+
+    const blueprintNumber =
+      "AI-" +
+      String(Date.now()).slice(-6);
+
+    document.getElementById("blueprintId").textContent = blueprintNumber;
+
+    function trackArchitect(eventName, params = {}) {
+      if (typeof gtag === "function") {
+        gtag("event", eventName, params);
+      }
+
+      fetch("/track", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          event: eventName,
+          props: params,
+          path: window.location.pathname,
+          ts: Date.now()
+        }),
+        keepalive: true
+      }).catch(() => {});
+    }
+
+    function checkedValues(groupName) {
+      return Array.from(
+        document.querySelectorAll(`input[data-group="${groupName}"]:checked`)
+      ).map((input) => input.value);
+    }
+
+    function chipHtml(items, emptyText) {
+      if (!items.length) {
+        return `<span class="chip empty-chip">${emptyText}</span>`;
+      }
+
+      return items
+        .map((item) => `<span class="chip">${item}</span>`)
+        .join("");
+    }
+
+    function getArchitecture() {
+      const layers = [];
+
+      if (architectState.projectType === "Mobile Application") {
+        layers.push({
+          label: "Experience Layer",
+          value: "Mobile Application"
+        });
+      } else if (architectState.projectType === "Connected IoT Platform") {
+        layers.push({
+          label: "Device Layer",
+          value: "Sensors, Devices, and Telemetry"
+        });
+      } else {
+        layers.push({
+          label: "Experience Layer",
+          value: architectState.projectType || "Web Application"
+        });
+      }
+
+      if (
+        architectState.users.length ||
+        architectState.features.includes("Authentication") ||
+        architectState.features.includes("Role-Based Access")
+      ) {
+        layers.push({
+          label: "Access Layer",
+          value: architectState.features.includes("Role-Based Access")
+            ? "Authentication and Role-Based Access"
+            : "Authentication and User Sessions"
+        });
+      }
+
+      layers.push({
+        label: "Application Layer",
+        value: architectState.features.length
+          ? `${architectState.features.length} Core Capabilities`
+          : "Business Logic and Workflows"
+      });
+
+      if (architectState.ai.length) {
+        layers.push({
+          label: "Digital Intelligence Layer",
+          value: architectState.ai.join(", ")
+        });
+      }
+
+      if (architectState.integrations.length) {
+        layers.push({
+          label: "Integration Layer",
+          value: architectState.integrations.join(", ")
+        });
+      }
+
+      layers.push({
+        label: "Data Layer",
+        value: architectState.projectType === "Connected IoT Platform"
+          ? "Operational Database and Telemetry Storage"
+          : "Application Database and API"
+      });
+
+      if (architectState.observation.length) {
+        layers.push({
+          label: "Observation Layer",
+          value: architectState.observation.join(", ")
+        });
+      }
+
+      return layers;
+    }
+
+    function calculateComplexity() {
+      let score = 0;
+
+      if (architectState.projectType) score += 1;
+      score += architectState.users.length;
+      score += architectState.features.length * 1.25;
+      score += architectState.ai.length * 1.75;
+      score += architectState.integrations.length * 1.5;
+      score += architectState.observation.length;
+
+      if (score <= 8) {
+        return {
+          label: "Starter",
+          timeline: "2–4 weeks",
+          architecture: "Focused Web App"
+        };
+      }
+
+      if (score <= 18) {
+        return {
+          label: "Moderate",
+          timeline: "5–8 weeks",
+          architecture: "Full-Stack Platform"
+        };
+      }
+
+      if (score <= 30) {
+        return {
+          label: "Advanced",
+          timeline: "9–14 weeks",
+          architecture: "Multi-Service Platform"
+        };
+      }
+
+      return {
+        label: "Enterprise",
+        timeline: "Phased Delivery",
+        architecture: "Distributed Platform"
+      };
+    }
+
+    function updateState() {
+      architectState.users = checkedValues("users");
+      architectState.features = checkedValues("features");
+      architectState.ai = checkedValues("ai");
+      architectState.integrations = checkedValues("integrations");
+      architectState.observation = checkedValues("observation");
+      architectState.notes = document.getElementById("projectNotes").value.trim();
+
+      renderBlueprint();
+    }
+
+    function renderBlueprint() {
+      document.getElementById("blueprintHeading").textContent =
+        architectState.projectType || "Your Application";
+
+      document.getElementById("usersOutput").innerHTML =
+        chipHtml(architectState.users, "No user groups selected");
+
+      document.getElementById("featuresOutput").innerHTML =
+        chipHtml(architectState.features, "No core features selected");
+
+      document.getElementById("aiOutput").innerHTML =
+        chipHtml(architectState.ai, "AI assistance not selected");
+
+      document.getElementById("integrationsOutput").innerHTML =
+        chipHtml(architectState.integrations, "No integrations selected");
+
+      document.getElementById("observationOutput").innerHTML =
+        chipHtml(architectState.observation, "Observation layer not selected");
+
+      const architectureMap = document.getElementById("architectureMap");
+      architectureMap.innerHTML = getArchitecture()
+        .map((layer) => `
+          <div class="architecture-layer">
+            <small>${layer.label}</small>
+            <strong>${layer.value}</strong>
+          </div>
+        `)
+        .join("");
+
+      const estimate = calculateComplexity();
+
+      document.getElementById("complexityOutput").textContent = estimate.label;
+      document.getElementById("timelineOutput").textContent = estimate.timeline;
+      document.getElementById("architectureOutput").textContent = estimate.architecture;
+    }
+
+    function formatList(items) {
+      if (!items.length) return "None selected";
+      return items.map((item) => `- ${item}`).join("\n");
+    }
+
+    function buildBlueprintText() {
+      const estimate = calculateComplexity();
+
+      return [
+        "APP INTELLIGENCE APPLICATION BLUEPRINT",
+        blueprintNumber,
+        "",
+        "PROJECT TYPE",
+        architectState.projectType || "Not selected",
+        "",
+        "USERS",
+        formatList(architectState.users),
+        "",
+        "CORE FEATURES",
+        formatList(architectState.features),
+        "",
+        "DIGITAL INTELLIGENCE / AI LAYER",
+        formatList(architectState.ai),
+        "",
+        "INTEGRATIONS",
+        formatList(architectState.integrations),
+        "",
+        "OBSERVATION LAYER",
+        formatList(architectState.observation),
+        "",
+        "SUGGESTED ARCHITECTURE",
+        getArchitecture()
+          .map((layer) => `${layer.label}: ${layer.value}`)
+          .join("\n"),
+        "",
+        "ESTIMATED COMPLEXITY",
+        estimate.label,
+        "",
+        "ESTIMATED DELIVERY PHASE",
+        estimate.timeline,
+        "",
+        "NOTES",
+        architectState.notes || "No additional notes provided.",
+        "",
+        "I would like to discuss this application with App Intelligence."
+      ].join("\n");
+    }
+
+    document.querySelectorAll("[data-project-type]").forEach((button) => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll("[data-project-type]").forEach((item) => {
+          item.classList.remove("active");
+        });
+
+        button.classList.add("active");
+        architectState.projectType = button.dataset.projectType;
+        renderBlueprint();
+
+        trackArchitect("application_architect_project_type", {
+          project_type: architectState.projectType
+        });
+      });
+    });
+
+    document.querySelectorAll('input[type="checkbox"]').forEach((input) => {
+      input.addEventListener("change", () => {
+        updateState();
+
+        trackArchitect("application_architect_option_change", {
+          group: input.dataset.group,
+          option: input.value,
+          selected: input.checked
+        });
+      });
+    });
+
+    document.getElementById("projectNotes").addEventListener("input", updateState);
+
+    document.getElementById("copyBlueprint").addEventListener("click", async () => {
+      updateState();
+
+      const feedback = document.getElementById("blueprintFeedback");
+
+      try {
+        await navigator.clipboard.writeText(buildBlueprintText());
+        feedback.textContent =
+          "Blueprint copied. You can paste it into an email, document, or message.";
+        feedback.classList.add("show");
+
+        trackArchitect("application_architect_copy", {
+          project_type: architectState.projectType || "not_selected"
+        });
+      } catch (error) {
+        feedback.textContent =
+          "The browser could not copy automatically. Select the blueprint details manually or use Email Blueprint.";
+        feedback.classList.add("show");
+      }
+    });
+
+    document.getElementById("emailBlueprint").addEventListener("click", () => {
+      updateState();
+
+      const subject = encodeURIComponent(
+        `Application Blueprint: ${architectState.projectType || "New Software Project"}`
+      );
+
+      const body = encodeURIComponent(buildBlueprintText());
+
+      trackArchitect("application_architect_email", {
+        project_type: architectState.projectType || "not_selected",
+        complexity: calculateComplexity().label
+      });
+
+      window.location.href =
+        `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+    });
+
+    document.getElementById("resetBlueprint").addEventListener("click", () => {
+      document.querySelectorAll("[data-project-type]").forEach((button) => {
+        button.classList.remove("active");
+      });
+
+      document.querySelectorAll('input[type="checkbox"]').forEach((input) => {
+        input.checked = false;
+      });
+
+      document.getElementById("projectNotes").value = "";
+
+      architectState.projectType = "";
+      architectState.users = [];
+      architectState.features = [];
+      architectState.ai = [];
+      architectState.integrations = [];
+      architectState.observation = [];
+      architectState.notes = "";
+
+      document.getElementById("blueprintFeedback").classList.remove("show");
+
+      renderBlueprint();
+      trackArchitect("application_architect_reset");
+    });
+
+    renderBlueprint();
+    trackArchitect("application_architect_view");
+  </script>
+</body>
+</html>

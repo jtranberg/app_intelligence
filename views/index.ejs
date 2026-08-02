@@ -8,14 +8,14 @@
   <title>Custom Software Development Canada | App Intelligence</title>
   <meta
     name="description"
-    content="App Intelligence builds custom SaaS platforms, operational intelligence systems, AI integrations, IoT telemetry software, and enterprise applications in Canada."
+    content="App Intelligence builds custom software, SaaS platforms, digital intelligence features, operational intelligence systems, IoT telemetry software, and enterprise applications in Canada."
   />
   <link rel="canonical" href="https://appintelligence.ca/" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="App Intelligence" />
   <meta
     name="keywords"
-    content="custom software development Canada, custom SaaS development, SaaS platform development, operational intelligence, AI integration services, IoT telemetry software, enterprise application development, workflow automation, real-time dashboards"
+    content="custom software development Canada, custom SaaS development, AI application development, digital intelligence, operational intelligence, AI integration services, IoT telemetry software, enterprise application development, workflow automation, real-time dashboards"
   />
 
   <!-- Google tag (gtag.js) -->
@@ -44,7 +44,7 @@
 <meta property="og:image" content="https://appintelligence.ca/App_Intelligence.png" />
 <meta
     property="og:description"
-    content="Custom SaaS development, operational intelligence systems, AI integrations, IoT telemetry software, and enterprise applications built in Canada."
+    content="Custom software, SaaS platforms, digital intelligence features, operational intelligence systems, IoT telemetry, and enterprise applications built in Canada."
   />
   
   <meta property="og:image:width" content="1200" />
@@ -59,7 +59,7 @@
   <meta name="twitter:title" content="Custom Software Development Canada | App Intelligence" />
   <meta
     name="twitter:description"
-    content="Custom SaaS platforms, operational intelligence systems, AI integrations, IoT telemetry software, and enterprise applications built in Canada."
+    content="Custom SaaS platforms, AI-enabled applications, operational intelligence systems, IoT telemetry software, and enterprise applications built in Canada."
   />
   <meta name="twitter:image" content="https://appintelligence.ca/App_Intelligence.png" />
   <meta name="twitter:image:alt" content="App Intelligence logo and branding" />
@@ -122,6 +122,149 @@
         height: auto;
       }
     }
+
+
+    /* Interactive pathways */
+    .interactive-pathways {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .interactive-pathways::before {
+      content: "";
+      position: absolute;
+      inset: 10% auto auto 50%;
+      width: min(760px, 90vw);
+      height: 420px;
+      transform: translateX(-50%);
+      background: radial-gradient(circle, rgba(230, 214, 197, 0.36), transparent 68%);
+      pointer-events: none;
+    }
+
+    .pathway-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .pathway-card {
+      display: flex;
+      flex-direction: column;
+      min-height: 330px;
+      padding: clamp(1.2rem, 3vw, 2rem);
+      border: 1px solid rgba(23, 23, 23, 0.13);
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.78);
+      box-shadow: 0 24px 65px rgba(50, 34, 21, 0.1);
+    }
+
+    .pathway-card--dark {
+      background: #171717;
+      color: #fff;
+    }
+
+    .pathway-card--dark .muted {
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .pathway-label {
+      display: inline-flex;
+      align-self: flex-start;
+      padding: 0.5rem 0.7rem;
+      border-radius: 999px;
+      background: #e6d6c5;
+      color: #6f5138;
+      font-size: 0.72rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .pathway-card--dark .pathway-label {
+      background: rgba(255, 255, 255, 0.12);
+      color: #e7c9aa;
+    }
+
+    .pathway-card h3 {
+      margin: 1.2rem 0 0.75rem;
+      font-size: clamp(1.7rem, 3.5vw, 2.6rem);
+      line-height: 1;
+      letter-spacing: -0.04em;
+    }
+
+    .pathway-card p {
+      line-height: 1.75;
+    }
+
+    .pathway-list {
+      display: grid;
+      gap: 0.55rem;
+      margin: 1rem 0 1.4rem;
+      padding: 0;
+      list-style: none;
+      color: inherit;
+    }
+
+    .pathway-list li::before {
+      content: "✓";
+      margin-right: 0.55rem;
+      font-weight: 900;
+    }
+
+    .pathway-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      align-self: flex-start;
+      margin-top: auto;
+      padding: 0.85rem 1rem;
+      border-radius: 999px;
+      background: #171717;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 900;
+    }
+
+    .pathway-card--dark .pathway-action {
+      background: #fff;
+      color: #171717;
+    }
+
+    .intelligence-model {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 1.4rem;
+    }
+
+    .intelligence-model article {
+      padding: 1.2rem;
+      border: 1px solid rgba(23, 23, 23, 0.13);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.68);
+    }
+
+    .intelligence-model strong {
+      display: block;
+      margin-bottom: 0.45rem;
+      font-size: 1.05rem;
+    }
+
+    .dual-callout-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.2rem;
+    }
+
+    @media (max-width: 820px) {
+      .pathway-grid,
+      .intelligence-model {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 
   <!-- Schema.org JSON-LD -->
@@ -140,6 +283,8 @@
     "Custom Software Development",
     "Custom SaaS Development",
     "Operational Intelligence Systems",
+    "AI Application Development",
+    "Digital Intelligence Integration",
     "AI Integration Services",
     "IoT Telemetry Software",
     "Enterprise Application Development"
@@ -260,6 +405,22 @@
 
     document.addEventListener("DOMContentLoaded", async () => {
       postTrack("home_view");
+
+      document
+        .querySelectorAll('a[href="/application-architect"], a[href="/experience-intelligence"]')
+        .forEach((link) => {
+          link.addEventListener("click", () => {
+            const destination = link.getAttribute("href");
+
+            postTrack("interactive_pathway_click", { destination });
+
+            if (typeof gtag === "function") {
+              gtag("event", "interactive_pathway_click", {
+                destination
+              });
+            }
+          });
+        });
 
       try {
         const stats = await getJSON("/stats");
@@ -552,13 +713,19 @@
     </span>
   </div>
 
-  <p class="eyebrow">Custom Software Development · SaaS Platforms · Operational Intelligence · Human Observation layers </p>
+  <p class="eyebrow">Custom Software Development · Digital Intelligence · Operational Intelligence · Human Observation Layers </p>
 
   <h1 class="hero-title">Custom Software Development for Businesses That Need Clarity</h1>
 
   <h2 class="hero-subtitle">
-    Production SaaS platforms, AI integrations, operational intelligence systems, IoT telemetry, and enterprise software engineered for real-world operations.</h2>
-<p>We build software that helps people understand what is happening, why it matters, and what should happen next.</p>
+    Production SaaS platforms, digital intelligence, operational intelligence systems,
+    IoT telemetry, and enterprise software engineered for real-world operations.
+  </h2>
+
+  <p>
+    We build software that helps people understand what is happening,
+    why it matters, and what should happen next.
+  </p>
   <p class="hero-copy">
     App Intelligence is a Canadian custom software development studio. We build production SaaS platforms,
     IoT telemetry systems, operational intelligence dashboards, AI integrations, workflow automation,
@@ -566,9 +733,17 @@
   </p>
 
   <div class="hero-cta hero-cta-row">
-    <a href="#apps" class="contact primary-cta">Explore Live Systems</a>
-    <a href="/submit" class="contact secondary-cta">Start a Software Project</a>
+    <a href="/application-architect" class="contact primary-cta">
+      Architect Your Application
+    </a>
+    <a href="/experience-intelligence" class="contact secondary-cta">
+      Experience Intelligence
+    </a>
   </div>
+
+  <p class="muted" style="margin-top: 0.8rem;">
+    Build a software blueprint in minutes. No signup required.
+  </p>
   
 
   <section class="metrics-grid founder-metrics intelligence-metrics" aria-label="Studio metrics">
@@ -593,6 +768,97 @@
 
 <!-- =================== MAIN =================== -->
 <main class="container">
+
+  <!-- =================== INTERACTIVE PATHWAYS =================== -->
+  <section
+    class="section interactive-pathways"
+    aria-label="Interactive App Intelligence experiences"
+  >
+    <p class="section-kicker">Do More Than Read About It</p>
+    <h2 class="section-title">Experience How We Think About Software</h2>
+
+    <p class="muted lead-copy">
+      App Intelligence turns software discovery into an interactive experience.
+      Build a working application blueprint or explore short engineering games that
+      demonstrate observation, human-guided AI, and trusted data movement.
+    </p>
+
+    <div class="pathway-grid">
+      <article class="pathway-card pathway-card--dark">
+        <span class="pathway-label">Application Architect</span>
+
+        <h3>Build the application you have in mind.</h3>
+
+        <p class="muted">
+          Select users, features, digital intelligence, integrations, and observation
+          capabilities while a live architecture blueprint assembles beside you.
+        </p>
+
+        <ul class="pathway-list">
+          <li>Live software architecture</li>
+          <li>Complexity and delivery estimate</li>
+          <li>Email-ready project blueprint</li>
+        </ul>
+
+        <a class="pathway-action" href="/application-architect">
+          Build Your Blueprint
+        </a>
+      </article>
+
+      <article class="pathway-card">
+        <span class="pathway-label">Experience Intelligence</span>
+
+        <h3>See observation and AI assistance in action.</h3>
+
+        <p class="muted">
+          Play three short engineering scenarios that show how systems identify risk,
+          keep people in control of AI decisions, and protect trust between applications.
+        </p>
+
+        <ul class="pathway-list">
+          <li>Find a degrading service</li>
+          <li>Review an AI recommendation</li>
+          <li>Assemble a trusted data path</li>
+        </ul>
+
+        <a class="pathway-action" href="/experience-intelligence">
+          Open the Engineering Lab
+        </a>
+      </article>
+    </div>
+  </section>
+
+  <!-- =================== INTELLIGENCE MODEL =================== -->
+  <section class="section" aria-label="App Intelligence model">
+    <p class="section-kicker">The App Intelligence Model</p>
+    <h2 class="section-title">
+      Observation Creates Context. Digital Intelligence Adds Leverage.
+      Human Judgment Preserves Trust.
+    </h2>
+
+    <div class="intelligence-model">
+      <article>
+        <strong>Observe</strong>
+        <p class="muted">
+          Make system health, workflow state, friction, and operational change visible.
+        </p>
+      </article>
+
+      <article>
+        <strong>Assist</strong>
+        <p class="muted">
+          Use digital intelligence to search, summarize, recommend, and automate with evidence.
+        </p>
+      </article>
+
+      <article>
+        <strong>Decide</strong>
+        <p class="muted">
+          Keep people informed, accountable, and in control of consequential decisions.
+        </p>
+      </article>
+    </div>
+  </section>
 
   <!-- =================== REPOSITION =================== -->
   <section class="section intelligence-section" id="services" aria-label="What App Intelligence builds">
@@ -642,7 +908,7 @@
           workflows understandable, and decision points easier to trust.
         </p>
         <p class="muted">
-          We use AI where it creates leverage, but the goal is bigger than AI. The goal is operational clarity.
+          We use digital intelligence where it creates leverage, while keeping evidence, system state, and human responsibility visible. The goal is operational clarity.
         </p>
       </div>
 
@@ -696,8 +962,11 @@
       </article>
 
       <article class="capability-card" id="ai-integration">
-        <h3>AI Integration & Workflow Automation</h3>
-        <p class="muted">Agentic systems that route context, preserve state, and make decisions observable.</p>
+        <h3>Digital Intelligence & AI Applications</h3>
+        <p class="muted">
+          AI assistants, knowledge search, document intelligence, decision support,
+          and observable workflow automation built into useful business software.
+        </p>
       </article>
 
       <article class="capability-card" id="real-time-dashboards">
@@ -926,26 +1195,26 @@
 
 
   <section class="engineering-callout">
+    <span class="section-kicker">Engineering Philosophy</span>
 
-  <span class="section-kicker">
-    Engineering Philosophy
-  </span>
+    <h2>Curious how we build software that explains itself?</h2>
 
-  <h2>
-    Curious how we build software that explains itself?
-  </h2>
+    <p class="muted">
+      Our systems are built around observability, operational intelligence,
+      human-centered workflows, digital intelligence, and AI-assisted engineering.
+      Read the principles, then experience them through the interactive engineering lab.
+    </p>
 
-  <p class="muted">
-    Our systems are built around observability, operational intelligence,
-    human-centered workflows, and AI-assisted engineering.
-    Learn the principles behind every App Intelligence project.
-  </p>
+    <div class="dual-callout-actions">
+      <a href="/intelligent-engineering" class="contact">
+        Explore Intelligent Engineering
+      </a>
 
-  <a href="/intelligent-engineering" class="contact">
-    Explore Intelligent Engineering →
-  </a>
-
-</section>
+      <a href="/experience-intelligence" class="contact">
+        Experience the Principles
+      </a>
+    </div>
+  </section>
 
   <!-- =================== SYSTEM ARCHIVE =================== -->
   <section class="section systems-archive-section" id="apps" aria-label="System archive">
@@ -1330,8 +1599,8 @@
         <li><a href="/">Home</a></li>
         <li><a href="#apps">Live Systems</a></li>
         <li><a href="#services">Services</a></li>
-        <!-- <li><a href="/app-builder">App Builder</a></li>
-        <li><a href="/submit">Build Operational Intelligence</a></li> -->
+        <li><a href="/experience-intelligence">Experience Intelligence</a></li>
+        <li><a href="/application-architect">Application Architect</a></li>
       </ul>
     </div>
 
@@ -1339,7 +1608,8 @@
   <h4>Contact</h4>
 
   <ul class="footer-links">
-    <li><a href="/submit">Start a Project</a></li>
+    <li><a href="/application-architect">Build Your Blueprint</a></li>
+    <li><a href="/submit">Contact App Intelligence</a></li>
 
     <li>
       <a

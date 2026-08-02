@@ -127,6 +127,10 @@ app.post("/admin-login", (req, res) => {
   });
 });
 
+app.get("/application-architect", (req, res) => {
+  res.render("applicationArchitect");
+});
+
 // Admin logout
 app.post("/admin-logout", (req, res) => {
   req.session.destroy(() => {
