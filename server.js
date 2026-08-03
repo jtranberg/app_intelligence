@@ -163,6 +163,10 @@ app.get("/", (req, res) => {
   });
 });
 
+app.get("/fast-app-launch-lab", (req, res) => {
+  res.render("fastAppLaunchLab");
+});
+
 app.get("/intelligent-engineering", (req, res) => {
   res.render("intelligentEngineering", {
     apps,
@@ -190,7 +194,7 @@ mongoose
     console.log("✅ Connected to MongoDB");
 
     app.listen(PORT, () => {
-      console.log(`🚀 Server running on port ${PORT}`);
+      console.log(`🚀 Server running on http://localhost:${PORT}`);
     });
   })
   .catch((err) => {

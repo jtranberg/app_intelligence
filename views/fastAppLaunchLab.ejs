@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Fast App Launch Lab | One-Purpose Apps Built Fast</title>
+  <meta
+    name="description"
+    content="Fast App Launch Lab creates focused one-page applications in one hour to one day. Countdowns, fundraising meters, checklists, counters, timers, event tools, business utilities, and custom micro apps starting at $100 CAD."
+  />
+  <link rel="canonical" href="https://appintelligence.ca/fast-app-launch-lab" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2B8M9P69ZG"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag("js", new Date());
+    gtag("config", "G-2B8M9P69ZG");
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Cormorant+Garamond:wght@500;600;700&display=swap"
+  />
+
+  <link rel="icon" type="image/png" href="/App_Intelligence.png" />
+  <link rel="apple-touch-icon" href="/App_Intelligence.png" />
+  <meta name="theme-color" content="#efe7dc" />
+
+  <meta property="og:title" content="Fast App Launch Lab | App Intelligence" />
+  <meta
+    property="og:description"
+    content="One purpose. One page. One day. Focused custom applications built from $100 to $500+ CAD."
+  />
+  <meta property="og:url" content="https://appintelligence.ca/fast-app-launch-lab" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://appintelligence.ca/App_Intelligence.png" />
+  <meta property="og:locale" content="en_CA" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Fast App Launch Lab | App Intelligence" />
+  <meta
+    name="twitter:description"
+    content="Focused one-page applications built in one hour to one day."
+  />
+  <meta name="twitter:image" content="https://appintelligence.ca/App_Intelligence.png" />
+
+  <link rel="stylesheet" href="/styles/styles.css" />
+
+  <style>
+    :root {
+      --fal-bg: #f3ede5;
+      --fal-panel: rgba(255, 255, 255, 0.72);
+      --fal-panel-strong: #fffdf9;
+      --fal-ink: #171717;
+      --fal-muted: #68635d;
+      --fal-line: rgba(23, 23, 23, 0.14);
+      --fal-accent: #6f5138;
+      --fal-accent-soft: #e6d6c5;
+      --fal-good: #2f7550;
+      --fal-warm: #9a5c38;
+      --fal-shadow: 0 24px 70px rgba(50, 34, 21, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 10% 0%, rgba(255,255,255,.95), transparent 34rem),
+        linear-gradient(180deg, #f7f2ec 0%, var(--fal-bg) 100%);
+      color: var(--fal-ink);
+      font-family: "Inter", sans-serif;
+    }
+
+    button,
+    input,
+    textarea,
+    select {
+      font: inherit;
+    }
+
+    .fal-shell {
+      width: min(1180px, calc(100% - 2rem));
+      margin: 0 auto;
+    }
+
+    .fal-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid var(--fal-line);
+      background: rgba(247, 242, 236, 0.9);
+      backdrop-filter: blur(16px);
+    }
+
+    .fal-nav-inner {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .fal-brand {
+      color: inherit;
+      text-decoration: none;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+    }
+
+    .fal-nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .fal-nav-links a {
+      color: var(--fal-muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .fal-nav-links .fal-nav-cta {
+      color: white;
+      padding: 0.75rem 1rem;
+      border-radius: 999px;
+      background: var(--fal-ink);
+    }
+
+    .fal-hero {
+      padding: 7rem 0 4.5rem;
+      text-align: center;
+    }
+
+    .fal-kicker {
+      margin: 0 0 1rem;
+      color: var(--fal-accent);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.78rem;
+      font-weight: 900;
+    }
+
+    .fal-hero h1 {
+      max-width: 980px;
+      margin: 0 auto;
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(3.7rem, 9vw, 8.2rem);
+      line-height: 0.86;
+      letter-spacing: -0.058em;
+    }
+
+    .fal-hero-copy {
+      max-width: 780px;
+      margin: 1.8rem auto 0;
+      color: var(--fal-muted);
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      line-height: 1.75;
+    }
+
+    .fal-hero-actions {
+      margin-top: 2rem;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .fal-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0.8rem 1.1rem;
+      border: 1px solid var(--fal-ink);
+      border-radius: 999px;
+      background: var(--fal-ink);
+      color: white;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .fal-button.secondary {
+      background: white;
+      color: var(--fal-ink);
+      border-color: var(--fal-line);
+    }
+
+    .fal-signals {
+      margin: 2rem auto 0;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .fal-signals span {
+      padding: 0.65rem 0.9rem;
+      border: 1px solid var(--fal-line);
+      border-radius: 999px;
+      background: rgba(255,255,255,.58);
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .fal-section {
+      padding: 2rem 0 5rem;
+    }
+
+    .fal-section-heading {
+      max-width: 780px;
+      margin-bottom: 2rem;
+    }
+
+    .fal-section-heading.center {
+      margin-inline: auto;
+      text-align: center;
+    }
+
+    .fal-section-heading h2 {
+      margin: 0.35rem 0 0.7rem;
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(2.7rem, 5vw, 4.8rem);
+      line-height: 0.95;
+      letter-spacing: -0.045em;
+    }
+
+    .fal-section-heading p {
+      margin: 0;
+      color: var(--fal-muted);
+      line-height: 1.75;
+    }
+
+    .fal-statement {
+      margin-bottom: 2rem;
+      padding: clamp(1.5rem, 4vw, 3rem);
+      border: 1px solid var(--fal-line);
+      border-radius: 28px;
+      background:
+        linear-gradient(rgba(255,255,255,.72), rgba(255,255,255,.72)),
+        radial-gradient(circle at 100% 0%, var(--fal-accent-soft), transparent 28rem);
+      box-shadow: var(--fal-shadow);
+    }
+
+    .fal-statement blockquote {
+      max-width: 900px;
+      margin: 0;
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(2rem, 5vw, 4rem);
+      line-height: 1;
+      letter-spacing: -0.04em;
+    }
+
+    .fal-statement p {
+      max-width: 800px;
+      margin: 1rem 0 0;
+      color: var(--fal-muted);
+      line-height: 1.75;
+    }
+
+    .fal-app-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .fal-app-card {
+      min-height: 250px;
+      padding: 1.35rem;
+      border: 1px solid var(--fal-line);
+      border-radius: 22px;
+      background: var(--fal-panel);
+      box-shadow: 0 14px 42px rgba(50, 34, 21, 0.08);
+      transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+    }
+
+    .fal-app-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(111,81,56,.45);
+      box-shadow: 0 18px 48px rgba(50,34,21,.12);
+    }
+
+    .fal-app-icon {
+      display: inline-flex;
+      width: 44px;
+      height: 44px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: var(--fal-ink);
+      color: white;
+      font-size: 0.74rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+    }
+
+    .fal-app-card h3 {
+      margin: 1rem 0 0.55rem;
+      font-size: 1.25rem;
+      letter-spacing: -0.035em;
+    }
+
+    .fal-app-card p {
+      margin: 0;
+      color: var(--fal-muted);
+      line-height: 1.65;
+      font-size: 0.94rem;
+    }
+
+    .fal-app-card ul {
+      margin: 1rem 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 0.45rem;
+    }
+
+    .fal-app-card li {
+      color: var(--fal-muted);
+      font-size: 0.87rem;
+      font-weight: 700;
+    }
+
+    .fal-app-card li::before {
+      content: "•";
+      margin-right: 0.55rem;
+      color: var(--fal-accent);
+    }
+
+    .fal-builder {
+      overflow: hidden;
+      border: 1px solid var(--fal-line);
+      border-radius: 28px;
+      background: var(--fal-panel);
+      box-shadow: var(--fal-shadow);
+    }
+
+    .fal-builder-header {
+      padding: 1.5rem;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      border-bottom: 1px solid var(--fal-line);
+    }
+
+    .fal-builder-header h3 {
+      margin: 0;
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      letter-spacing: -0.04em;
+    }
+
+    .fal-builder-header p {
+      margin: 0.45rem 0 0;
+      color: var(--fal-muted);
+      line-height: 1.6;
+    }
+
+    .fal-builder-stage {
+      padding: 1.5rem;
+      background:
+        linear-gradient(rgba(255,255,255,.58), rgba(255,255,255,.58)),
+        radial-gradient(circle at 100% 0%, rgba(230,214,197,.95), transparent 30rem);
+    }
+
+    .fal-option-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+
+    .fal-option {
+      appearance: none;
+      min-height: 110px;
+      padding: 1rem;
+      border: 1px solid var(--fal-line);
+      border-radius: 16px;
+      background: rgba(255,255,255,.88);
+      color: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: .18s ease;
+    }
+
+    .fal-option:hover,
+    .fal-option.active {
+      transform: translateY(-2px);
+      border-color: var(--fal-accent);
+      box-shadow: 0 12px 28px rgba(50,34,21,.1);
+    }
+
+    .fal-option.active {
+      background: var(--fal-ink);
+      color: white;
+      border-color: var(--fal-ink);
+    }
+
+    .fal-option strong {
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+
+    .fal-option small {
+      opacity: 0.72;
+      line-height: 1.45;
+    }
+
+    .fal-builder-result {
+      display: none;
+      margin-top: 1rem;
+      padding: 1rem;
+      border: 1px solid rgba(47,117,80,.28);
+      border-radius: 16px;
+      background: rgba(47,117,80,.1);
+      color: #21563a;
+      line-height: 1.65;
+    }
+
+    .fal-builder-result.show {
+      display: block;
+    }
+
+    .fal-package-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .fal-package {
+      position: relative;
+      padding: 1.5rem;
+      border: 1px solid var(--fal-line);
+      border-radius: 24px;
+      background: var(--fal-panel-strong);
+      box-shadow: 0 16px 48px rgba(50,34,21,.08);
+    }
+
+    .fal-package.featured {
+      background: var(--fal-ink);
+      color: white;
+      transform: translateY(-10px);
+    }
+
+    .fal-package-label {
+      display: inline-flex;
+      padding: 0.5rem 0.7rem;
+      border-radius: 999px;
+      background: var(--fal-accent-soft);
+      color: var(--fal-accent);
+      font-size: 0.7rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .fal-package.featured .fal-package-label {
+      background: rgba(255,255,255,.12);
+      color: white;
+    }
+
+    .fal-package h3 {
+      margin: 1rem 0 0.25rem;
+      font-size: 1.45rem;
+      letter-spacing: -0.04em;
+    }
+
+    .fal-price {
+      margin: 0.4rem 0 0;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 3.4rem;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.05em;
+    }
+
+    .fal-price small {
+      font-family: "Inter", sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0;
+    }
+
+    .fal-package-copy {
+      min-height: 76px;
+      margin: 0.8rem 0 0;
+      color: var(--fal-muted);
+      line-height: 1.6;
+      font-size: 0.92rem;
+    }
+
+    .fal-package.featured .fal-package-copy,
+    .fal-package.featured li {
+      color: rgba(255,255,255,.72);
+    }
+
+    .fal-package ul {
+      margin: 1rem 0 0;
+      padding: 1rem 0 0;
+      border-top: 1px solid var(--fal-line);
+      list-style: none;
+      display: grid;
+      gap: 0.55rem;
+    }
+
+    .fal-package.featured ul {
+      border-color: rgba(255,255,255,.16);
+    }
+
+    .fal-package li {
+      color: var(--fal-muted);
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .fal-package li::before {
+      content: "✓";
+      margin-right: 0.55rem;
+      color: var(--fal-good);
+    }
+
+    .fal-package.featured li::before {
+      color: #8fd0ae;
+    }
+
+    .fal-process {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.8rem;
+    }
+
+    .fal-step {
+      padding: 1.25rem;
+      border-top: 2px solid var(--fal-ink);
+      background: rgba(255,255,255,.34);
+    }
+
+    .fal-step-number {
+      color: var(--fal-accent);
+      font-size: 0.74rem;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .fal-step h3 {
+      margin: 0.65rem 0 0.45rem;
+      font-size: 1.15rem;
+      letter-spacing: -0.03em;
+    }
+
+    .fal-step p {
+      margin: 0;
+      color: var(--fal-muted);
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .fal-outcomes {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .fal-outcome {
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 1rem;
+      align-items: center;
+      padding: 1.2rem 0;
+      border-top: 1px solid var(--fal-line);
+    }
+
+    .fal-outcome:first-child {
+      border-top: 0;
+    }
+
+    .fal-outcome h3 {
+      margin: 0;
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+    }
+
+    .fal-outcome p {
+      margin: 0;
+      color: var(--fal-muted);
+      line-height: 1.7;
+    }
+
+    .fal-summary {
+      padding: 4rem 0 6rem;
+    }
+
+    .fal-summary-card {
+      padding: clamp(1.5rem, 4vw, 3rem);
+      border-radius: 28px;
+      background: var(--fal-ink);
+      color: white;
+      box-shadow: var(--fal-shadow);
+    }
+
+    .fal-summary-card h2 {
+      max-width: 800px;
+      margin: 0;
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(2.7rem, 5vw, 5rem);
+      line-height: .95;
+      letter-spacing: -.045em;
+    }
+
+    .fal-summary-card p {
+      max-width: 760px;
+      margin: 1rem 0 0;
+      color: rgba(255,255,255,.72);
+      line-height: 1.75;
+    }
+
+    .fal-summary-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .75rem;
+      margin-top: 1.5rem;
+    }
+
+    .fal-summary-actions a {
+      display: inline-flex;
+      padding: .85rem 1rem;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: .88rem;
+      font-weight: 900;
+    }
+
+    .fal-summary-actions a:first-child {
+      background: white;
+      color: var(--fal-ink);
+    }
+
+    .fal-summary-actions a:last-child {
+      border: 1px solid rgba(255,255,255,.28);
+      color: white;
+    }
+
+    .fal-footer {
+      padding: 2rem 0;
+      border-top: 1px solid var(--fal-line);
+      color: var(--fal-muted);
+      font-size: .85rem;
+    }
+
+    @media (max-width: 920px) {
+      .fal-app-grid,
+      .fal-package-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .fal-option-grid,
+      .fal-process {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .fal-package.featured {
+        transform: none;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .fal-nav-links a:not(.fal-nav-cta) {
+        display: none;
+      }
+
+      .fal-hero {
+        padding-top: 5rem;
+      }
+
+      .fal-app-grid,
+      .fal-package-grid,
+      .fal-option-grid,
+      .fal-process,
+      .fal-outcome {
+        grid-template-columns: 1fr;
+      }
+
+      .fal-builder-header {
+        display: block;
+      }
+
+      .fal-builder-header .fal-button {
+        margin-top: 1rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+      }
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Fast App Launch Lab",
+    "url": "https://appintelligence.ca/fast-app-launch-lab",
+    "description": "Focused one-page applications designed, built, and deployed in one hour to one day.",
+    "provider": {
+      "@type": "ProfessionalService",
+      "name": "App Intelligence",
+      "url": "https://appintelligence.ca/"
+    },
+    "areaServed": {
+      "@type": "Country",
+      "name": "Canada"
+    },
+    "serviceType": [
+      "Rapid Application Development",
+      "One-Page Application Development",
+      "Custom Micro Applications",
+      "Business Utility Development"
+    ],
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "Quick Launch",
+        "priceCurrency": "CAD",
+        "price": "100",
+        "description": "One focused function, responsive design, and live deployment."
+      },
+      {
+        "@type": "Offer",
+        "name": "Polished Launch",
+        "priceCurrency": "CAD",
+        "price": "250",
+        "description": "Enhanced branding, analytics, and multiple interface components."
+      },
+      {
+        "@type": "Offer",
+        "name": "Connected Launch",
+        "priceCurrency": "CAD",
+        "price": "500",
+        "description": "Advanced logic, data storage, authentication, or API connectivity."
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <nav class="fal-nav" aria-label="Fast App Launch Lab navigation">
+    <div class="fal-shell fal-nav-inner">
+      <a class="fal-brand" href="/">App Intelligence</a>
+
+      <div class="fal-nav-links">
+        <a href="/#services">Services</a>
+        <a href="/#featured-systems">Systems</a>
+        <a href="/experience-intelligence">Experience</a>
+        <a class="fal-nav-cta" href="/submit">Launch an App</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="fal-hero">
+    <div class="fal-shell">
+      <p class="fal-kicker">Rapid Application Studio</p>
+      <h1>Fast App Launch Lab</h1>
+
+      <p class="fal-hero-copy">
+        One purpose. One page. One day. We design, build, and deploy focused applications
+        that solve a specific problem without turning it into a six-month software project.
+      </p>
+
+      <div class="fal-hero-actions">
+        <a class="fal-button" href="/submit" data-track="hero_launch">Launch Your Idea</a>
+        <a class="fal-button secondary" href="#app-ideas" data-track="hero_examples">Explore App Ideas</a>
+      </div>
+
+      <div class="fal-signals" aria-label="Fast App Launch Lab service details">
+        <span>Starting at $100 CAD</span>
+        <span>1 Hour to 1 Day</span>
+        <span>Mobile Responsive</span>
+        <span>Live Deployment</span>
+        <span>Built in Canada</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="fal-section">
+      <div class="fal-shell">
+        <div class="fal-statement">
+          <blockquote>
+            We do not build everything. We build one thing extremely well.
+          </blockquote>
+          <p>
+            A Fast App is a compact application with a dedicated signal or function.
+            It might count down to opening day, show fundraising progress, guide a daily
+            inspection, track attendance, display a live total, or make one important
+            workflow easier to complete.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="fal-section" id="app-ideas">
+      <div class="fal-shell">
+        <div class="fal-section-heading">
+          <p class="fal-kicker">Focused Applications</p>
+          <h2>Small apps can solve very real problems.</h2>
+          <p>
+            Choose a proven direction or bring us a function that is completely your own.
+            Each launch is shaped around one clear outcome.
+          </p>
+        </div>
+
+        <div class="fal-app-grid">
+          <article class="fal-app-card">
+            <span class="fal-app-icon">01</span>
+            <h3>Countdowns and Timers</h3>
+            <p>Create anticipation, coordinate activity, or make a deadline impossible to miss.</p>
+            <ul>
+              <li>Grand opening countdown</li>
+              <li>Special event timer</li>
+              <li>Product launch clock</li>
+              <li>Concrete cure timer</li>
+            </ul>
+          </article>
+
+          <article class="fal-app-card">
+            <span class="fal-app-icon">02</span>
+            <h3>Counters and Meters</h3>
+            <p>Turn progress, participation, production, or performance into a visible signal.</p>
+            <ul>
+              <li>Fundraising thermometer</li>
+              <li>Donation meter</li>
+              <li>Production counter</li>
+              <li>Days without incident</li>
+            </ul>
+          </article>
+
+          <article class="fal-app-card">
+            <span class="fal-app-icon">03</span>
+            <h3>Checklists and Inspections</h3>
+            <p>Make repeatable work easier to complete and harder to overlook.</p>
+            <ul>
+              <li>Opening checklist</li>
+              <li>Vehicle inspection</li>
+              <li>Safety inspection</li>
+              <li>Equipment checklist</li>
+            </ul>
+          </article>
+
+          <article class="fal-app-card">
+            <span class="fal-app-icon">04</span>
+            <h3>Events and Community</h3>
+            <p>Give an event, campaign, team, or local initiative one simple online destination.</p>
+            <ul>
+              <li>RSVP page</li>
+              <li>Volunteer signup</li>
+              <li>Food drive tracker</li>
+              <li>Tournament scoreboard</li>
+            </ul>
+          </article>
+
+          <article class="fal-app-card">
+            <span class="fal-app-icon">05</span>
+            <h3>Business Utilities</h3>
+            <p>Replace a loose spreadsheet, paper process, or repeated manual task with a focused tool.</p>
+            <ul>
+              <li>Wait list</li>
+              <li>Shift handoff</li>
+              <li>Lead capture page</li>
+              <li>Visitor counter</li>
+            </ul>
+          </article>
+
+          <article class="fal-app-card">
+            <span class="fal-app-icon">06</span>
+            <h3>Custom Signals</h3>
+            <p>Build a dedicated display or action around the number, status, or decision that matters most.</p>
+            <ul>
+              <li>Live status board</li>
+              <li>Maintenance countdown</li>
+              <li>Parts arrival board</li>
+              <li>Custom calculator</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="fal-section" id="idea-builder">
+      <div class="fal-shell">
+        <div class="fal-section-heading">
+          <p class="fal-kicker">Find Your Fast App</p>
+          <h2>Start with the signal you need.</h2>
+          <p>
+            Select the closest match. The Launch Lab will show the type of application
+            that could be built around it.
+          </p>
+        </div>
+
+        <div class="fal-builder">
+          <header class="fal-builder-header">
+            <div>
+              <h3>What should your app make visible?</h3>
+              <p>Choose one outcome to generate a starting concept.</p>
+            </div>
+            <a class="fal-button secondary" href="/submit" data-track="builder_submit">Submit a Different Idea</a>
+          </header>
+
+          <div class="fal-builder-stage">
+            <div class="fal-option-grid">
+              <button class="fal-option" type="button" data-app-type="deadline">
+                <strong>A deadline</strong>
+                <small>Countdowns, timers, launches, openings, and milestone dates.</small>
+              </button>
+
+              <button class="fal-option" type="button" data-app-type="progress">
+                <strong>Progress</strong>
+                <small>Fundraising, donations, sales, participation, or completion.</small>
+              </button>
+
+              <button class="fal-option" type="button" data-app-type="process">
+                <strong>A process</strong>
+                <small>Checklists, inspections, handoffs, approvals, and daily work.</small>
+              </button>
+
+              <button class="fal-option" type="button" data-app-type="status">
+                <strong>A live status</strong>
+                <small>Availability, equipment state, arrivals, incidents, or operations.</small>
+              </button>
+            </div>
+
+            <div class="fal-builder-result" id="builderResult" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="fal-section" id="pricing">
+      <div class="fal-shell">
+        <div class="fal-section-heading center">
+          <p class="fal-kicker">Launch Packages</p>
+          <h2>A clear price for a clear outcome.</h2>
+          <p>
+            Final scope is confirmed before work begins. Larger applications can grow
+            beyond the Launch Lab into a full App Intelligence project.
+          </p>
+        </div>
+
+        <div class="fal-package-grid">
+          <article class="fal-package">
+            <span class="fal-package-label">Quick Launch</span>
+            <h3>One clear function</h3>
+            <p class="fal-price">$100 <small>CAD starting price</small></p>
+            <p class="fal-package-copy">
+              Best for a simple timer, counter, checklist, information page, or focused utility.
+            </p>
+            <ul>
+              <li>One-page application</li>
+              <li>One primary function</li>
+              <li>Responsive design</li>
+              <li>Live deployment</li>
+              <li>Typical target: about one hour</li>
+            </ul>
+          </article>
+
+          <article class="fal-package featured">
+            <span class="fal-package-label">Polished Launch</span>
+            <h3>Branded and measurable</h3>
+            <p class="fal-price">$250 <small>CAD starting price</small></p>
+            <p class="fal-package-copy">
+              Best for public campaigns, events, client-facing tools, and polished business utilities.
+            </p>
+            <ul>
+              <li>Custom visual branding</li>
+              <li>Multiple interface components</li>
+              <li>Analytics integration</li>
+              <li>Responsive design</li>
+              <li>Typical target: half day</li>
+            </ul>
+          </article>
+
+          <article class="fal-package">
+            <span class="fal-package-label">Connected Launch</span>
+            <h3>Data and integrations</h3>
+            <p class="fal-price">$500+ <small>CAD starting price</small></p>
+            <p class="fal-package-copy">
+              Best for apps that need saved data, external services, protected access, or advanced logic.
+            </p>
+            <ul>
+              <li>Database or data storage</li>
+              <li>Authentication when required</li>
+              <li>API integration</li>
+              <li>Custom dashboard logic</li>
+              <li>Typical target: one day</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="fal-section" id="process">
+      <div class="fal-shell">
+        <div class="fal-section-heading">
+          <p class="fal-kicker">The Launch Process</p>
+          <h2>From idea to working link.</h2>
+          <p>
+            The process stays intentionally small so the application can move quickly
+            without losing clarity or professional execution.
+          </p>
+        </div>
+
+        <div class="fal-process">
+          <article class="fal-step">
+            <span class="fal-step-number">Step 01</span>
+            <h3>Describe the need</h3>
+            <p>Tell us what should happen, who will use it, and what success looks like.</p>
+          </article>
+
+          <article class="fal-step">
+            <span class="fal-step-number">Step 02</span>
+            <h3>Confirm the launch</h3>
+            <p>We define the one-page scope, price, delivery target, and required content.</p>
+          </article>
+
+          <article class="fal-step">
+            <span class="fal-step-number">Step 03</span>
+            <h3>Build the app</h3>
+            <p>The interface, function, responsive behaviour, and tracking are assembled.</p>
+          </article>
+
+          <article class="fal-step">
+            <span class="fal-step-number">Step 04</span>
+            <h3>Deploy and use it</h3>
+            <p>You receive a live application link ready to share, display, or operate.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="fal-section">
+      <div class="fal-shell">
+        <div class="fal-section-heading">
+          <p class="fal-kicker">Why Fast Apps Work</p>
+          <h2>Buy the outcome, not the technology.</h2>
+        </div>
+
+        <div class="fal-outcomes">
+          <article class="fal-outcome">
+            <h3>Not just a countdown.</h3>
+            <p>
+              Create anticipation before a grand opening, event, launch, deadline, or public milestone.
+            </p>
+          </article>
+
+          <article class="fal-outcome">
+            <h3>Not just a checklist.</h3>
+            <p>
+              Reduce missed steps, standardize daily work, and make responsibility easier to understand.
+            </p>
+          </article>
+
+          <article class="fal-outcome">
+            <h3>Not just a counter.</h3>
+            <p>
+              Make progress visible so customers, teams, donors, or operators can see momentum immediately.
+            </p>
+          </article>
+
+          <article class="fal-outcome">
+            <h3>Not just a small app.</h3>
+            <p>
+              Remove one repeated problem with a tool that is designed for the exact job it needs to perform.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="fal-summary">
+      <div class="fal-shell">
+        <div class="fal-summary-card">
+          <p class="fal-kicker" style="color:#d9b99a;">Ready to Launch?</p>
+          <h2>Bring the idea. We will turn it into a working application.</h2>
+          <p>
+            A paragraph, rough sketch, screenshot, or simple description is enough to begin.
+            Tell us the one thing your app needs to do.
+          </p>
+
+          <div class="fal-summary-actions">
+            <a href="/submit" data-track="final_submit">Submit Your Fast App Idea</a>
+            <a href="/#featured-systems" data-track="final_systems">Explore Larger Systems</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="fal-footer">
+    <div class="fal-shell">
+      &copy; 2026 App Intelligence. One purpose. One page. One day.
+    </div>
+  </footer>
+
+  <script>
+    function trackFastApp(eventName, params = {}) {
+      if (typeof gtag === "function") {
+        gtag("event", eventName, params);
+      }
+
+      fetch("/track", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          event: eventName,
+          props: params,
+          path: window.location.pathname,
+          ts: Date.now()
+        }),
+        keepalive: true
+      }).catch(() => {});
+    }
+
+    const builderMessages = {
+      deadline: `
+        <strong>Suggested launch: Countdown or milestone app.</strong><br />
+        Build a branded countdown for a grand opening, event, product launch,
+        appointment, construction milestone, or campaign deadline.
+        <a href="/submit" data-builder-link="deadline">Launch this idea</a>.
+      `,
+      progress: `
+        <strong>Suggested launch: Live meter or counter.</strong><br />
+        Display fundraising, donations, registrations, production, sales,
+        attendance, or campaign progress in a clear public-facing view.
+        <a href="/submit" data-builder-link="progress">Launch this idea</a>.
+      `,
+      process: `
+        <strong>Suggested launch: Checklist or workflow utility.</strong><br />
+        Guide opening tasks, inspections, equipment checks, handoffs,
+        approvals, or repeated daily work from one focused page.
+        <a href="/submit" data-builder-link="process">Launch this idea</a>.
+      `,
+      status: `
+        <strong>Suggested launch: Operational status board.</strong><br />
+        Show availability, arrival state, maintenance timing, active incidents,
+        queue position, or another signal that people need to see quickly.
+        <a href="/submit" data-builder-link="status">Launch this idea</a>.
+      `
+    };
+
+    const builderResult = document.getElementById("builderResult");
+    const builderOptions = document.querySelectorAll(".fal-option");
+
+    builderOptions.forEach((option) => {
+      option.addEventListener("click", () => {
+        const appType = option.dataset.appType;
+
+        builderOptions.forEach((item) => item.classList.remove("active"));
+        option.classList.add("active");
+
+        builderResult.innerHTML = builderMessages[appType];
+        builderResult.classList.add("show");
+
+        const builderLink = builderResult.querySelector("[data-builder-link]");
+        if (builderLink) {
+          builderLink.addEventListener("click", () => {
+            trackFastApp("fast_app_builder_submit", { app_type: appType });
+          });
+        }
+
+        trackFastApp("fast_app_builder_select", { app_type: appType });
+      });
+    });
+
+    document.querySelectorAll("[data-track]").forEach((link) => {
+      link.addEventListener("click", () => {
+        trackFastApp("fast_app_cta_click", {
+          cta: link.dataset.track
+        });
+      });
+    });
+
+    trackFastApp("fast_app_launch_lab_view");
+  </script>
+</body>
+</html>

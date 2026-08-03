@@ -265,6 +265,36 @@
         grid-template-columns: 1fr;
       }
     }
+
+    h2{
+      font-size: 3rem;
+    }
+.hero-cta-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;   /* controls the space between buttons */
+  margin-top: 1rem;
+}
+
+.launch-copy {
+  margin-top: .8rem;
+  margin-bottom: 1rem;  /* controls space above buttons */
+}
+
+.launch-lab-btn {
+  width: 320px;
+  margin-bottom: 2rem;
+
+}
+
+.enterprise-btn {
+  width: 320px;
+  margin-top: 1rem;
+  margin-bottom: 3rem;
+}
+
+
   </style>
 
   <!-- Schema.org JSON-LD -->
@@ -732,18 +762,28 @@
     and enterprise business applications designed to scale.
   </p>
 
-  <div class="hero-cta hero-cta-row">
-    <a href="/application-architect" class="contact primary-cta">
-      Architect Your Application
-    </a>
-    <a href="/experience-intelligence" class="contact secondary-cta">
-      Experience Intelligence
-    </a>
-  </div>
+<div class="launch-cta">
 
-  <p class="muted" style="margin-top: 0.8rem;">
-    Build a software blueprint in minutes. No signup required.
-  </p>
+  <h2 class="launch-copy">
+    Need one focused app by tomorrow? Starting at $100 CAD.
+  </h2>
+
+  <a href="/fast-app-launch-lab"
+     class="contact primary-cta launch-lab-btn">
+      Fast App Launch Lab
+  </a>
+
+  <h3 class="launch-divider">
+      Or maybe you're building something much MORE...
+  </h3>
+
+  <a href="/application-architect"
+     class="contact secondary-cta enterprise-btn">
+      Build an Enterprise Platform
+  </a>
+
+</div>
+
   
 
   <section class="metrics-grid founder-metrics intelligence-metrics" aria-label="Studio metrics">
