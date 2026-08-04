@@ -32,6 +32,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Cormorant+Garamond:wght@500;600;700&display=swap"/>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="/styles/styles.css" />
+  <link rel="stylesheet" href="/styles/home.css" />
   <!-- Favicons -->
  <link rel="icon" type="image/png" href="/App_Intelligence.png">
 <link rel="apple-touch-icon" href="/App_Intelligence.png">
@@ -64,238 +68,7 @@
   <meta name="twitter:image" content="https://appintelligence.ca/App_Intelligence.png" />
   <meta name="twitter:image:alt" content="App Intelligence logo and branding" />
 
-  <!-- Styles -->
-  
-  <link rel="stylesheet" href="/styles/styles.css" />
 
-  <!-- Project Falcon featured-system additions -->
-  <style>
-    .featured-system-title-row {
-      display: flex;
-      align-items: center;
-      gap: 0.8rem;
-      margin-top: 1rem;
-    }
-
-    .featured-system-title-row h3 {
-      margin: 0;
-    }
-
-    .featured-system-icon {
-      width: 48px;
-      height: 48px;
-      object-fit: contain;
-      border-radius: 12px;
-      flex: 0 0 auto;
-    }
-
-    .featured-system-media.falcon-media-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.75rem;
-    }
-
-    .featured-system-media.falcon-media-grid img {
-      width: 100%;
-      height: 220px;
-      object-fit: cover;
-      border-radius: 14px;
-    }
-
-    .featured-system-actions.falcon-actions {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-    }
-
-    .featured-system-actions .secondary-system-link {
-      opacity: 0.82;
-    }
-
-    @media (max-width: 720px) {
-      .featured-system-media.falcon-media-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .featured-system-media.falcon-media-grid img {
-        height: auto;
-      }
-    }
-
-
-    /* Interactive pathways */
-    .interactive-pathways {
-      position: relative;
-      overflow: hidden;
-    }
-
-    .interactive-pathways::before {
-      content: "";
-      position: absolute;
-      inset: 10% auto auto 50%;
-      width: min(760px, 90vw);
-      height: 420px;
-      transform: translateX(-50%);
-      background: radial-gradient(circle, rgba(230, 214, 197, 0.36), transparent 68%);
-      pointer-events: none;
-    }
-
-    .pathway-grid {
-      position: relative;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1rem;
-      margin-top: 1.5rem;
-    }
-
-    .pathway-card {
-      display: flex;
-      flex-direction: column;
-      min-height: 330px;
-      padding: clamp(1.2rem, 3vw, 2rem);
-      border: 1px solid rgba(23, 23, 23, 0.13);
-      border-radius: 24px;
-      background: rgba(255, 255, 255, 0.78);
-      box-shadow: 0 24px 65px rgba(50, 34, 21, 0.1);
-    }
-
-    .pathway-card--dark {
-      background: #171717;
-      color: #fff;
-    }
-
-    .pathway-card--dark .muted {
-      color: rgba(255, 255, 255, 0.7);
-    }
-
-    .pathway-label {
-      display: inline-flex;
-      align-self: flex-start;
-      padding: 0.5rem 0.7rem;
-      border-radius: 999px;
-      background: #e6d6c5;
-      color: #6f5138;
-      font-size: 0.72rem;
-      font-weight: 900;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    .pathway-card--dark .pathway-label {
-      background: rgba(255, 255, 255, 0.12);
-      color: #e7c9aa;
-    }
-
-    .pathway-card h3 {
-      margin: 1.2rem 0 0.75rem;
-      font-size: clamp(1.7rem, 3.5vw, 2.6rem);
-      line-height: 1;
-      letter-spacing: -0.04em;
-    }
-
-    .pathway-card p {
-      line-height: 1.75;
-    }
-
-    .pathway-list {
-      display: grid;
-      gap: 0.55rem;
-      margin: 1rem 0 1.4rem;
-      padding: 0;
-      list-style: none;
-      color: inherit;
-    }
-
-    .pathway-list li::before {
-      content: "✓";
-      margin-right: 0.55rem;
-      font-weight: 900;
-    }
-
-    .pathway-action {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      align-self: flex-start;
-      margin-top: auto;
-      padding: 0.85rem 1rem;
-      border-radius: 999px;
-      background: #171717;
-      color: #fff;
-      text-decoration: none;
-      font-weight: 900;
-    }
-
-    .pathway-card--dark .pathway-action {
-      background: #fff;
-      color: #171717;
-    }
-
-    .intelligence-model {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1rem;
-      margin-top: 1.4rem;
-    }
-
-    .intelligence-model article {
-      padding: 1.2rem;
-      border: 1px solid rgba(23, 23, 23, 0.13);
-      border-radius: 18px;
-      background: rgba(255, 255, 255, 0.68);
-    }
-
-    .intelligence-model strong {
-      display: block;
-      margin-bottom: 0.45rem;
-      font-size: 1.05rem;
-    }
-
-    .dual-callout-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-top: 1.2rem;
-    }
-
-    @media (max-width: 820px) {
-      .pathway-grid,
-      .intelligence-model {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    h2{
-      font-size: 3rem;
-    }
-.hero-cta-column {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.75rem;   /* controls the space between buttons */
-  margin-top: 1rem;
-}
-
-.launch-copy {
-  margin-top: .8rem;
-  margin-bottom: 1rem;  /* controls space above buttons */
-}
-
-.launch-lab-btn {
-  width: 320px;
-  margin-bottom: 2rem;
-
-}
-
-.enterprise-btn {
-  width: 320px;
-  margin-top: 1rem;
-  margin-bottom: 3rem;
-}
-
-
-  </style>
 
   <!-- Schema.org JSON-LD -->
   <script type="application/ld+json">
@@ -408,323 +181,25 @@
   }
   </script>
 
-  <script src="/js/cards.js"></script>
-
-  <!-- Tracking + counters -->
-  <script>
-    async function postTrack(event, props = {}) {
-      try {
-        await fetch("/track", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            event,
-            props,
-            path: window.location.pathname,
-            ts: Date.now()
-          }),
-          keepalive: true
-        });
-      } catch (e) {}
-    }
-
-    async function getJSON(url) {
-      const r = await fetch(url, { cache: "no-store" });
-      return await r.json();
-    }
-
-    document.addEventListener("DOMContentLoaded", async () => {
-      postTrack("home_view");
-
-      document
-        .querySelectorAll('a[href="/application-architect"], a[href="/experience-intelligence"]')
-        .forEach((link) => {
-          link.addEventListener("click", () => {
-            const destination = link.getAttribute("href");
-
-            postTrack("interactive_pathway_click", { destination });
-
-            if (typeof gtag === "function") {
-              gtag("event", "interactive_pathway_click", {
-                destination
-              });
-            }
-          });
-        });
-
-      try {
-        const stats = await getJSON("/stats");
-        const el = document.getElementById("homeViews");
-        if (el && typeof stats.homeViews !== "undefined") {
-          el.textContent = Number(stats.homeViews || 0).toLocaleString();
-        }
-      } catch (e) {}
-
-      document.addEventListener(
-        "click",
-        (e) => {
-          const a = e.target.closest && e.target.closest("a.store-link[data-appid]");
-          if (!a) return;
-
-          const appId = a.getAttribute("data-appid");
-          if (!appId) return;
-
-          postTrack("app_outclick", { appId });
-
-          try {
-            const el = document.querySelector(
-              '.appClicks[data-appid="' + CSS.escape(appId) + '"]'
-            );
-            if (el) {
-              const current = Number(String(el.textContent).replace(/,/g, "")) || 0;
-              el.textContent = (current + 1).toLocaleString();
-            }
-          } catch (err) {}
-        },
-        { capture: true }
-      );
-
-      const clickEls = Array.from(document.querySelectorAll(".appClicks[data-appid]"));
-      const uniqueAppIds = [
-        ...new Set(clickEls.map((x) => x.getAttribute("data-appid")).filter(Boolean)),
-      ];
-
-      await Promise.all(
-        uniqueAppIds.map(async (appId) => {
-          try {
-            const d = await getJSON("/app-stats?appId=" + encodeURIComponent(appId));
-            const clicks = Number(d.clicks || 0).toLocaleString();
-            document
-              .querySelectorAll('.appClicks[data-appid="' + CSS.escape(appId) + '"]')
-              .forEach((node) => {
-                node.textContent = clicks;
-              });
-          } catch (e) {}
-        })
-      );
-    });
-  </script>
-
-  <script>
-    document.addEventListener("DOMContentLoaded", () => {
-      const btn = document.querySelector(".cat-nav-burger");
-      const menu = document.getElementById("catMobileMenu");
-      if (!btn || !menu) return;
-
-      const closeMenu = () => {
-        menu.hidden = true;
-        btn.setAttribute("aria-expanded", "false");
-      };
-
-      const toggleMenu = () => {
-        const isOpen = !menu.hidden;
-        menu.hidden = isOpen;
-        btn.setAttribute("aria-expanded", String(!isOpen));
-      };
-
-      btn.addEventListener("click", toggleMenu);
-
-      menu.addEventListener("click", (e) => {
-        const a = e.target.closest("a");
-        if (a) closeMenu();
-      });
-
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") closeMenu();
-      });
-
-      window.addEventListener("resize", () => {
-        if (window.innerWidth > 720) closeMenu();
-      });
-    });
-  </script>
 </head>
 
 <body>
 <%
-  // -----------------------------
-  // DATA + HELPERS
-  // -----------------------------
-  const list = Array.isArray(apps) ? apps : Array.isArray(locals.apps) ? locals.apps : [];
+  // Portfolio data is prepared in server.js by buildPortfolioCatalog(apps).
+  const list = Array.isArray(apps) ? apps : [];
+  const navCategories = Array.isArray(categories) ? categories : [];
 
-  const norm = (s) => (s ?? "").toString().trim().toLowerCase();
-  const esc  = (s) => (s ?? "").toString();
+  const esc = (value) =>
+    (value ?? "").toString();
 
-  const slugify = (s) =>
-    norm(s)
+  const slugify = (value) =>
+    (value ?? "")
+      .toString()
+      .trim()
+      .toLowerCase()
       .replace(/&/g, "and")
       .replace(/[^a-z0-9]+/g, "-")
       .replace(/(^-|-$)/g, "");
-
-  // -----------------------------
-  // BUILD NAV CATEGORIES
-  // -----------------------------
-  const catLabelByKey = new Map();
-  for (const a of list) {
-    const raw = (a?.category ?? "").toString().trim();
-    if (!raw) continue;
-    const key = norm(raw);
-    if (!catLabelByKey.has(key)) catLabelByKey.set(key, raw);
-  }
-
-  const featuredCatKeys = new Set(
-    list
-      .filter(a => !!a?.featured && a?.category)
-      .map(a => norm(a.category))
-  );
-
-  const featuredLabels = [...catLabelByKey.entries()]
-    .filter(([key]) => featuredCatKeys.has(key))
-    .map(([_, label]) => label)
-    .sort((a, b) => a.localeCompare(b));
-
-  const otherLabels = [...catLabelByKey.entries()]
-    .filter(([key]) => !featuredCatKeys.has(key))
-    .map(([_, label]) => label)
-    .sort((a, b) => a.localeCompare(b));
-
-  const navCategories = [...featuredLabels, ...otherLabels].map((label) => ({
-    name: label,
-    slug: slugify(label),
-  }));
-
-  // -----------------------------
-  // FEATURED SYSTEMS + ARCHIVE DRAWERS
-  // -----------------------------
-  const titleHas = (app, terms = []) => {
-    const title = norm(app?.title);
-    const id = norm(app?.id);
-    const desc = norm(app?.description);
-    return terms.some(term => {
-      const x = norm(term);
-      return title.includes(x) || id.includes(x) || desc.includes(x);
-    });
-  };
-
-  const findSystem = (terms = []) => list.find(app => titleHas(app, terms));
-
-  const featuredSystems = [
-    {
-  label: "Distributed IoT Intelligence",
-  app: {
-    id: "project-falcon",
-    title: "Project Falcon",
-    description:
-      "A distributed IoT drone telemetry and command platform built during a focused two-day engineering sprint. Falcon connects a C++ drone client, MQTT messaging, a Node.js gateway, gRPC alert processing, MongoDB persistence, Socket.IO telemetry, Dockerized services, and two React interfaces.",
-
-    emphasis:
-      "A complete real-time platform that makes aircraft state, commands, health, and operational signals immediately understandable.",
-
-    icon: "/falcon-icon.png",
-    image: "/drone-falcon-dashboard.png",
-    secondaryImage: "/drone-console.png",
-
-    // Primary CTA
-    linkUrl: "https://project-falcon-iot.netlify.app/",
-    linkText: "Open Telemetry Dashboard",
-
-    // Secondary CTA
-    secondaryLinkUrl: "https://drone-console.netlify.app/",
-    secondaryLinkText: "Launch Drone Console",
-
-    
-
-    featured: true,
-
-    kpis: [
-      { value: "6", label: "Applications & Services" },
-      { value: "500 ms", label: "Telemetry Cadence" },
-      { value: "LIVE", label: "Distributed Platform" }
-    ],
-
-    tags: [
-      "C++",
-      "MQTT",
-      "gRPC",
-      "React",
-      "MongoDB",
-      "Docker"
-    ]
-  },
-
-  fallbackTitle: "Project Falcon",
-
-  fallbackDescription:
-    "Distributed IoT telemetry, command routing, operational dashboards, and drone-control infrastructure.",
-
-  fallbackLink: "https://project-falcon-iot.netlify.app/"
-},
-    {
-      label: "Automotive Intelligence",
-      app: findSystem(["Fan7", "The Technician", "Technician Intelligence"]),
-      fallbackTitle: "Fan7",
-      fallbackDescription: "Operational intelligence, customer retention, advisor engagement, and Shopmonkey-powered service department visibility.",
-      fallbackLink: "#apps"
-    },
-    {
-      label: "Connected Care",
-      app: findSystem(["BetaPulse", "Beta Pulse"]),
-      fallbackTitle: "BetaPulse",
-      fallbackDescription: "Human signal intelligence for connected care, practitioner visibility, and patient check-in storytelling.",
-      fallbackLink: "#apps"
-    },
-    {
-      label: "Environmental Telemetry",
-      app: findSystem(["Project Snowman", "Snowman"]),
-      fallbackTitle: "Project Snowman",
-      fallbackDescription: "IoT telemetry, emissions intelligence, sensor dashboards, and environmental monitoring infrastructure.",
-      fallbackLink: "#apps"
-    },
-    {
-      label: "Synchronization Infrastructure",
-      app: findSystem(["Sonic Syndicator", "Property Syndicator", "Syndicator"]),
-      fallbackTitle: "Sonic Syndicator",
-      fallbackDescription: "Production feed synchronization, data normalization, validation, and multi-platform property listing infrastructure.",
-      fallbackLink: "#apps"
-    }
-  ];
-
-  const archiveDrawers = [
-  {
-    title: "Operations Division",
-    note: "Workflow clarity, retention intelligence, business operations, and internal decision visibility.",
-    match: ["SaaS & Productivity", "Data & Analytics", "Finance & Automation", "Comparative"]
-  },
-  {
-    title: "Human Signals Lab",
-    note: "Care, diagnostics, check-ins, wellness signals, and human-state interfaces.",
-    match: ["Healthcare & Diagnostics"]
-  },
-  {
-    title: "Telemetry Bay",
-    note: "Hardware signals, environmental systems, dashboards, live sensor data, and field intelligence.",
-    match: ["Environmental & Telemetry", "Public Safety & Travel"]
-  },
-  {
-    title: "Creative Engine",
-    note: "AI creative tooling, music, media production, generative workflows, and storytelling systems.",
-    match: ["Creative & Media", "Media & Community", "Youtube App Connector", "youtube app connector"]
-  },
-  {
-    title: "Public Interfaces",
-    note: "Websites, brand systems, public portals, client-facing platforms, and civic tools.",
-    match: ["Brand & Web", "Civic & Public Interest Tools"]
-  },
-  {
-    title: "The Game Room",
-    note: "Games, simulations, Web3 experiments, playful builds, and future-facing interactive systems.",
-    match: ["Experimental & Explorations", "Gaming", "Web3 & Blockchain"]
-  }
-];
-
-  const drawerApps = (drawer) =>
-    list.filter(app => drawer.match.some(cat => norm(cat) === norm(app.category)));
-
-  const usedDrawerIds = new Set(
-    archiveDrawers.flatMap(drawer => drawerApps(drawer).map(app => app.id))
-  );
-
-  const uncategorizedArchive = list.filter(app => !usedDrawerIds.has(app.id));
 %>
 
 <%- include("partials/nav", { categories: navCategories }) %>
@@ -739,11 +214,11 @@
     <img src="/App_Intelligence.png" alt="App Intelligence company logo" class="logo" />
     <span class="system-status-pill">
       <span class="status-dot"></span>
-      Operational Intelligent Engineering Studio
+      Operational Intelligence Engineering Studio
     </span>
   </div>
 
-  <p class="eyebrow">Custom Software Development · Digital Intelligence · Operational Intelligence · Human Observation Layers </p>
+  <p class="eyebrow">Custom Software Development · Digital Intelligence · Operational Intelligence · Human Observation Layers</p>
 
   <h1 class="hero-title">Custom Software Development for Businesses That Need Clarity</h1>
 
@@ -774,7 +249,7 @@
   </a>
 
   <h3 class="launch-divider">
-      Or maybe you're building something much MORE...
+      Or maybe you’re building something much more...
   </h3>
 
   <a href="/application-architect"
@@ -1100,12 +575,11 @@
     <h2 class="section-title">We Show the Work</h2>
 
     <p class="muted">
-      Proof Over Promises. Every featured system below is live, engineered, and solving real problems. We show real systems.
+      Every featured system below is engineered, deployed, and built to solve a real problem.
     </p>
 
     <p class="muted">
-      Every project below is built, deployed, and functional — with real interfaces, real logic,
-      and real users in mind.
+      Explore real interfaces, real logic, and real production-minded engineering.
     </p>
 
     <p class="proof-highlight">
@@ -1259,7 +733,7 @@
   <!-- =================== SYSTEM ARCHIVE =================== -->
   <section class="section systems-archive-section" id="apps" aria-label="System archive">
     <p class="section-kicker">System Archive</p>
-    <h2 class="section-title">A Filing Cabinet For The Full Portfolio</h2>
+    <h2 class="section-title">A Filing Cabinet for the Full Portfolio</h2>
 
     <p class="muted lead-copy">
       The archive keeps the full body of work accessible without making every system compete for the same attention.
@@ -1268,7 +742,10 @@
 
     <div class="archive-cabinet">
       <% archiveDrawers.forEach(function(drawer, index){ 
-           const appsInDrawer = drawerApps(drawer);
+           const appsInDrawer = Array.isArray(drawer.apps)
+             ? drawer.apps
+             : [];
+
            if (!appsInDrawer.length) return;
       %>
         <details
@@ -1682,79 +1159,9 @@
     <p>&copy; 2026 appintelligence.ca All rights reserved.</p>
   </div>
 </footer>
-<script>
-  window.addEventListener("scroll", () => {
-    const nav = document.querySelector(".cat-nav-wrap");
 
-    if (!nav) return;
 
-    if (window.scrollY > 40) {
-      nav.classList.add("is-scrolled");
-    } else {
-      nav.classList.remove("is-scrolled");
-    }
-  });
-</script>
-<script>
-  const stateText = document.getElementById("siteStateText");
-  let lastScroll = 0;
-  let scrollBursts = 0;
-
-  window.addEventListener("scroll", () => {
-    const now = window.scrollY;
-    const speed = Math.abs(now - lastScroll);
-
-    if (speed > 80) scrollBursts++;
-    lastScroll = now;
-
-    if (!stateText) return;
-
-    if (scrollBursts > 6) {
-      stateText.textContent = "Reading Signal: Searching";
-    } else if (now > 600) {
-      stateText.textContent = "Reading Signal: Engaged";
-    } else {
-      stateText.textContent = "Reading Signal: Calm";
-    }
-
-    clearTimeout(window.__stateReset);
-    window.__stateReset = setTimeout(() => {
-      scrollBursts = 0;
-      if (stateText) stateText.textContent = "Reading Signal: Calm";
-    }, 2500);
-  });
-</script>
-<script>
-  const adminBtn = document.getElementById("adminAccessBtn");
-
-  if (adminBtn) {
-    adminBtn.addEventListener("click", async (e) => {
-      e.preventDefault();
-
-      const password = prompt("Enter admin password");
-
-      if (!password) return;
-
-      try {
-        const response = await fetch("/admin-login", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({ password }),
-        });
-
-        if (response.ok) {
-          window.location.href = "/admin";
-        } else {
-          alert("Incorrect password");
-        }
-      } catch (err) {
-        console.error("Admin login error:", err);
-        alert("Admin login failed");
-      }
-    });
-  }
-</script>
+<script src="/js/cards.js" defer></script>
+<script src="/js/home.js" defer></script>
 </body>
 </html>

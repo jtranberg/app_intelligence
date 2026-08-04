@@ -1,70 +1,124 @@
 // server.js
-const express = require("express");
-const mongoose = require("mongoose");
+const path = require("path");
+
 const cors = require("cors");
 const dotenv = require("dotenv");
-const path = require("path");
-const favicon = require("serve-favicon");
+const express = require("express");
 const session = require("express-session");
+const favicon = require("serve-favicon");
+const mongoose = require("mongoose");
 
 dotenv.config();
 
 const formRoutes = require("./routes/form");
 const trackRoutes = require("./routes/track");
+
 const apps = require("./data/apps");
+const {
+  buildPortfolioCatalog,
+} = require("./data/portfolioCatalog");
 
 const app = express();
+const PORT = process.env.PORT || 5000;
 
-const norm = (s) => (s ?? "").toString().trim().toLowerCase();
 
-const slugify = (s) =>
-  (s ?? "")
+// --------------------------------------------------
+// HELPERS
+// --------------------------------------------------
+
+const norm = (value) =>
+  (value ?? "")
     .toString()
     .trim()
-    .toLowerCase()
+    .toLowerCase();
+
+const slugify = (value) =>
+  norm(value)
     .replace(/&/g, "and")
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/(^-|-$)/g, "");
 
-function buildCategories(apps) {
+function buildCategories(appList = []) {
   const labelByKey = new Map();
 
-  for (const a of apps) {
-    const raw = (a.category ?? "").toString().trim();
-    if (!raw) continue;
+  for (const application of appList) {
+    const rawCategory = (application.category ?? "")
+      .toString()
+      .trim();
 
-    const key = norm(raw);
-    if (!labelByKey.has(key)) labelByKey.set(key, raw);
+    if (!rawCategory) {
+      continue;
+    }
+
+    const categoryKey = norm(rawCategory);
+
+    if (!labelByKey.has(categoryKey)) {
+      labelByKey.set(categoryKey, rawCategory);
+    }
   }
 
-  const featuredKeys = new Set(
-    apps.filter((a) => !!a.featured && a.category).map((a) => norm(a.category))
+  const featuredCategoryKeys = new Set(
+    appList
+      .filter(
+        (application) =>
+          Boolean(application.featured) &&
+          application.category
+      )
+      .map((application) =>
+        norm(application.category)
+      )
   );
 
-  const featured = [...labelByKey.entries()]
-    .filter(([key]) => featuredKeys.has(key))
-    .sort((a, b) => a[1].localeCompare(b[1]));
+  const featuredCategories = [...labelByKey.entries()]
+    .filter(([categoryKey]) =>
+      featuredCategoryKeys.has(categoryKey)
+    )
+    .sort((a, b) =>
+      a[1].localeCompare(b[1])
+    );
 
-  const rest = [...labelByKey.entries()]
-    .filter(([key]) => !featuredKeys.has(key))
-    .sort((a, b) => a[1].localeCompare(b[1]));
+  const remainingCategories = [...labelByKey.entries()]
+    .filter(
+      ([categoryKey]) =>
+        !featuredCategoryKeys.has(categoryKey)
+    )
+    .sort((a, b) =>
+      a[1].localeCompare(b[1])
+    );
 
-  return [...featured, ...rest].map(([_, name]) => ({
-    name,
-    slug: slugify(name),
+  return [
+    ...featuredCategories,
+    ...remainingCategories,
+  ].map(([, categoryName]) => ({
+    name: categoryName,
+    slug: slugify(categoryName),
   }));
 }
 
-const categories = buildCategories(apps);
 
-// View engine setup
+// --------------------------------------------------
+// BUILD HOMEPAGE DATA
+// --------------------------------------------------
+
+const portfolio = buildPortfolioCatalog(apps);
+const categories = buildCategories(portfolio.apps);
+
+
+// --------------------------------------------------
+// VIEW ENGINE
+// --------------------------------------------------
+
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
 
-// Needed for secure cookies on Render/proxy HTTPS
+// Needed for secure cookies behind Render/proxy HTTPS.
 app.set("trust proxy", 1);
 
-// CORS setup
+
+// --------------------------------------------------
+// CORS
+// --------------------------------------------------
+
 app.use(
   cors({
     origin: [
@@ -78,17 +132,25 @@ app.use(
   })
 );
 
-// Middleware
+
+// --------------------------------------------------
+// MIDDLEWARE
+// --------------------------------------------------
+
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// Session middleware
 app.use(
   session({
     name: "app_intelligence_admin",
-    secret: process.env.SESSION_SECRET || "change-this-session-secret",
+
+    secret:
+      process.env.SESSION_SECRET ||
+      "change-this-session-secret",
+
     resave: false,
     saveUninitialized: false,
+
     cookie: {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
@@ -98,42 +160,66 @@ app.use(
   })
 );
 
-// Static + favicon
-app.use(express.static(path.join(__dirname, "public")));
-app.use(favicon(path.join(__dirname, "public", "favicon.ico")));
 
-// Admin login
+// --------------------------------------------------
+// STATIC FILES
+// --------------------------------------------------
+
+app.use(
+  express.static(
+    path.join(__dirname, "public")
+  )
+);
+
+app.use(
+  favicon(
+    path.join(
+      __dirname,
+      "public",
+      "favicon.ico"
+    )
+  )
+);
+
+
+// --------------------------------------------------
+// ADMIN AUTHENTICATION
+// --------------------------------------------------
+
 app.post("/admin-login", (req, res) => {
   const { password } = req.body;
 
   if (!process.env.ADMIN_PASSWORD) {
     return res.status(500).json({
       success: false,
-      error: "Admin password is not configured.",
+      error:
+        "Admin password is not configured.",
     });
   }
 
-  if (password === process.env.ADMIN_PASSWORD) {
-    req.session.isAdmin = true;
-
-    return res.json({
-      success: true,
+  if (password !== process.env.ADMIN_PASSWORD) {
+    return res.status(401).json({
+      success: false,
+      error: "Invalid password.",
     });
   }
 
-  return res.status(401).json({
-    success: false,
-    error: "Invalid password.",
+  req.session.isAdmin = true;
+
+  return res.json({
+    success: true,
   });
 });
 
-app.get("/application-architect", (req, res) => {
-  res.render("applicationArchitect");
-});
-
-// Admin logout
 app.post("/admin-logout", (req, res) => {
-  req.session.destroy(() => {
+  req.session.destroy((error) => {
+    if (error) {
+      return res.status(500).json({
+        success: false,
+        error: "Unable to end admin session.",
+      });
+    }
+
     res.clearCookie("app_intelligence_admin");
 
     return res.json({
@@ -142,7 +228,6 @@ app.post("/admin-logout", (req, res) => {
   });
 });
 
-// Protect /admin, then forward to your existing admin route
 app.get("/admin", (req, res) => {
   if (!req.session.isAdmin) {
     return res.redirect("/");
@@ -151,28 +236,56 @@ app.get("/admin", (req, res) => {
   return res.redirect("/api/admin");
 });
 
-// Routes
+
+// --------------------------------------------------
+// API ROUTES
+// --------------------------------------------------
+
 app.use("/api", formRoutes);
 app.use("/", trackRoutes);
 
-// Pages
+
+// --------------------------------------------------
+// PAGE ROUTES
+// --------------------------------------------------
+
 app.get("/", (req, res) => {
   res.render("index", {
-    apps,
+    ...portfolio,
     categories,
   });
 });
 
-app.get("/fast-app-launch-lab", (req, res) => {
-  res.render("fastAppLaunchLab");
-});
+app.get(
+  "/application-architect",
+  (req, res) => {
+    res.render("applicationArchitect");
+  }
+);
 
-app.get("/intelligent-engineering", (req, res) => {
-  res.render("intelligentEngineering", {
-    apps,
-    categories,
-  });
-});
+app.get(
+  "/fast-app-launch-lab",
+  (req, res) => {
+    res.render("fastAppLaunchLab");
+  }
+);
+
+app.get(
+  "/intelligent-engineering",
+  (req, res) => {
+    res.render("intelligentEngineering", {
+      apps: portfolio.apps,
+      categories,
+    });
+  }
+);
+
+app.get(
+  "/experience-intelligence",
+  (req, res) => {
+    res.render("experienceIntelligence");
+  }
+);
 
 app.get("/submit", (req, res) => {
   res.render("submit");
@@ -182,21 +295,27 @@ app.get("/thank-you", (req, res) => {
   res.render("thank_you");
 });
 
-app.get("/experience-intelligence", (req, res) => {
-  res.render("experienceIntelligence");
-});
 
-const PORT = process.env.PORT || 5000;
+// --------------------------------------------------
+// DATABASE + SERVER STARTUP
+// --------------------------------------------------
 
 mongoose
   .connect(process.env.MONGO_URI)
   .then(() => {
-    console.log("✅ Connected to MongoDB");
+    console.log("Connected to MongoDB");
 
     app.listen(PORT, () => {
-      console.log(`🚀 Server running on http://localhost:${PORT}`);
+      console.log(
+        `Server running on http://localhost:${PORT}`
+      );
     });
   })
-  .catch((err) => {
-    console.error("MongoDB connection error:", err);
+  .catch((error) => {
+    console.error(
+      "MongoDB connection error:",
+      error
+    );
+
+    process.exitCode = 1;
   });

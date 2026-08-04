@@ -336,18 +336,7 @@ const apps = [
 },
 
 
-  //   {
-  //     id: "wall-st-portal",
-  //     title: "Wall ST. Portal",
-  //     category: "SaaS & Productivity",
-  //     tags: ["SaaS", "Docs", "Microservices"],
-  //     description: "Property management suite: tenant portals, secure document center, mailroom, admin dashboards.",
-  //     kpis: [
-  //       { value: "Multi-App", label: "Suite" },
-  //       { value: "Docs", label: "Center" },
-  //     ],
-  //     image: "/wall-st.png",
-  //   },
+  
 
   {
     id: "tenant-portal",
@@ -471,8 +460,8 @@ const apps = [
     featured: false,
   },
   {
-  id: "resume-hub",
-  title: "Resume Hub (ComeWorkForMe)",
+  id: "comework4me",
+  title: "comework4me",
   category: "Brand & Web",
   tags: ["Recruiting", "Portfolio", "UX"],
   description:
@@ -685,6 +674,59 @@ const apps = [
   linkUrl: "https://dodge-bomb.netlify.app/",
   linkText: "Play Game",
   image: "/dodge-bomb.png",
+},
+
+{
+  id: "project-falcon",
+  title: "Project Falcon",
+
+  category: "Environmental & Telemetry",
+
+  tags: [
+    "IoT",
+    "Telemetry",
+    "MQTT",
+    "gRPC",
+    "Docker",
+    "MongoDB",
+    "React",
+    "C++"
+  ],
+
+  description:
+    "A distributed IoT drone telemetry and command platform built during a focused engineering sprint. Falcon combines a C++ drone client, MQTT messaging, Node.js gateway services, gRPC alert processing, MongoDB persistence, Socket.IO telemetry, Dockerized infrastructure, and React dashboards into a complete operational intelligence platform.",
+
+  emphasis:
+    "Real-time telemetry, command routing, and operational visibility for distributed connected systems.",
+
+  icon: "/falcon-icon.png",
+
+  image: "/drone-falcon-dashboard.png",
+
+  secondaryImage: "/drone-console.png",
+
+  featured: true,
+
+  kpis: [
+    {
+      value: "6",
+      label: "Applications & Services"
+    },
+    {
+      value: "500 ms",
+      label: "Telemetry Cadence"
+    },
+    {
+      value: "LIVE",
+      label: "Distributed Platform"
+    }
+  ],
+
+  linkUrl: "https://project-falcon-iot.netlify.app/",
+  linkText: "Open Telemetry Dashboard",
+
+  secondaryLinkUrl: "https://drone-console.netlify.app/",
+  secondaryLinkText: "Launch Drone Console"
 },
 
 {

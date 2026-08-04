@@ -1,0 +1,228 @@
+/* public/styles/home.css */
+
+.featured-system-title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-top: 1rem;
+}
+
+.featured-system-title-row h3 {
+  margin: 0;
+}
+
+.featured-system-icon {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  border-radius: 12px;
+  flex: 0 0 auto;
+}
+
+.featured-system-media.falcon-media-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.featured-system-media.falcon-media-grid img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 14px;
+}
+
+.featured-system-actions.falcon-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.featured-system-actions .secondary-system-link {
+  opacity: 0.82;
+}
+
+.interactive-pathways {
+  position: relative;
+  overflow: hidden;
+}
+
+.interactive-pathways::before {
+  content: "";
+  position: absolute;
+  inset: 10% auto auto 50%;
+  width: min(760px, 90vw);
+  height: 420px;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    circle,
+    rgba(230, 214, 197, 0.36),
+    transparent 68%
+  );
+  pointer-events: none;
+}
+
+.pathway-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.pathway-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 330px;
+  padding: clamp(1.2rem, 3vw, 2rem);
+  border: 1px solid rgba(23, 23, 23, 0.13);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: 0 24px 65px rgba(50, 34, 21, 0.1);
+}
+
+.pathway-card--dark {
+  background: #171717;
+  color: #fff;
+}
+
+.pathway-card--dark .muted {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.pathway-label {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 0.5rem 0.7rem;
+  border-radius: 999px;
+  background: #e6d6c5;
+  color: #6f5138;
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.pathway-card--dark .pathway-label {
+  background: rgba(255, 255, 255, 0.12);
+  color: #e7c9aa;
+}
+
+.pathway-card h3 {
+  margin: 1.2rem 0 0.75rem;
+  font-size: clamp(1.7rem, 3.5vw, 2.6rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.pathway-card p {
+  line-height: 1.75;
+}
+
+.pathway-list {
+  display: grid;
+  gap: 0.55rem;
+  margin: 1rem 0 1.4rem;
+  padding: 0;
+  list-style: none;
+  color: inherit;
+}
+
+.pathway-list li::before {
+  content: "✓";
+  margin-right: 0.55rem;
+  font-weight: 900;
+}
+
+.pathway-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 0.85rem 1rem;
+  border-radius: 999px;
+  background: #171717;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 900;
+}
+
+.pathway-card--dark .pathway-action {
+  background: #fff;
+  color: #171717;
+}
+
+.intelligence-model {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.4rem;
+}
+
+.intelligence-model article {
+  padding: 1.2rem;
+  border: 1px solid rgba(23, 23, 23, 0.13);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.68);
+}
+
+.intelligence-model strong {
+  display: block;
+  margin-bottom: 0.45rem;
+  font-size: 1.05rem;
+}
+
+.dual-callout-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.2rem;
+}
+
+.hero-cta-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.launch-copy {
+  margin-top: 0.8rem;
+  margin-bottom: 1rem;
+}
+
+.launch-lab-btn {
+  width: 320px;
+  margin-bottom: 2rem;
+}
+
+.enterprise-btn {
+  width: 320px;
+  margin-top: 1rem;
+  margin-bottom: 3rem;
+}
+
+@media (max-width: 820px) {
+  .pathway-grid,
+  .intelligence-model {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .featured-system-media.falcon-media-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .featured-system-media.falcon-media-grid img {
+    height: auto;
+  }
+
+  .launch-lab-btn,
+  .enterprise-btn {
+    width: min(320px, 100%);
+  }
+}
