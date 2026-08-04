@@ -6,7 +6,9 @@
     try {
       await fetch("/track", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+        },
         body: JSON.stringify({
           event,
           props,
@@ -21,30 +23,149 @@
   }
 
   async function getJSON(url) {
-    const response = await fetch(url, { cache: "no-store" });
+    const response = await fetch(url, {
+      cache: "no-store",
+    });
 
     if (!response.ok) {
-      throw new Error(`Request failed with ${response.status}`);
+      throw new Error(
+        `Request failed with ${response.status}`,
+      );
     }
 
     return response.json();
   }
 
+  function initializeStreamingNavigation() {
+  const nav = document.querySelector(".cat-nav-wrap");
+  const stateText = document.getElementById("siteStateText");
+
+  if (!nav) {
+    console.error(
+      "Streaming navigation could not find .cat-nav-wrap",
+    );
+
+    return;
+  }
+
+  console.info("Streaming navigation initialized");
+
+  let lastScroll = 0;
+  let scrollBursts = 0;
+  let resetTimer = null;
+  let ticking = false;
+
+  const getScrollPosition = () =>
+    Math.max(
+      window.scrollY || 0,
+      document.documentElement.scrollTop || 0,
+      document.body.scrollTop || 0,
+    );
+
+  const updateNavigation = () => {
+    const currentScroll = getScrollPosition();
+    const speed = Math.abs(currentScroll - lastScroll);
+
+    nav.classList.toggle(
+      "is-scrolled",
+      currentScroll > 40,
+    );
+
+    if (speed > 80) {
+      scrollBursts += 1;
+    }
+
+    if (stateText) {
+      if (scrollBursts > 6) {
+        stateText.textContent =
+          "Reading Signal: Searching";
+      } else if (currentScroll > 600) {
+        stateText.textContent =
+          "Reading Signal: Engaged";
+      } else {
+        stateText.textContent =
+          "Reading Signal: Calm";
+      }
+    }
+
+    lastScroll = currentScroll;
+    ticking = false;
+
+    window.clearTimeout(resetTimer);
+
+    resetTimer = window.setTimeout(() => {
+      scrollBursts = 0;
+
+      if (stateText) {
+        stateText.textContent =
+          getScrollPosition() > 600
+            ? "Reading Signal: Engaged"
+            : "Reading Signal: Calm";
+      }
+    }, 2500);
+  };
+
+  const handleScroll = () => {
+    if (ticking) {
+      return;
+    }
+
+    ticking = true;
+
+    window.requestAnimationFrame(
+      updateNavigation,
+    );
+  };
+
+  updateNavigation();
+
+  window.addEventListener(
+    "scroll",
+    handleScroll,
+    {
+      passive: true,
+    },
+  );
+
+  document.addEventListener(
+    "scroll",
+    handleScroll,
+    {
+      passive: true,
+      capture: true,
+    },
+  );
+}
   function initializePathwayTracking() {
     document
       .querySelectorAll(
-        'a[href="/application-architect"], a[href="/experience-intelligence"]'
+        [
+          'a[href="/application-architect"]',
+          'a[href="/experience-intelligence"]',
+        ].join(","),
       )
       .forEach((link) => {
         link.addEventListener("click", () => {
-          const destination = link.getAttribute("href");
+          const destination =
+            link.getAttribute("href");
 
-          postTrack("interactive_pathway_click", { destination });
-
-          if (typeof window.gtag === "function") {
-            window.gtag("event", "interactive_pathway_click", {
+          postTrack(
+            "interactive_pathway_click",
+            {
               destination,
-            });
+            },
+          );
+
+          if (
+            typeof window.gtag === "function"
+          ) {
+            window.gtag(
+              "event",
+              "interactive_pathway_click",
+              {
+                destination,
+              },
+            );
           }
         });
       });
@@ -54,39 +175,69 @@
     document.addEventListener(
       "click",
       (event) => {
-        const link = event.target.closest?.(
-          "a.store-link[data-appid]"
-        );
+        const link =
+          event.target.closest?.(
+            "a.store-link[data-appid]",
+          );
 
-        if (!link) return;
+        if (!link) {
+          return;
+        }
 
-        const appId = link.getAttribute("data-appid");
-        if (!appId) return;
+        const appId =
+          link.getAttribute("data-appid");
 
-        postTrack("app_outclick", { appId });
+        if (!appId) {
+          return;
+        }
 
-        const counter = document.querySelector(
-          `.appClicks[data-appid="${CSS.escape(appId)}"]`
-        );
+        postTrack("app_outclick", {
+          appId,
+        });
+
+        const counter =
+          document.querySelector(
+            `.appClicks[data-appid="${CSS.escape(
+              appId,
+            )}"]`,
+          );
 
         if (counter) {
           const current =
-            Number(counter.textContent.replace(/,/g, "")) || 0;
-          counter.textContent = (current + 1).toLocaleString();
+            Number(
+              counter.textContent.replace(
+                /,/g,
+                "",
+              ),
+            ) || 0;
+
+          counter.textContent = (
+            current + 1
+          ).toLocaleString();
         }
       },
-      { capture: true }
+      {
+        capture: true,
+      },
     );
   }
 
   async function initializeCounters() {
     try {
       const stats = await getJSON("/stats");
-      const homeViews = document.getElementById("homeViews");
 
-      if (homeViews && typeof stats.homeViews !== "undefined") {
+      const homeViews =
+        document.getElementById(
+          "homeViews",
+        );
+
+      if (
+        homeViews &&
+        typeof stats.homeViews !==
+          "undefined"
+      ) {
         homeViews.textContent = Number(
-          stats.homeViews || 0
+          stats.homeViews || 0,
         ).toLocaleString();
       }
     } catch {
@@ -94,14 +245,20 @@
     }
 
     const elements = Array.from(
-      document.querySelectorAll(".appClicks[data-appid]")
+      document.querySelectorAll(
+        ".appClicks[data-appid]",
+      ),
     );
 
     const ids = [
       ...new Set(
         elements
-          .map((element) => element.getAttribute("data-appid"))
-          .filter(Boolean)
+          .map((element) =>
+            element.getAttribute(
+              "data-appid",
+            ),
+          )
+          .filter(Boolean),
       ),
     ];
 
@@ -109,14 +266,20 @@
       ids.map(async (appId) => {
         try {
           const data = await getJSON(
-            `/app-stats?appId=${encodeURIComponent(appId)}`
+            `/app-stats?appId=${encodeURIComponent(
+              appId,
+            )}`,
           );
 
-          const clicks = Number(data.clicks || 0).toLocaleString();
+          const clicks = Number(
+            data.clicks || 0,
+          ).toLocaleString();
 
           document
             .querySelectorAll(
-              `.appClicks[data-appid="${CSS.escape(appId)}"]`
+              `.appClicks[data-appid="${CSS.escape(
+                appId,
+              )}"]`,
             )
             .forEach((node) => {
               node.textContent = clicks;
@@ -124,131 +287,167 @@
         } catch {
           // Keep placeholder.
         }
-      })
+      }),
     );
   }
 
   function initializeMobileNavigation() {
-    const button = document.querySelector(".cat-nav-burger");
-    const menu = document.getElementById("catMobileMenu");
+    const button =
+      document.querySelector(
+        ".cat-nav-burger",
+      );
 
-    if (!button || !menu) return;
+    const menu =
+      document.getElementById(
+        "catMobileMenu",
+      );
+
+    if (!button || !menu) {
+      return;
+    }
 
     const closeMenu = () => {
       menu.hidden = true;
-      button.setAttribute("aria-expanded", "false");
-    };
 
-    button.addEventListener("click", () => {
-      const isOpen = !menu.hidden;
-      menu.hidden = isOpen;
-      button.setAttribute("aria-expanded", String(!isOpen));
-    });
-
-    menu.addEventListener("click", (event) => {
-      if (event.target.closest("a")) closeMenu();
-    });
-
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") closeMenu();
-    });
-
-    window.addEventListener("resize", () => {
-      if (window.innerWidth > 720) closeMenu();
-    });
-  }
-
-  function initializeStickyNavigation() {
-    const navigation = document.querySelector(".cat-nav-wrap");
-    if (!navigation) return;
-
-    const update = () => {
-      navigation.classList.toggle(
-        "is-scrolled",
-        window.scrollY > 40
+      button.setAttribute(
+        "aria-expanded",
+        "false",
       );
     };
 
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-  }
+    button.addEventListener(
+      "click",
+      () => {
+        const isOpen = !menu.hidden;
 
-  function initializeReadingSignal() {
-    const stateText = document.getElementById("siteStateText");
-    if (!stateText) return;
+        menu.hidden = isOpen;
 
-    let lastScroll = window.scrollY;
-    let bursts = 0;
-    let resetTimer;
+        button.setAttribute(
+          "aria-expanded",
+          String(!isOpen),
+        );
+      },
+    );
+
+    menu.addEventListener(
+      "click",
+      (event) => {
+        if (
+          event.target.closest("a")
+        ) {
+          closeMenu();
+        }
+      },
+    );
+
+    document.addEventListener(
+      "keydown",
+      (event) => {
+        if (event.key === "Escape") {
+          closeMenu();
+        }
+      },
+    );
 
     window.addEventListener(
-      "scroll",
+      "resize",
       () => {
-        const current = window.scrollY;
-        const speed = Math.abs(current - lastScroll);
-
-        if (speed > 80) bursts += 1;
-        lastScroll = current;
-
-        if (bursts > 6) {
-          stateText.textContent = "Reading Signal: Searching";
-        } else if (current > 600) {
-          stateText.textContent = "Reading Signal: Engaged";
-        } else {
-          stateText.textContent = "Reading Signal: Calm";
+        if (
+          window.innerWidth > 720
+        ) {
+          closeMenu();
         }
-
-        window.clearTimeout(resetTimer);
-
-        resetTimer = window.setTimeout(() => {
-          bursts = 0;
-          stateText.textContent = "Reading Signal: Calm";
-        }, 2500);
       },
-      { passive: true }
     );
   }
 
   function initializeAdminAccess() {
-    const button = document.getElementById("adminAccessBtn");
-    if (!button) return;
+    const button =
+      document.getElementById(
+        "adminAccessBtn",
+      );
 
-    button.addEventListener("click", async (event) => {
-      event.preventDefault();
+    if (!button) {
+      return;
+    }
 
-      const password = window.prompt("Enter admin password");
-      if (!password) return;
+    button.addEventListener(
+      "click",
+      async (event) => {
+        event.preventDefault();
 
-      try {
-        const response = await fetch("/admin-login", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ password }),
-        });
+        const password =
+          window.prompt(
+            "Enter admin password",
+          );
 
-        if (!response.ok) {
-          window.alert("Incorrect password");
+        if (!password) {
           return;
         }
 
-        window.location.href = "/admin";
-      } catch (error) {
-        console.error("Admin login error:", error);
-        window.alert("Admin login failed");
-      }
-    });
+        try {
+          const response = await fetch(
+            "/admin-login",
+            {
+              method: "POST",
+              headers: {
+                "Content-Type":
+                  "application/json",
+              },
+              body: JSON.stringify({
+                password,
+              }),
+            },
+          );
+
+          if (!response.ok) {
+            window.alert(
+              "Incorrect password",
+            );
+
+            return;
+          }
+
+          window.location.href =
+            "/admin";
+        } catch (error) {
+          console.error(
+            "Admin login error:",
+            error,
+          );
+
+          window.alert(
+            "Admin login failed",
+          );
+        }
+      },
+    );
   }
 
-  document.addEventListener("DOMContentLoaded", async () => {
-    postTrack("home_view");
+async function initializeHomePage() {
+  console.info("App Intelligence home.js loaded");
 
-    initializePathwayTracking();
-    initializeOutclickTracking();
-    initializeMobileNavigation();
-    initializeStickyNavigation();
-    initializeReadingSignal();
-    initializeAdminAccess();
+  postTrack("home_view");
 
-    await initializeCounters();
-  });
+  initializePathwayTracking();
+  initializeOutclickTracking();
+  initializeMobileNavigation();
+  initializeStreamingNavigation();
+  initializeAdminAccess();
+
+  await initializeCounters();
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener(
+    "DOMContentLoaded",
+    initializeHomePage,
+    {
+      once: true,
+    },
+  );
+} else {
+  initializeHomePage();
+}
+
 })();
