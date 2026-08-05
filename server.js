@@ -295,6 +295,10 @@ app.get("/thank-you", (req, res) => {
   res.render("thank_you");
 });
 
+app.get("/engineering-journal", (req, res) => {
+  res.render("engineeringJournal");
+});
+
 
 // --------------------------------------------------
 // DATABASE + SERVER STARTUP

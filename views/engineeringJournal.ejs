@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Engineering Journal | Software Architecture, AI and Observability | App Intelligence</title>
+  <meta
+    name="description"
+    content="The App Intelligence Engineering Journal explores software architecture, AI integration, observability, operational intelligence, SaaS engineering, and lessons from production systems."
+  />
+  <link rel="canonical" href="https://appintelligence.ca/engineering-journal" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="author" content="App Intelligence" />
+
+  <meta property="og:title" content="Engineering Journal | App Intelligence" />
+  <meta
+    property="og:description"
+    content="Architecture, AI, observability, and production engineering notes from App Intelligence."
+  />
+  <meta property="og:url" content="https://appintelligence.ca/engineering-journal" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="App Intelligence" />
+  <meta property="og:image" content="https://appintelligence.ca/App_Intelligence.png" />
+  <meta property="og:locale" content="en_CA" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Engineering Journal | App Intelligence" />
+  <meta
+    name="twitter:description"
+    content="Real production lessons in software architecture, AI, observability, SaaS, and operational intelligence."
+  />
+  <meta name="twitter:image" content="https://appintelligence.ca/App_Intelligence.png" />
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2B8M9P69ZG"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-2B8M9P69ZG');
+  </script>
+
+  <link rel="stylesheet" href="/styles/styles.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "@id": "https://appintelligence.ca/engineering-journal#blog",
+    "url": "https://appintelligence.ca/engineering-journal",
+    "name": "App Intelligence Engineering Journal",
+    "description": "Software architecture, AI integration, observability, operational intelligence, SaaS engineering, and lessons from production systems.",
+    "inLanguage": "en-CA",
+    "publisher": {
+      "@type": "Organization",
+      "name": "App Intelligence",
+      "url": "https://appintelligence.ca/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://appintelligence.ca/App_Intelligence.png"
+      }
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Jay Tranberg",
+      "url": "https://www.jaytranberg.com/"
+    },
+    "blogPost": [
+      {
+        "@type": "BlogPosting",
+        "@id": "https://appintelligence.ca/engineering-journal#application-intelligence-explained",
+        "headline": "Application Intelligence Explained",
+        "url": "https://appintelligence.ca/engineering-journal#application-intelligence-explained",
+        "description": "An introduction to application intelligence, the Human Observation Layer, and software that communicates operational meaning.",
+        "datePublished": "2026-08-05",
+        "dateModified": "2026-08-05",
+        "inLanguage": "en-CA",
+        "author": {
+          "@type": "Person",
+          "name": "Jay Tranberg",
+          "url": "https://www.jaytranberg.com/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "App Intelligence",
+          "url": "https://appintelligence.ca/"
+        },
+        "mainEntityOfPage": "https://appintelligence.ca/engineering-journal"
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    .journal-hero {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .journal-hero .hero-copy {
+      max-width: 820px;
+    }
+
+    .journal-signal-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.7rem;
+      margin-top: 1.8rem;
+    }
+
+    .journal-signal {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.55rem 0.85rem;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+    }
+
+    .journal-signal::before {
+      content: "";
+      width: 0.45rem;
+      height: 0.45rem;
+      flex: 0 0 auto;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: 0.8;
+    }
+
+    .journal-editorial-note {
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    /* =========================================================
+       PUBLISHED JOURNAL ARTICLE
+       ========================================================= */
+    .journal-article-section {
+      scroll-margin-top: 8rem;
+    }
+
+    .journal-article {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .journal-article-header {
+      padding-bottom: 2rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .journal-article-header .section-title {
+      max-width: 900px;
+      margin-left: 0;
+      text-align: left;
+    }
+
+    .journal-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem 1.1rem;
+      margin: 1.2rem 0 0;
+      font-size: 0.86rem;
+      opacity: 0.78;
+    }
+
+    .journal-meta span {
+      position: relative;
+    }
+
+    .journal-meta span:not(:last-child)::after {
+      content: "•";
+      position: absolute;
+      right: -0.72rem;
+      opacity: 0.45;
+    }
+
+    .journal-article-body {
+      max-width: 820px;
+      margin: 0 auto;
+      padding-top: 2.25rem;
+    }
+
+    .journal-article-body p,
+    .journal-article-body li {
+      font-size: 1.04rem;
+      line-height: 1.85;
+    }
+
+    .journal-article-body h3 {
+      margin: 3.2rem 0 1rem;
+      font-size: clamp(1.55rem, 3vw, 2.2rem);
+      line-height: 1.2;
+    }
+
+    .journal-article-body h4 {
+      margin: 0 0 0.65rem;
+      font-size: 1.08rem;
+      line-height: 1.35;
+    }
+
+    .journal-article-lead {
+      font-size: clamp(1.16rem, 2.2vw, 1.36rem) !important;
+      line-height: 1.75 !important;
+    }
+
+    .journal-question-grid,
+    .journal-comparison-grid,
+    .journal-example-grid {
+      display: grid;
+      gap: 1rem;
+      margin: 1.6rem 0 2rem;
+    }
+
+    .journal-question-grid,
+    .journal-comparison-grid,
+    .journal-example-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .journal-question-card,
+    .journal-comparison-card,
+    .journal-example-card,
+    .journal-card,
+    .journal-topic-card,
+    .journal-writing-card {
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 1rem;
+      background: rgba(255, 255, 255, 0.035);
+    }
+
+    .journal-question-card,
+    .journal-comparison-card,
+    .journal-example-card {
+      padding: 1.25rem;
+    }
+
+    .journal-question-card strong,
+    .journal-question-card span {
+      display: block;
+    }
+
+    .journal-question-card span {
+      margin-top: 0.45rem;
+      opacity: 0.75;
+      line-height: 1.55;
+    }
+
+    .journal-card-label {
+      display: inline-flex;
+      width: fit-content;
+      margin-bottom: 1rem;
+      padding: 0.4rem 0.68rem;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .journal-article-quote {
+      margin: 2.2rem 0;
+      padding: 1.5rem;
+      border-left: 3px solid currentColor;
+      background: rgba(255, 255, 255, 0.035);
+      font-size: clamp(1.2rem, 2.5vw, 1.55rem);
+      line-height: 1.55;
+    }
+
+    .journal-article-list {
+      padding-left: 1.35rem;
+    }
+
+    .journal-article-list li {
+      margin-bottom: 0.8rem;
+    }
+
+    .journal-article-closing {
+      margin-top: 3rem;
+      padding: 1.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 1rem;
+      background: rgba(255, 255, 255, 0.035);
+    }
+
+    /* =========================================================
+       EDITORIAL ROADMAP
+       ========================================================= */
+    .journal-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .journal-card {
+      min-height: 290px;
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .journal-card h3 {
+      margin: 0 0 0.75rem;
+      font-size: 1.28rem;
+      line-height: 1.25;
+    }
+
+    .journal-card p {
+      margin-bottom: 1rem;
+    }
+
+    .journal-card-footer {
+      margin-top: auto;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .journal-coming-soon {
+      display: inline-flex;
+      padding: 0.42rem 0.65rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.055);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .journal-topics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .journal-topic-card {
+      padding: 1.25rem;
+    }
+
+    .journal-topic-card h3 {
+      margin: 0 0 0.55rem;
+    }
+
+    .journal-writing-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 620px);
+      gap: 1rem;
+    }
+
+    .journal-writing-card {
+      padding: 1.3rem;
+    }
+
+    .journal-progress {
+      height: 0.4rem;
+      margin-top: 1rem;
+      overflow: hidden;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.075);
+    }
+
+    .journal-progress span {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: currentColor;
+      opacity: 0.72;
+    }
+
+    @media (max-width: 980px) {
+      .journal-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .journal-topics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      .journal-question-grid,
+      .journal-comparison-grid,
+      .journal-example-grid,
+      .journal-grid,
+      .journal-topics-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .journal-article-header .section-title {
+        text-align: left;
+      }
+
+      .journal-meta {
+        flex-direction: column;
+        gap: 0.4rem;
+      }
+
+      .journal-meta span::after {
+        display: none;
+      }
+
+      .journal-card-footer {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<%- include("partials/nav") %>
+
+<header class="hero hero-intelligence journal-hero">
+  <div class="hero-background-grid" aria-hidden="true"></div>
+  <div class="hero-orb hero-orb-a" aria-hidden="true"></div>
+  <div class="hero-orb hero-orb-b" aria-hidden="true"></div>
+
+  <p class="eyebrow">App Intelligence Publication</p>
+
+  <h1 class="hero-title">Engineering Journal</h1>
+
+  <h2 class="hero-subtitle">
+    Architecture. Intelligence. Production lessons.
+  </h2>
+
+  <p class="proof-highlight">
+    A working record of how intelligent software is designed, built, observed, and improved.
+  </p>
+
+  <p class="hero-copy">
+    The Engineering Journal documents software architecture, AI integration,
+    operational intelligence, observability, product strategy, and the decisions
+    behind real production systems.
+  </p>
+
+  <div class="journal-signal-row" aria-label="Journal topics">
+    <span class="journal-signal">Software Architecture</span>
+    <span class="journal-signal">AI Integration</span>
+    <span class="journal-signal">Observability</span>
+    <span class="journal-signal">Production SaaS</span>
+  </div>
+
+  <div class="hero-mini-logo" aria-hidden="true">
+    <img src="/App_Intelligence.png" alt="" />
+  </div>
+</header>
+
+<main class="container">
+  <section class="section proof-section">
+    <p class="section-kicker">Editorial Purpose</p>
+    <h2 class="section-title">Engineering Knowledge From Systems That Actually Run</h2>
+
+    <div class="journal-editorial-note">
+      <p class="proof-highlight">
+        This is not a collection of generic technology commentary.
+      </p>
+
+      <p class="muted lead-copy">
+        It is a practical publication built from architecture decisions, production deployments,
+        synchronization work, telemetry systems, AI-assisted workflows, operational failures,
+        and the continuous work of making software easier for people to understand.
+      </p>
+    </div>
+  </section>
+
+  
+  <section
+    class="section journal-article-section"
+    id="application-intelligence-explained"
+    aria-labelledby="application-intelligence-title"
+  >
+    <article class="journal-article">
+      <header class="journal-article-header">
+        <p class="section-kicker">Engineering Journal · Issue 001</p>
+
+        <h2 class="section-title" id="application-intelligence-title">
+          Application Intelligence Explained
+        </h2>
+
+        <p class="proof-highlight">
+          What happens when software begins to explain what it is doing,
+          why it matters, and where human attention should go next?
+        </p>
+
+        <div class="journal-meta">
+          <span>By Jay Tranberg</span>
+          <span>August 5, 2026</span>
+          <span>Application Intelligence</span>
+          <span>10 minute read</span>
+        </div>
+      </header>
+
+      <div class="journal-article-body">
+        <p class="journal-article-lead">
+          Most applications are built to store information, process requests,
+          automate tasks, and display results. They may work perfectly from a
+          technical perspective while still leaving people uncertain about what
+          is happening inside the system.
+        </p>
+
+        <p>
+          Application intelligence begins where traditional application
+          development often stops. It gives software the ability to communicate
+          operational state, explain meaningful change, expose friction, and
+          support better decisions.
+        </p>
+
+        <h3>Software Usually Reports Activity, Not Meaning</h3>
+
+        <p>
+          A conventional application might tell you that a job completed, a
+          request failed, a record changed, or an endpoint returned an error.
+          Those facts are useful, but they do not necessarily create
+          understanding.
+        </p>
+
+        <p>People still need to answer the questions that matter:</p>
+
+        <div class="journal-question-grid">
+          <div class="journal-question-card">
+            <strong>What changed?</strong>
+            <span>Identify the event, transition, or condition that moved.</span>
+          </div>
+
+          <div class="journal-question-card">
+            <strong>Why does it matter?</strong>
+            <span>Translate technical activity into operational meaning.</span>
+          </div>
+
+          <div class="journal-question-card">
+            <strong>Can we trust the signal?</strong>
+            <span>Expose confidence, reliability, and data quality.</span>
+          </div>
+
+          <div class="journal-question-card">
+            <strong>What needs attention?</strong>
+            <span>Direct people toward risk, friction, or opportunity.</span>
+          </div>
+        </div>
+
+        <h3>The Human Observation Layer</h3>
+
+        <p>
+          App Intelligence describes this missing capability as the
+          <strong>Human Observation Layer</strong>.
+        </p>
+
+        <p>
+          The technical layer stores data and executes logic. The presentation
+          layer displays information. The Human Observation Layer sits between
+          software behaviour and human decision-making.
+        </p>
+
+        <p>
+          It transforms logs, telemetry, events, diagnostics, workflow movement,
+          AI reasoning, and system health into context people can understand and
+          act upon.
+        </p>
+
+        <blockquote class="journal-article-quote">
+          Application intelligence turns system activity into human-readable
+          operational understanding.
+        </blockquote>
+
+        <h3>Application Intelligence Is Not Business Intelligence</h3>
+
+        <p>
+          Business intelligence usually looks backward. It aggregates historical
+          information into reports, trends, and executive dashboards.
+        </p>
+
+        <p>
+          Application intelligence is closer to the live system. It observes how
+          the application is behaving now, how work is moving, where confidence
+          is changing, and what may require intervention.
+        </p>
+
+        <div class="journal-comparison-grid">
+          <div class="journal-comparison-card">
+            <span class="journal-card-label">Business Intelligence</span>
+            <h4>What happened across the business?</h4>
+            <p>
+              Historical reporting, aggregated metrics, trends, and business
+              performance analysis.
+            </p>
+          </div>
+
+          <div class="journal-comparison-card">
+            <span class="journal-card-label">Application Intelligence</span>
+            <h4>What is the system communicating right now?</h4>
+            <p>
+              Operational state, workflow movement, trust signals, anomalies,
+              friction, and decision support.
+            </p>
+          </div>
+        </div>
+
+        <h3>What an Intelligent Application Should Reveal</h3>
+
+        <p>
+          An intelligent application should help people understand more than
+          whether a feature technically succeeded.
+        </p>
+
+        <ul class="journal-article-list">
+          <li>
+            <strong>Health:</strong> Is the system stable, degraded, delayed, or
+            unavailable?
+          </li>
+          <li>
+            <strong>Confidence:</strong> How reliable is the information being
+            presented?
+          </li>
+          <li>
+            <strong>Momentum:</strong> Is work moving normally or beginning to
+            stall?
+          </li>
+          <li>
+            <strong>Friction:</strong> Where are users, workflows, or services
+            slowing down?
+          </li>
+          <li>
+            <strong>Change:</strong> What meaningful event occurred, and what did
+            it affect?
+          </li>
+          <li>
+            <strong>Attention:</strong> What deserves human review or action?
+          </li>
+        </ul>
+
+        <h3>Examples From Production Systems</h3>
+
+        <p>
+          This approach is already visible across App Intelligence systems.
+        </p>
+
+        <div class="journal-example-grid">
+          <article class="journal-example-card">
+            <h4>Observation Lounge</h4>
+            <p>
+              Converts health checks, response times, incidents, and service
+              transitions into readable operational state.
+            </p>
+          </article>
+
+          <article class="journal-example-card">
+            <h4>Project Falcon</h4>
+            <p>
+              Turns distributed drone telemetry, commands, battery state,
+              position, and alerts into a real-time operational picture.
+            </p>
+          </article>
+
+          <article class="journal-example-card">
+            <h4>Wall Financial Syndicator</h4>
+            <p>
+              Makes synchronization health, validation, feed performance, and
+              listing movement visible and verifiable.
+            </p>
+          </article>
+
+          <article class="journal-example-card">
+            <h4>Fan7</h4>
+            <p>
+              Surfaces customer activity, technician performance, workflow
+              movement, and operational signals from automotive systems.
+            </p>
+          </article>
+
+          <article class="journal-example-card">
+            <h4>Dave Hall's Prospector</h4>
+            <p>
+              Transforms large-scale athlete records into searchable, enriched,
+              and understandable prospect intelligence.
+            </p>
+          </article>
+        </div>
+
+        <h3>Why This Matters to a Business</h3>
+
+        <p>
+          Software becomes more valuable when people can understand it without
+          depending on an engineer to interpret every log, failure, delay, or
+          anomaly.
+        </p>
+
+        <p>
+          Application intelligence can reduce uncertainty, shorten response time,
+          improve trust, expose workflow problems earlier, and create a clearer
+          connection between technical systems and business operations.
+        </p>
+
+        <p>
+          The goal is not to add more dashboards. The goal is to make the system
+          communicate meaning.
+        </p>
+
+        <h3>How to Begin</h3>
+
+        <p>
+          Application intelligence does not require rebuilding an entire platform.
+          It can begin with a focused set of questions:
+        </p>
+
+        <ol class="journal-article-list">
+          <li>What operational state matters most to the people using the system?</li>
+          <li>Which events or changes currently create uncertainty?</li>
+          <li>Where are logs or raw metrics failing to communicate meaning?</li>
+          <li>What signals would help someone make a better decision?</li>
+          <li>Which actions should remain human-controlled?</li>
+        </ol>
+
+        <p>
+          From there, telemetry, workflow events, diagnostics, AI assistance, and
+          interface design can be organized into a Human Observation Layer.
+        </p>
+
+        <div class="journal-article-closing">
+          <p class="proof-highlight">
+            The next generation of software will not only perform work.
+            It will help people understand work.
+          </p>
+
+          <p>That is the purpose of application intelligence.</p>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="section" aria-labelledby="journal-articles-title">
+    <p class="section-kicker">Upcoming Publications</p>
+    <h2 class="section-title" id="journal-articles-title">Research in Progress</h2>
+
+    <p class="muted lead-copy">
+      The next journal series is being developed around the questions
+      clients, product teams, and software leaders are already asking.
+    </p>
+
+    <div class="journal-grid">
+
+      <article class="journal-card" id="architecture">
+        <span class="journal-card-label">Software Architecture</span>
+        <h3>How We Build Production SaaS Platforms</h3>
+        <p class="muted">
+          A practical look at services, APIs, data boundaries, authentication,
+          deployment, observability, and the trade-offs behind maintainable platforms.
+        </p>
+        <div class="journal-card-footer">
+          <span class="journal-coming-soon">Coming Soon</span>
+          <span class="muted">Architecture</span>
+        </div>
+      </article>
+
+      <article class="journal-card" id="rapid-development">
+        <span class="journal-card-label">Rapid Development</span>
+        <h3>What Can Be Built in One Focused Day?</h3>
+        <p class="muted">
+          A realistic guide to focused applications, small operational tools,
+          prototypes, and the discipline required to ship quickly without pretending scope is unlimited.
+        </p>
+        <div class="journal-card-footer">
+          <span class="journal-coming-soon">Coming Soon</span>
+          <span class="muted">Fast App Launch Lab</span>
+        </div>
+      </article>
+
+      <article class="journal-card" id="observability">
+        <span class="journal-card-label">Observability</span>
+        <h3>Why Production Software Should Explain Itself</h3>
+        <p class="muted">
+          Logs and dashboards are only the beginning. Good operational software
+          converts technical behaviour into readable context and confident action.
+        </p>
+        <div class="journal-card-footer">
+          <span class="journal-coming-soon">Coming Soon</span>
+          <span class="muted">Human Observation Layer</span>
+        </div>
+      </article>
+
+      <article class="journal-card" id="ai-engineering">
+        <span class="journal-card-label">AI Engineering</span>
+        <h3>AI Integration for Existing Business Software</h3>
+        <p class="muted">
+          Where AI creates real value: search, summaries, routing, enrichment,
+          decision support, and carefully designed human-in-the-loop workflows.
+        </p>
+        <div class="journal-card-footer">
+          <span class="journal-coming-soon">Coming Soon</span>
+          <span class="muted">Practical AI</span>
+        </div>
+      </article>
+
+      <article class="journal-card" id="saas">
+        <span class="journal-card-label">Business Software</span>
+        <h3>How Much Does Custom Software Cost in Canada?</h3>
+        <p class="muted">
+          A clear explanation of scope, risk, integrations, security, delivery,
+          maintenance, and why responsible estimates begin with understanding the system.
+        </p>
+        <div class="journal-card-footer">
+          <span class="journal-coming-soon">Coming Soon</span>
+          <span class="muted">Buyer Guide</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section philosophy-section">
+    <p class="section-kicker">Core Subjects</p>
+    <h2 class="section-title">A Journal Organized Around Real Engineering Work</h2>
+
+    <div class="journal-topics-grid">
+      <article class="journal-topic-card">
+        <h3>Application Intelligence</h3>
+        <p class="muted">
+          Observable workflows, operational state, decision support, and systems that communicate meaning.
+        </p>
+      </article>
+
+      <article class="journal-topic-card">
+        <h3>Architecture</h3>
+        <p class="muted">
+          APIs, services, data boundaries, event-driven systems, deployment, reliability, and scale.
+        </p>
+      </article>
+
+      <article class="journal-topic-card">
+        <h3>AI Development</h3>
+        <p class="muted">
+          AI-assisted workflows, enrichment, search, orchestration, safeguards, and useful automation.
+        </p>
+      </article>
+
+      <article class="journal-topic-card">
+        <h3>Product Strategy</h3>
+        <p class="muted">
+          Scope, rapid validation, internal tools, SaaS design, commercial intent, and production delivery.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <p class="section-kicker">Currently Writing</p>
+    <h2 class="section-title">The Next Signals</h2>
+
+    <div class="journal-writing-grid">
+
+      <article class="journal-writing-card">
+        <span class="journal-card-label">Next Article</span>
+        <h3>Custom Software Cost in Canada</h3>
+        <p class="muted">
+          Building a useful buyer's guide around scope, complexity, integrations, and delivery risk.
+        </p>
+        <div class="journal-progress" aria-label="Article research is 40 percent complete">
+          <span style="width: 40%"></span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section proof-section">
+    <p class="section-kicker">Build With App Intelligence</p>
+    <h2 class="section-title">Turn an Idea Into an Understandable System</h2>
+
+    <p class="proof-highlight">
+      Read the engineering thinking. Then use it to shape a real product.
+    </p>
+
+    <p class="muted lead-copy">
+      Start with a focused one-day application, map a larger platform through the
+      Application Architect, or explore the systems already running in production.
+    </p>
+
+    <div class="hero-cta hero-cta-row">
+      <a href="/fast-app-launch-lab" class="contact primary-cta">Launch a Focused App</a>
+      <a href="/application-architect" class="contact secondary-cta">Build an Application Blueprint</a>
+      <a href="/#apps" class="contact secondary-cta">Explore Systems</a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h3 class="footer-logo">App Intelligence</h3>
+      <p class="muted">
+        Systems that explain themselves. Operational intelligence, observable workflows,
+        AI orchestration, synchronization infrastructure, and human-readable data experiences.
+      </p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <ul class="footer-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/#apps">Live Systems</a></li>
+        <li><a href="/#services">Services</a></li>
+        <li><a href="/intelligent-engineering">Intelligent Engineering</a></li>
+        <li><a href="/engineering-journal">Engineering Journal</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul class="footer-links">
+        <li><a href="/submit">Start a Project</a></li>
+        <li>
+          <a href="https://www.jaytranberg.com/" target="_blank" rel="noopener">
+            Portfolio
+          </a>
+        </li>
+        <li><a href="#" id="adminAccessBtn">Admin Access</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-divider"></div>
+
+  <div class="footer-bottom">
+    <p>&copy; 2026 appintelligence.ca All rights reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>
