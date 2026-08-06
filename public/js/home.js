@@ -451,3 +451,24 @@ if (document.readyState === "loading") {
 }
 
 })();
+
+   const policyTrigger = document.querySelector(".footer-policy-trigger");
+const policyLinks = document.querySelector(".footer-policy-links");
+
+if (policyTrigger && policyLinks) {
+  policyTrigger.addEventListener("click", () => {
+    const isOpen = policyTrigger.getAttribute("aria-expanded") === "true";
+
+    policyTrigger.setAttribute("aria-expanded", String(!isOpen));
+    policyLinks.classList.toggle("is-open", !isOpen);
+  });
+
+  document.addEventListener("click", (event) => {
+    const policyMenu = event.target.closest(".footer-policy-menu");
+
+    if (!policyMenu) {
+      policyTrigger.setAttribute("aria-expanded", "false");
+      policyLinks.classList.remove("is-open");
+    }
+  });
+}

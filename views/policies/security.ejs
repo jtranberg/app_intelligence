@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Security Policy | App Intelligence</title>
+  <meta name="description" content="The security principles that guide App Intelligence website and software work." />
+  <link rel="canonical" href="https://appintelligence.ca/policies/security" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="author" content="App Intelligence" />
+
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2B8M9P69ZG"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag("js", new Date());
+    gtag("config", "G-2B8M9P69ZG");
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@500;600;700&display=swap" />
+
+  <link rel="stylesheet" href="/styles/styles.css" />
+  <link rel="stylesheet" href="/styles/policy.css" />
+
+  <link rel="icon" type="image/png" href="/App_Intelligence.png" />
+  <link rel="apple-touch-icon" href="/App_Intelligence.png" />
+  <meta name="theme-color" content="#10141c" />
+
+  <meta property="og:title" content="Security Policy | App Intelligence" />
+  <meta property="og:description" content="The security principles that guide App Intelligence website and software work." />
+  <meta property="og:url" content="https://appintelligence.ca/policies/security" />
+  <meta property="og:image" content="https://appintelligence.ca/App_Intelligence.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_CA" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Security Policy",
+    "url": "https://appintelligence.ca/policies/security",
+    "description": "The security principles that guide App Intelligence website and software work.",
+    "dateModified": "2026-08-05",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "App Intelligence",
+      "url": "https://appintelligence.ca/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <%
+    const navCategories = Array.isArray(typeof categories !== "undefined" ? categories : [])
+      ? categories
+      : [];
+  %>
+
+  <%- include("../partials/nav", { categories: navCategories }) %>
+
+  <header class="policy-hero">
+    <div class="policy-grid-bg" aria-hidden="true"></div>
+
+    <div class="policy-shell">
+      
+
+      <div class="policy-hero-brand">
+        <img src="/App_Intelligence.png" alt="App Intelligence" />
+        <span>Trust Center</span>
+      </div>
+
+      <p class="policy-eyebrow">Secure and Observable Engineering</p>
+      <h1>Security Policy</h1>
+      <p class="policy-intro">The security principles that guide App Intelligence website and software work.</p>
+
+      <div class="policy-meta">
+        <span>Effective: August 5, 2026</span>
+        <span>App Intelligence</span>
+        <span>British Columbia, Canada</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="policy-shell">
+  
+
+      <nav>
+        <a  href="/policies/privacy">Privacy Policy</a>
+        <a  href="/policies/terms">Terms of Service</a>
+        <a  href="/policies/cookies">Cookie Policy</a>
+        <a  href="/policies/accessibility">Accessibility</a>
+        <a  href="/policies/ai-transparency">AI Transparency</a>
+        <a class="is-active" aria-current="page" href="/policies/security">Security Policy</a>
+        <a  href="/policies/responsible-disclosure">Responsible Disclosure</a>
+        <a  href="/policies/service-expectations">Service Expectations</a>
+      </nav>
+    </aside>
+
+    <article class="policy-document">
+      <div class="policy-notice">
+        <strong>Plain-language policy</strong>
+        <p>
+          This page is intended to make App Intelligence practices understandable.
+          Project-specific contracts and legal requirements may add to or replace parts of this policy.
+        </p>
+      </div>
+
+      <section class="policy-section" id="section-1">
+        <h2>1. Security Approach</h2>
+        <p>App Intelligence applies security measures according to the context, sensitivity, architecture, users, and risk of a system. Security is considered throughout discovery, design, implementation, deployment, monitoring, and maintenance.</p>
+        <p>No organization can guarantee that a system will never experience a vulnerability, outage, or unauthorized event.</p>
+      </section>
+
+      <section class="policy-section" id="section-2">
+        <h2>2. Engineering Practices</h2>
+        <p>Depending on the engagement, practices may include least-privilege access, environment separation, secure configuration, secrets management, input validation, authentication and authorization controls, dependency review, transport encryption, logging, backups, monitoring, rate limiting, and security-focused testing.</p>
+      </section>
+
+      <section class="policy-section" id="section-3">
+        <h2>3. Access and Credentials</h2>
+        <p>Credentials, API keys, tokens, and administrative access should be shared through appropriate secure methods and limited to authorized people. Clients remain responsible for access they control and for promptly removing access that is no longer required.</p>
+      </section>
+
+      <section class="policy-section" id="section-4">
+        <h2>4. Data Protection</h2>
+        <p>We aim to minimize sensitive data, restrict access, and use safeguards appropriate to the information and system. Specific encryption, backup, residency, retention, recovery, and compliance requirements must be identified and agreed upon for each project.</p>
+      </section>
+
+      <section class="policy-section" id="section-5">
+        <h2>5. Dependencies and Third Parties</h2>
+        <p>Modern software depends on libraries, cloud providers, APIs, hosting services, repositories, and other third parties. We may review and update dependencies where included in scope, but cannot guarantee the security or continuous availability of third-party services.</p>
+      </section>
+
+      <section class="policy-section" id="section-6">
+        <h2>6. Monitoring and Incident Response</h2>
+        <p>Where included in the service scope, systems may use health checks, logs, telemetry, alerts, incident records, backups, and recovery procedures. The monitoring and response commitments for a client system should be defined in the applicable agreement or operating plan.</p>
+      </section>
+
+      <section class="policy-section" id="section-7">
+        <h2>7. Client Responsibilities</h2>
+        <p>Clients are responsible for identifying regulatory, contractual, industry, data-classification, insurance, residency, and internal security requirements before delivery. Clients must also manage their users, credentials, devices, internal networks, and authorized administrators.</p>
+      </section>
+
+      <section class="policy-section" id="section-8">
+        <h2>8. Reporting a Vulnerability</h2>
+        <p>Potential vulnerabilities affecting appintelligence.ca or an App Intelligence-controlled system should be reported through our Responsible Disclosure page. Do not publicly disclose an unresolved issue or access data beyond what is necessary to demonstrate the concern.</p>
+      </section>
+
+      <section class="policy-section" id="section-9">
+        <h2>9. Contact</h2>
+        <p>General security questions may be sent to appintelligence.ca@gmail.com.</p>
+      </section>
+
+      <section class="policy-contact">
+        <p class="policy-kicker">Questions</p>
+        <h2>Contact App Intelligence</h2>
+        <p>
+          Contact us about this policy at
+          <a href="mailto:appintelligence.ca@gmail.com">appintelligence.ca@gmail.com</a>.
+        </p>
+        <a class="policy-button" href="/submit">Open Contact Page</a>
+      </section>
+
+      <p class="policy-legal-note">
+        These materials are general business information and are not a substitute for legal advice.
+        App Intelligence should obtain professional legal review before relying on them for a specific
+        contract, regulated service, or compliance obligation.
+      </p>
+    </article>
+  </main>
+
+  <footer class="policy-footer">
+    <div class="policy-shell policy-footer-inner">
+      <div>
+        <strong>App Intelligence</strong>
+        <p>Systems that explain themselves.</p>
+      </div>
+      <nav aria-label="Footer">
+        <a href="/">Home</a>
+        <a href="/engineering-journal">Engineering Journal</a>
+        <a href="/trust-center">Trust Center</a>
+        <a href="/submit">Contact</a>
+      </nav>
+    </div>
+    <div class="policy-shell policy-footer-bottom">
+      <p>&copy; 2026 appintelligence.ca. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>

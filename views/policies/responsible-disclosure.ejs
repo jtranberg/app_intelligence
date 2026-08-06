@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Responsible Disclosure | App Intelligence</title>
+  <meta name="description" content="How to report a potential vulnerability responsibly and safely." />
+  <link rel="canonical" href="https://appintelligence.ca/policies/responsible-disclosure" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="author" content="App Intelligence" />
+
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2B8M9P69ZG"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag("js", new Date());
+    gtag("config", "G-2B8M9P69ZG");
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@500;600;700&display=swap" />
+
+  <link rel="stylesheet" href="/styles/styles.css" />
+  <link rel="stylesheet" href="/styles/policy.css" />
+
+  <link rel="icon" type="image/png" href="/App_Intelligence.png" />
+  <link rel="apple-touch-icon" href="/App_Intelligence.png" />
+  <meta name="theme-color" content="#10141c" />
+
+  <meta property="og:title" content="Responsible Disclosure | App Intelligence" />
+  <meta property="og:description" content="How to report a potential vulnerability responsibly and safely." />
+  <meta property="og:url" content="https://appintelligence.ca/policies/responsible-disclosure" />
+  <meta property="og:image" content="https://appintelligence.ca/App_Intelligence.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_CA" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Responsible Disclosure",
+    "url": "https://appintelligence.ca/policies/responsible-disclosure",
+    "description": "How to report a potential vulnerability responsibly and safely.",
+    "dateModified": "2026-08-05",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "App Intelligence",
+      "url": "https://appintelligence.ca/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <%
+    const navCategories = Array.isArray(typeof categories !== "undefined" ? categories : [])
+      ? categories
+      : [];
+  %>
+
+  <%- include("../partials/nav", { categories: navCategories }) %>
+
+  <header class="policy-hero">
+    <div class="policy-grid-bg" aria-hidden="true"></div>
+
+    <div class="policy-shell">
+     
+
+      <div class="policy-hero-brand">
+        <img src="/App_Intelligence.png" alt="App Intelligence" />
+        <span>Trust Center</span>
+      </div>
+
+      <p class="policy-eyebrow">Security Vulnerability Reporting</p>
+      <h1>Responsible Disclosure</h1>
+      <p class="policy-intro">How to report a potential vulnerability responsibly and safely.</p>
+
+      <div class="policy-meta">
+        <span>Effective: August 5, 2026</span>
+        <span>App Intelligence</span>
+        <span>British Columbia, Canada</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="policy-shell">
+   
+
+      <nav>
+        <a  href="/policies/privacy">Privacy Policy</a>
+        <a  href="/policies/terms">Terms of Service</a>
+        <a  href="/policies/cookies">Cookie Policy</a>
+        <a  href="/policies/accessibility">Accessibility</a>
+        <a  href="/policies/ai-transparency">AI Transparency</a>
+        <a  href="/policies/security">Security Policy</a>
+        <a class="is-active" aria-current="page" href="/policies/responsible-disclosure">Responsible Disclosure</a>
+        <a  href="/policies/service-expectations">Service Expectations</a>
+      </nav>
+    </aside>
+
+    <article class="policy-document">
+      <div class="policy-notice">
+        <strong>Plain-language policy</strong>
+        <p>
+          This page is intended to make App Intelligence practices understandable.
+          Project-specific contracts and legal requirements may add to or replace parts of this policy.
+        </p>
+      </div>
+
+      <section class="policy-section" id="section-1">
+        <h2>1. Reporting a Concern</h2>
+        <p>We appreciate good-faith reports that help protect App Intelligence systems and users. Send a concise report to appintelligence.ca@gmail.com with the subject line “Security Disclosure.”</p>
+        <p>Include the affected URL or system, a description of the issue, reproducible steps, expected and observed behaviour, potential impact, and any supporting screenshots or logs that do not expose unnecessary personal or confidential information.</p>
+      </section>
+
+      <section class="policy-section" id="section-2">
+        <h2>2. Good-Faith Research</h2>
+        <p>Limit testing to systems you reasonably believe are controlled by App Intelligence and avoid actions that could harm users, damage data, interrupt service, create cost, reduce availability, or violate privacy.</p>
+        <p>Do not use social engineering, denial-of-service techniques, physical attacks, destructive testing, credential stuffing, spam, malware, extortion, or access to data beyond the minimum necessary to demonstrate the issue.</p>
+      </section>
+
+      <section class="policy-section" id="section-3">
+        <h2>3. Protecting Information</h2>
+        <p>Stop testing and notify us promptly if you encounter personal information, credentials, confidential client information, or data that does not belong to you.</p>
+        <p>Do not copy, retain, alter, download, transmit, or publicly disclose such information except for the minimum evidence required in the private report.</p>
+      </section>
+
+      <section class="policy-section" id="section-4">
+        <h2>4. What to Expect</h2>
+        <p>We will make a reasonable effort to acknowledge a credible report, investigate the concern, request clarification when needed, and communicate when appropriate.</p>
+        <p>Response and remediation time will depend on severity, complexity, ownership of the affected system, third-party involvement, and available resources. This policy does not create a promise of payment, employment, reward, or a specific response deadline.</p>
+      </section>
+
+      <section class="policy-section" id="section-5">
+        <h2>5. Public Disclosure</h2>
+        <p>Give us a reasonable opportunity to investigate and address the issue before any public disclosure. Coordinate disclosure timing with us and avoid publishing information that could enable abuse or expose users.</p>
+      </section>
+
+      <section class="policy-section" id="section-6">
+        <h2>6. Scope Limitations</h2>
+        <p>This page does not authorize testing of client-controlled systems, third-party services, production accounts, vendor infrastructure, or systems that App Intelligence does not own or operate.</p>
+        <p>When a concern affects a third party, report it to the appropriate owner.</p>
+      </section>
+
+      <section class="policy-section" id="section-7">
+        <h2>7. Safe-Harbour Limitation</h2>
+        <p>App Intelligence intends to respond constructively to good-faith research that follows this policy. However, this page is not legal advice, does not bind third parties, and does not authorize conduct that violates applicable law or another party’s rights.</p>
+      </section>
+
+      <section class="policy-contact">
+        <p class="policy-kicker">Questions</p>
+        <h2>Contact App Intelligence</h2>
+        <p>
+          Contact us about this policy at
+          <a href="mailto:appintelligence.ca@gmail.com">appintelligence.ca@gmail.com</a>.
+        </p>
+        <a class="policy-button" href="/submit">Open Contact Page</a>
+      </section>
+
+      <p class="policy-legal-note">
+        These materials are general business information and are not a substitute for legal advice.
+        App Intelligence should obtain professional legal review before relying on them for a specific
+        contract, regulated service, or compliance obligation.
+      </p>
+    </article>
+  </main>
+
+  <footer class="policy-footer">
+    <div class="policy-shell policy-footer-inner">
+      <div>
+        <strong>App Intelligence</strong>
+        <p>Systems that explain themselves.</p>
+      </div>
+      <nav aria-label="Footer">
+        <a href="/">Home</a>
+        <a href="/engineering-journal">Engineering Journal</a>
+        <a href="/trust-center">Trust Center</a>
+        <a href="/submit">Contact</a>
+      </nav>
+    </div>
+    <div class="policy-shell policy-footer-bottom">
+      <p>&copy; 2026 appintelligence.ca. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>

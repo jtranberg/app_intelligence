@@ -160,6 +160,15 @@ app.use(
   })
 );
 
+// --------------------------------------------------
+// SHARED VIEW DATA
+// --------------------------------------------------
+
+app.use((req, res, next) => {
+  res.locals.apps = portfolio.apps;
+  res.locals.categories = categories;
+  next();
+});
 
 // --------------------------------------------------
 // STATIC FILES
@@ -299,7 +308,81 @@ app.get("/engineering-journal", (req, res) => {
   res.render("engineeringJournal");
 });
 
+// -----------------------------
+// policy routes
+// ------------------------------
 
+app.get("/policies/privacy", (req, res) => {
+  res.render("policies/privacy", {
+    pageTitle: "Privacy Policy | App Intelligence",
+    pageDescription:
+      "Learn how App Intelligence collects, uses, protects, and manages personal information.",
+  });
+});
+
+app.get("/policies/terms", (req, res) => {
+  res.render("policies/terms", {
+    pageTitle: "Terms of Service | App Intelligence",
+    pageDescription:
+      "Review the terms governing the use of App Intelligence websites, services, software, and consulting engagements.",
+  });
+});
+
+app.get("/policies/cookies", (req, res) => {
+  res.render("policies/cookies", {
+    pageTitle: "Cookie Policy | App Intelligence",
+    pageDescription:
+      "Learn how App Intelligence uses essential and analytics technologies on its website.",
+  });
+});
+
+app.get("/policies/accessibility", (req, res) => {
+  res.render("policies/accessibility", {
+    pageTitle: "Accessibility Statement | App Intelligence",
+    pageDescription:
+      "Read the App Intelligence commitment to accessible digital products and inclusive user experiences.",
+  });
+});
+
+app.get("/policies/ai-transparency", (req, res) => {
+  res.render("policies/ai-transparency", {
+    pageTitle: "AI Transparency | App Intelligence",
+    pageDescription:
+      "Learn how App Intelligence uses artificial intelligence with human engineering oversight.",
+  });
+});
+
+app.get("/policies/security", (req, res) => {
+  res.render("policies/security", {
+    pageTitle: "Security Policy | App Intelligence",
+    pageDescription:
+      "Review the security principles used by App Intelligence when designing and delivering software.",
+  });
+});
+
+app.get("/policies/responsible-disclosure", (req, res) => {
+  res.render("policies/responsible-disclosure", {
+    pageTitle: "Responsible Disclosure | App Intelligence",
+    pageDescription:
+      "Report a potential security vulnerability to App Intelligence responsibly.",
+  });
+});
+
+app.get("/policies/service-expectations", (req, res) => {
+  res.render("policies/service-expectations", {
+    pageTitle: "Service Expectations | App Intelligence",
+    pageDescription:
+      "Understand the communication, delivery, testing, and collaboration standards used by App Intelligence.",
+  });
+});
+
+app.get("/trust-center", (req, res) => {
+  res.render("trust-center", {
+    pageTitle: "Trust Center | App Intelligence",
+    pageDescription:
+      "Review App Intelligence policies for privacy, security, artificial intelligence, accessibility, responsible disclosure, and professional service delivery.",
+  });
+});
 // --------------------------------------------------
 // DATABASE + SERVER STARTUP
 // --------------------------------------------------

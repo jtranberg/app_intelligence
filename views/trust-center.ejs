@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title><%= pageTitle %></title>
+
+  <meta
+    name="description"
+    content="<%= pageDescription %>"
+  />
+
+  <link
+    rel="canonical"
+    href="https://appintelligence.ca/trust-center"
+  />
+
+  <meta
+    name="robots"
+    content="index, follow, max-image-preview:large"
+  />
+
+  <meta name="author" content="App Intelligence" />
+
+  <!-- Google Analytics -->
+  <script
+    async
+    src="https://www.googletagmanager.com/gtag/js?id=G-2B8M9P69ZG"
+  ></script>
+
+  <script>
+    window.dataLayer = window.dataLayer || [];
+
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+
+    gtag("js", new Date());
+    gtag("config", "G-2B8M9P69ZG");
+  </script>
+
+  <!-- Fonts -->
+  <link
+    rel="preconnect"
+    href="https://fonts.googleapis.com"
+  />
+
+  <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+  />
+
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Cormorant+Garamond:wght@500;600;700&display=swap"
+  />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="/styles/styles.css" />
+  <link rel="stylesheet" href="/styles/trust-center.css" />
+
+  <!-- Favicons -->
+  <link
+    rel="icon"
+    type="image/png"
+    href="/App_Intelligence.png"
+  />
+
+  <link
+    rel="apple-touch-icon"
+    href="/App_Intelligence.png"
+  />
+
+  <meta name="theme-color" content="#efe7dc" />
+
+  <!-- Open Graph -->
+  <meta
+    property="og:title"
+    content="Trust Center | App Intelligence"
+  />
+
+  <meta
+    property="og:description"
+    content="Privacy, security, artificial intelligence, accessibility, and professional service policies for App Intelligence."
+  />
+
+  <meta
+    property="og:url"
+    content="https://appintelligence.ca/trust-center"
+  />
+
+  <meta
+    property="og:image"
+    content="https://appintelligence.ca/App_Intelligence.png"
+  />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_CA" />
+
+  <!-- Twitter -->
+  <meta
+    name="twitter:card"
+    content="summary_large_image"
+  />
+
+  <meta
+    name="twitter:title"
+    content="Trust Center | App Intelligence"
+  />
+
+  <meta
+    name="twitter:description"
+    content="How App Intelligence approaches privacy, security, AI transparency, accessibility, and professional software delivery."
+  />
+
+  <meta
+    name="twitter:image"
+    content="https://appintelligence.ca/App_Intelligence.png"
+  />
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "App Intelligence Trust Center",
+      "url": "https://appintelligence.ca/trust-center",
+      "description": "The App Intelligence Trust Center provides access to privacy, security, artificial intelligence, accessibility, responsible disclosure, and service policies.",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "App Intelligence",
+        "url": "https://appintelligence.ca/"
+      },
+      "about": {
+        "@type": "ProfessionalService",
+        "name": "App Intelligence",
+        "url": "https://appintelligence.ca/"
+      }
+    }
+  </script>
+</head>
+
+<body>
+  <%
+    const navCategories =
+      Array.isArray(categories) ? categories : [];
+  %>
+
+  <%- include("partials/nav", {
+    categories: navCategories
+  }) %>
+
+  <main>
+    <!-- Hero -->
+    <header class="trust-hero">
+      <div
+        class="trust-hero-grid"
+        aria-hidden="true"
+      ></div>
+
+      <div
+        class="trust-orb trust-orb-one"
+        aria-hidden="true"
+      ></div>
+
+      <div
+        class="trust-orb trust-orb-two"
+        aria-hidden="true"
+      ></div>
+
+      <div class="trust-shell trust-hero-content">
+        <nav
+          class="trust-breadcrumb"
+          aria-label="Breadcrumb"
+        >
+          <a href="/">Home</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Trust Center</span>
+        </nav>
+
+        <div class="trust-hero-brand">
+          <img
+            src="/App_Intelligence.png"
+            alt="App Intelligence"
+            class="trust-logo"
+          />
+
+          <span class="trust-status">
+            <span class="trust-status-dot"></span>
+            Transparency Framework Active
+          </span>
+        </div>
+
+        <p class="trust-eyebrow">
+          Privacy · Security · Transparency · Responsibility
+        </p>
+
+        <h1>Trust Center</h1>
+
+        <p class="trust-intro">
+          Building software with transparency, security,
+          human oversight, and professional responsibility.
+        </p>
+
+        <p class="trust-summary">
+          The App Intelligence Trust Center explains how we
+          approach personal information, artificial intelligence,
+          accessibility, software security, vulnerability
+          reporting, and client service delivery.
+        </p>
+
+        <div class="trust-actions">
+          <a
+            class="trust-button trust-button-primary"
+            href="/policies/privacy"
+          >
+            Read the Privacy Policy
+          </a>
+
+          <a
+            class="trust-button trust-button-secondary"
+            href="/submit"
+          >
+            Contact App Intelligence
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Principles -->
+    <section
+      class="trust-section trust-shell"
+      aria-labelledby="trust-principles-title"
+    >
+      <p class="trust-section-kicker">
+        Our Trust Framework
+      </p>
+
+      <h2 id="trust-principles-title">
+        Clear Policies for Responsible Software Delivery
+      </h2>
+
+      <p class="trust-lead">
+        Trust is not a single document. It is created through
+        understandable systems, careful data handling, visible
+        decision-making, secure engineering, and clear working
+        relationships.
+      </p>
+
+      <div class="trust-principle-grid">
+        <article class="trust-principle">
+          <span class="trust-principle-number">01</span>
+          <h3>Data Minimization</h3>
+          <p>
+            Collect only the information needed to communicate,
+            deliver services, operate systems, and improve the
+            website.
+          </p>
+        </article>
+
+        <article class="trust-principle">
+          <span class="trust-principle-number">02</span>
+          <h3>Human Oversight</h3>
+          <p>
+            Keep human judgment, review, responsibility, and
+            accountability visible when artificial intelligence
+            supports engineering work.
+          </p>
+        </article>
+
+        <article class="trust-principle">
+          <span class="trust-principle-number">03</span>
+          <h3>Observable Security</h3>
+          <p>
+            Design systems so health, failures, access patterns,
+            operational risks, and important changes can be
+            understood.
+          </p>
+        </article>
+
+        <article class="trust-principle">
+          <span class="trust-principle-number">04</span>
+          <h3>Clear Expectations</h3>
+          <p>
+            Explain project scope, communication, testing,
+            delivery, ownership, and support expectations before
+            they become points of confusion.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Policy Directory -->
+    <section
+      class="trust-section trust-directory-section"
+      aria-labelledby="trust-directory-title"
+    >
+      <div class="trust-shell">
+        <p class="trust-section-kicker">
+          Policy Directory
+        </p>
+
+        <h2 id="trust-directory-title">
+          Explore the Trust Center
+        </h2>
+
+        <p class="trust-lead">
+          Select a policy to learn how App Intelligence approaches
+          a specific area of trust, responsibility, and professional
+          software delivery.
+        </p>
+
+        <div class="trust-card-grid">
+          <a
+            class="trust-card"
+            href="/policies/privacy"
+          >
+            <span class="trust-card-icon" aria-hidden="true">
+              ◉
+            </span>
+
+            <span class="trust-card-label">
+              Information
+            </span>
+
+            <h3>Privacy Policy</h3>
+
+            <p>
+              How personal information is collected, used,
+              protected, retained, and shared.
+            </p>
+
+            <span class="trust-card-link">
+              Read Privacy Policy
+              <span aria-hidden="true">→</span>
+            </span>
+          </a>
+
+          <a
+            class="trust-card"
+            href="/policies/terms"
+          >
+            <span class="trust-card-icon" aria-hidden="true">
+              §
+            </span>
+
+            <span class="trust-card-label">
+              Legal
+            </span>
+
+            <h3>Terms of Service</h3>
+
+            <p>
+              The terms governing this website, professional
+              services, software delivery, and client
+              engagements.
+            </p>
+
+            <span class="trust-card-link">
+              Review Terms
+              <span aria-hidden="true">→</span>
+            </span>
+          </a>
+
+          <a
+            class="trust-card"
+            href="/policies/cookies"
+          >
+            <span class="trust-card-icon" aria-hidden="true">
+              ◎
+            </span>
+
+            <span class="trust-card-label">
+              Website Data
+            </span>
+
+            <h3>Cookie Policy</h3>
+
+            <p>
+              How analytics, browser storage, and related
+              technologies may be used on the website.
+            </p>
+
+            <span class="trust-card-link">
+              View Cookie Policy
+              <span aria-hidden="true">→</span>
+            </span>
+          </a>
+
+          <a
+            class="trust-card"
+            href="/policies/ai-transparency"
+          >
+            <span class="trust-card-icon" aria-hidden="true">
+              AI
+            </span>
+
+            <span class="trust-card-label">
+              Intelligence
+            </span>
+
+            <h3>AI Transparency</h3>
+
+            <p>
+              How artificial intelligence supports engineering
+              while human review and responsibility remain
+              visible.
+            </p>
+
+            <span class="trust-card-link">
+              Explore AI Transparency
+              <span aria-hidden="true">→</span>
+            </span>
+          </a>
+
+          <a
+            class="trust-card"
+            href="/policies/security"
+          >
+            <span class="trust-card-icon" aria-hidden="true">
+              ◈
+            </span>
+
+            <span class="trust-card-label">
+              Engineering
+            </span>
+
+            <h3>Security Policy</h3>
+
+            <p>
+              The security principles used when designing,
+              developing, deploying, and operating software.
+            </p>
+
+            <span class="trust-card-link">
+              Review Security
+              <span aria-hidden="true">→</span>
+            </span>
+          </a>
+
+          <a
+            class="trust-card"
+            href="/policies/accessibility"
+          >
+            <span class="trust-card-icon" aria-hidden="true">
+              A
+            </span>
+
+            <span class="trust-card-label">
+              Inclusion
+            </span>
+
+            <h3>Accessibility Statement</h3>
+
+            <p>
+              Our commitment to building understandable,
+              navigable, and inclusive digital experiences.
+            </p>
+
+            <span class="trust-card-link">
+              Read Accessibility Statement
+              <span aria-hidden="true">→</span>
+            </span>
+          </a>
+
+          <a
+            class="trust-card"
+            href="/policies/responsible-disclosure"
+          >
+            <span class="trust-card-icon" aria-hidden="true">
+              !
+            </span>
+
+            <span class="trust-card-label">
+              Reporting
+            </span>
+
+            <h3>Responsible Disclosure</h3>
+
+            <p>
+              How security researchers and users can responsibly
+              report a potential vulnerability.
+            </p>
+
+            <span class="trust-card-link">
+              Report Responsibly
+              <span aria-hidden="true">→</span>
+            </span>
+          </a>
+
+          <a
+            class="trust-card"
+            href="/policies/service-expectations"
+          >
+            <span class="trust-card-icon" aria-hidden="true">
+              ⇄
+            </span>
+
+            <span class="trust-card-label">
+              Collaboration
+            </span>
+
+            <h3>Service Expectations</h3>
+
+            <p>
+              What clients can expect around communication,
+              project scope, testing, delivery, and support.
+            </p>
+
+            <span class="trust-card-link">
+              View Service Expectations
+              <span aria-hidden="true">→</span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust Statement -->
+    <section class="trust-section trust-shell">
+      <div class="trust-statement">
+        <div>
+          <p class="trust-section-kicker">
+            Intelligent Engineering
+          </p>
+
+          <h2>Trust Should Be Observable</h2>
+
+          <p>
+            App Intelligence builds systems that help people
+            understand what is happening, why it matters, and
+            what should happen next. Our policies follow the same
+            principle: important expectations should be visible,
+            understandable, and easy to find.
+          </p>
+        </div>
+
+        <div
+          class="trust-signal-panel"
+          aria-label="Trust framework status"
+        >
+          <div class="trust-signal-row">
+            <span>Privacy</span>
+            <strong>Documented</strong>
+          </div>
+
+          <div class="trust-signal-row">
+            <span>AI Oversight</span>
+            <strong>Human-Led</strong>
+          </div>
+
+          <div class="trust-signal-row">
+            <span>Security Reporting</span>
+            <strong>Available</strong>
+          </div>
+
+          <div class="trust-signal-row">
+            <span>Service Expectations</span>
+            <strong>Visible</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="trust-contact-section">
+      <div class="trust-shell trust-contact">
+        <div>
+          <p class="trust-section-kicker">
+            Questions or Concerns
+          </p>
+
+          <h2>Talk to App Intelligence</h2>
+
+          <p>
+            Contact us when you have questions about a policy,
+            personal information, accessibility, security, or an
+            App Intelligence service.
+          </p>
+        </div>
+
+        <a
+          href="/submit"
+          class="trust-button trust-button-light"
+        >
+          Contact App Intelligence
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="trust-footer">
+    <div class="trust-shell trust-footer-grid">
+      <div>
+        <h2>App Intelligence</h2>
+
+        <p>
+          Systems that explain themselves.
+        </p>
+      </div>
+
+      <nav aria-label="Trust Center footer navigation">
+        <a href="/">Home</a>
+        <a href="/engineering-journal">
+          Engineering Journal
+        </a>
+        <a href="/application-architect">
+          Application Architect
+        </a>
+        <a href="/trust-center">
+          Trust Center
+        </a>
+        <a href="/submit">Contact</a>
+      </nav>
+    </div>
+
+    <div class="trust-shell trust-footer-bottom">
+      <p>
+        &copy; 2026 appintelligence.ca. All rights reserved.
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
