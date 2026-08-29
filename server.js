@@ -265,6 +265,14 @@ app.get("/", (req, res) => {
   });
 });
 
+app.get("/about", (req, res) => {
+  res.render("aboutpage", {
+    pageTitle: "About | App Intelligence",
+    pageDescription:
+      "Learn about App Intelligence, its founder, and the approach behind its software products and engineering services.",
+  });
+});
+
 app.get(
   "/application-architect",
   (req, res) => {

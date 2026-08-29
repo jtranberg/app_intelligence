@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title><%= pageTitle %></title>
+  <meta name="description" content="<%= pageDescription %>" />
+  <link rel="canonical" href="https://appintelligence.ca/about" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="author" content="App Intelligence" />
+
+  <!-- Google Analytics -->
+  <script
+    async
+    src="https://www.googletagmanager.com/gtag/js?id=G-2B8M9P69ZG"
+  ></script>
+
+  <script>
+    window.dataLayer = window.dataLayer || [];
+
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+
+    gtag("js", new Date());
+    gtag("config", "G-2B8M9P69ZG");
+  </script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Cormorant+Garamond:wght@500;600;700&display=swap"
+  />
+
+  <!-- Existing site styles -->
+  <link rel="stylesheet" href="/styles/styles.css" />
+  <link rel="stylesheet" href="/styles/home.css" />
+
+  <!-- Favicons -->
+  <link rel="icon" type="image/png" href="/App_Intelligence.png" />
+  <link rel="apple-touch-icon" href="/App_Intelligence.png" />
+  <link rel="shortcut icon" href="/App_Intelligence.png" />
+
+  <meta name="theme-color" content="#efe7dc" />
+
+  <!-- Social sharing -->
+  <meta property="og:title" content="About App Intelligence" />
+  <meta
+    property="og:description"
+    content="<%= pageDescription %>"
+  />
+  <meta
+    property="og:image"
+    content="https://appintelligence.ca/App_Intelligence.png"
+  />
+  <meta property="og:url" content="https://appintelligence.ca/about" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_CA" />
+  <meta property="og:site_name" content="App Intelligence" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="About App Intelligence" />
+  <meta
+    name="twitter:description"
+    content="<%= pageDescription %>"
+  />
+  <meta
+    name="twitter:image"
+    content="https://appintelligence.ca/App_Intelligence.png"
+  />
+
+  <!-- Organization schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "App Intelligence",
+    "url": "https://appintelligence.ca/",
+    "logo": "https://appintelligence.ca/App_Intelligence.png",
+    "description": "An independent Canadian software engineering studio building SaaS platforms, operational intelligence systems, AI integrations, IoT telemetry systems, and enterprise applications.",
+    "founder": {
+      "@type": "Person",
+      "name": "Jay Tranberg",
+      "url": "https://www.jaytranberg.com/"
+    }
+  }
+  </script>
+</head>
+
+<body>
+  <%
+    const navCategories =
+      Array.isArray(categories) ? categories : [];
+  %>
+
+  <%- include("partials/nav", {
+    categories: navCategories
+  }) %>
+
+  <!-- About hero -->
+  <header class="hero hero-intelligence">
+    <div
+      class="hero-background-grid"
+      aria-hidden="true"
+    ></div>
+
+    <div
+      class="hero-orb hero-orb-a"
+      aria-hidden="true"
+    ></div>
+
+    <div
+      class="hero-orb hero-orb-b"
+      aria-hidden="true"
+    ></div>
+
+    <div class="hero-top">
+      <img
+        src="/App_Intelligence.png"
+        alt="App Intelligence company logo"
+        class="logo"
+      />
+
+      <span class="system-status-pill">
+        <span class="status-dot"></span>
+        Independent Canadian Engineering Studio
+      </span>
+    </div>
+
+    <p class="eyebrow">
+      Engineering · Intelligence · Observation
+    </p>
+
+    <h1 class="hero-title">
+      About App Intelligence
+    </h1>
+
+    <h2 class="hero-subtitle">
+      A Canadian software engineering studio building systems
+      that make complex work easier to understand.
+    </h2>
+
+    <p class="hero-copy">
+      We combine product thinking, full-stack engineering,
+      quality assurance, brand strategy, and practical digital
+      intelligence to deliver dependable production software.
+    </p>
+  </header>
+
+  <main class="container">
+    <section
+      class="section"
+      aria-labelledby="about-heading"
+    >
+      <p class="section-kicker">The Studio</p>
+
+      <h2
+        class="section-title"
+        id="about-heading"
+      >
+        Software Built for Real Operations
+      </h2>
+
+      <p class="muted lead-copy">
+        App Intelligence is an independent Canadian software
+        engineering studio. We build custom SaaS platforms,
+        web applications, AI integrations, microservices,
+        IoT telemetry systems, operational dashboards, and
+        synchronization infrastructure for organizations that
+        need dependable production software.
+      </p>
+
+      <p class="muted lead-copy">
+        Our work focuses on making system state, workflow
+        friction, operational risk, and important decisions
+        visible. The result is software that does more than
+        process information—it helps people understand what
+        is happening and what should happen next.
+      </p>
+    </section>
+
+    <!-- Team -->
+    <section
+      class="section"
+      aria-labelledby="team-heading"
+    >
+      <p class="section-kicker">The Team</p>
+
+      <h2
+        class="section-title"
+        id="team-heading"
+      >
+        The People Behind App Intelligence
+      </h2>
+
+      <!-- Jay -->
+      <div
+        class="role-card"
+        aria-label="Jay Tranberg professional role"
+      >
+        <div class="role-card__top">
+          <div>
+            <h3 class="role-card__title">
+              Jay Tranberg
+            </h3>
+
+            <div class="role-card__avatar">
+              <img
+                src="/jay-tranberg.jpg"
+                alt="Jay Tranberg, Team Lead and Application Software Engineer"
+                loading="lazy"
+              />
+            </div>
+
+            <p class="role-card__role">
+              Team Lead · Application &amp; Software Engineer
+            </p>
+          </div>
+
+          <span class="role-card__badge">
+            App Intelligence.ca
+          </span>
+        </div>
+
+        <div class="role-card__meta">
+          <span>
+            <strong>Location:</strong>
+            Victoria, British Columbia · Remote
+          </span>
+        </div>
+
+        <p class="role-card__desc muted">
+          Jay leads technical and product delivery for client
+          platforms end-to-end: discovery, architecture,
+          frontend and backend implementation, API integration,
+          cloud deployment, CI/CD, observability, and production
+          operations. He is available for contract engagements,
+          operational intelligence builds, and technical
+          leadership roles.
+        </p>
+
+        <p>
+          <a
+            class="store-link"
+            href="https://www.jaytranberg.com/"
+            target="_blank"
+            rel="noopener"
+          >
+            View Jay’s Portfolio
+          </a>
+        </p>
+      </div>
+
+      <!-- Art -->
+      <div
+        class="role-card"
+        aria-label="Art Szabo professional role"
+      >
+        <div class="role-card__top">
+          <div>
+            <h3 class="role-card__title">
+              Art Szabo
+            </h3>
+
+            <div class="role-card__avatar">
+              <img
+                src="/art-szabo.jpg"
+                alt="Art Szabo, Brand Architect and AI Strategist"
+                loading="lazy"
+              />
+            </div>
+
+            <p class="role-card__role">
+              Brand Architect &amp; AI Strategist Contractor
+            </p>
+          </div>
+
+          <span class="role-card__badge">
+            App Intelligence.ca
+          </span>
+        </div>
+
+        <div class="role-card__meta">
+          <span>
+            <strong>Location:</strong>
+            Canada · Remote
+          </span>
+        </div>
+
+        <p class="role-card__desc muted">
+          Art leads brand and AI strategy for client builds,
+          including positioning, messaging systems, AI use-case
+          design, prompt architecture, and product narrative.
+          He collaborates with engineering and design to align
+          brand, user experience, and AI into cohesive platforms.
+        </p>
+      </div>
+
+      <!-- Abdul -->
+      <div
+        class="role-card"
+        aria-label="Abdul Ghani professional role"
+      >
+        <div class="role-card__top">
+          <div>
+            <h3 class="role-card__title">
+              Abdul Ghani
+            </h3>
+
+            <div class="role-card__avatar">
+              <img
+                src="/abdul-ghani.jpg"
+                alt="Abdul Ghani, QA Engineer and IT Network Consultant"
+                loading="lazy"
+              />
+            </div>
+
+            <p class="role-card__role">
+              QA Engineer, Frontend Tester &amp;<br />
+              IT Network Consultant / Contractor
+            </p>
+          </div>
+
+          <span class="role-card__badge">
+            App Intelligence.ca
+          </span>
+        </div>
+
+        <div class="role-card__meta">
+          <span>
+            <strong>Location:</strong>
+            Pakistan · Remote
+          </span>
+        </div>
+
+        <p class="role-card__desc muted">
+          Abdul supports client platforms through quality
+          assurance and frontend testing, validating UI
+          behavior, cross-browser compatibility, accessibility,
+          and release readiness. He also provides IT and network
+          consulting to help keep deployments, integrations,
+          and environments stable, secure, and production-ready.
+        </p>
+      </div>
+    </section>
+
+    <!-- Contact CTA -->
+    <section class="section engineering-callout">
+      <span class="section-kicker">
+        Work With App Intelligence
+      </span>
+
+      <h2>
+        Have a software system or product in mind?
+      </h2>
+
+      <p class="muted">
+        Build an initial application blueprint or contact the
+        studio to discuss your requirements.
+      </p>
+
+      <div class="dual-callout-actions">
+        <a
+          href="/application-architect"
+          class="contact"
+        >
+          Build Your Blueprint
+        </a>
+
+        <a
+          href="/submit"
+          class="contact"
+        >
+          Contact App Intelligence
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h3 class="footer-logo">
+          App Intelligence
+        </h3>
+
+        <p class="muted">
+          Systems that explain themselves. Operational
+          intelligence, observable workflows, AI orchestration,
+          synchronization infrastructure, and human-readable
+          data experiences.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Explore</h4>
+
+        <ul class="footer-links">
+          <li><a href="/">Home</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/#apps">Live Systems</a></li>
+          <li><a href="/#services">Services</a></li>
+          <li>
+            <a href="/engineering-journal">
+              Engineering Journal
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact</h4>
+
+        <ul class="footer-links">
+          <li>
+            <a href="/application-architect">
+              Build Your Blueprint
+            </a>
+          </li>
+
+          <li>
+            <a href="/submit">
+              Contact App Intelligence
+            </a>
+          </li>
+
+          <li>
+            <a href="/trust-center">
+              Trust Center
+            </a>
+          </li>
+
+          <li>
+            <a
+              href="https://www.jaytranberg.com/"
+              target="_blank"
+              rel="noopener"
+            >
+              Portfolio
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>
+        &copy; 2026 appintelligence.ca All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <script src="/js/cards.js" defer></script>
+  <script src="/js/home.js?v=20260829-1" defer></script>
+</body>
+</html>
