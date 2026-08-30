@@ -547,9 +547,9 @@
 }
 
 .role-card__avatar {
-  width: 96px;
-  height: 96px;
-  flex: 0 0 96px;
+  width: 120px;
+  height: 120px;
+  flex: 0 0 120px;
   overflow: hidden;
   border-radius: 50%;
 }
@@ -563,4 +563,12 @@
 
 .role-card__avatar .abdul-avatar {
   object-position: center 25%;
+}
+
+@media (max-width: 700px) {
+  .role-card__avatar {
+    width: 125px;
+    height: 125px;
+    flex-basis: 104px;
+  }
 }
