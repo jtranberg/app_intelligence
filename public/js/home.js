@@ -431,8 +431,7 @@ async function initializeHomePage() {
 
   initializePathwayTracking();
   initializeOutclickTracking();
-  initializeMobileNavigation();
-  initializeStreamingNavigation();
+  
   initializeAdminAccess();
 
   await initializeCounters();

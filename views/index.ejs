@@ -1253,47 +1253,8 @@
 </footer>
 
 
-<script>
-  document.addEventListener("DOMContentLoaded", () => {
-   
 
-    if (!trigger || !menu) {
-      return;
-    }
-
-    const setOpen = (open) => {
-      trigger.setAttribute("aria-expanded", String(open));
-      menu.hidden = !open;
-      menu.classList.toggle("is-open", open);
-    };
-
-    trigger.addEventListener("click", (event) => {
-      event.preventDefault();
-      event.stopPropagation();
-
-      const isOpen =
-        trigger.getAttribute("aria-expanded") === "true";
-
-      setOpen(!isOpen);
-    });
-
-    menu.addEventListener("click", (event) => {
-      event.stopPropagation();
-    });
-
-    document.addEventListener("click", () => {
-      setOpen(false);
-    });
-
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") {
-        setOpen(false);
-        trigger.focus();
-      }
-    });
-  });
-</script>
 <script src="/js/cards.js" defer></script>
-<script src="/js/home.js?v=20260803-1" defer></script>
+<script src="/js/home.js?v=20260830-1" defer></script>
 </body>
 </html>
