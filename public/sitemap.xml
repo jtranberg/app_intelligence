@@ -1,88 +1,73 @@
 <?xml version="1.0" encoding="UTF-8"?>
+
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
-  <!-- Homepage -->
   <url>
     <loc>https://appintelligence.ca/</loc>
-    <lastmod>2026-08-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
   </url>
 
-  <!-- Engineering Journal -->
+  <url>
+    <loc>https://appintelligence.ca/about</loc>
+  </url>
+
   <url>
     <loc>https://appintelligence.ca/engineering-journal</loc>
-    <lastmod>2026-08-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
   </url>
 
-  <!-- Intelligent Engineering -->
   <url>
     <loc>https://appintelligence.ca/intelligent-engineering</loc>
-    <lastmod>2026-08-05</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.90</priority>
   </url>
 
-  <!-- Experience Intelligence -->
   <url>
     <loc>https://appintelligence.ca/experience-intelligence</loc>
-    <lastmod>2026-08-05</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.90</priority>
   </url>
 
-  <!-- Application Architect -->
   <url>
     <loc>https://appintelligence.ca/application-architect</loc>
-    <lastmod>2026-08-05</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.95</priority>
   </url>
 
-  <!-- Fast App Launch Lab -->
   <url>
     <loc>https://appintelligence.ca/fast-app-launch-lab</loc>
-    <lastmod>2026-08-05</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
   </url>
 
-  <!-- Project Submission -->
   <url>
     <loc>https://appintelligence.ca/submit</loc>
-    <lastmod>2026-08-05</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.80</priority>
-  </url>
-
-  <!-- Thank You -->
-  <url>
-    <loc>https://appintelligence.ca/thank-you</loc>
-    <lastmod>2026-08-05</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.30</priority>
   </url>
 
   <url>
-  <loc>https://appintelligence.ca/trust-center</loc>
-  <changefreq>monthly</changefreq>
-  <priority>0.7</priority>
-</url>
+    <loc>https://appintelligence.ca/trust-center</loc>
+  </url>
 
-<url>
-  <loc>https://appintelligence.ca/policies/privacy</loc>
-  <changefreq>yearly</changefreq>
-  <priority>0.5</priority>
-</url>
+  <url>
+    <loc>https://appintelligence.ca/policies/privacy</loc>
+  </url>
 
-<url>
-  <loc>https://appintelligence.ca/policies/security</loc>
-  <changefreq>yearly</changefreq>
-  <priority>0.5</priority>
-</url>
+  <url>
+    <loc>https://appintelligence.ca/policies/security</loc>
+  </url>
 
-<!-- Repeat for the remaining policy pages -->
+  <url>
+    <loc>https://appintelligence.ca/policies/terms</loc>
+  </url>
+
+  <url>
+    <loc>https://appintelligence.ca/policies/cookies</loc>
+  </url>
+
+  <url>
+    <loc>https://appintelligence.ca/policies/ai-transparency</loc>
+  </url>
+
+  <url>
+    <loc>https://appintelligence.ca/policies/accessibility</loc>
+  </url>
+
+  <url>
+    <loc>https://appintelligence.ca/policies/responsible-disclosure</loc>
+  </url>
+
+  <url>
+    <loc>https://appintelligence.ca/policies/service-expectations</loc>
+  </url>
 
 </urlset>
