@@ -1,9 +1,22 @@
 const express = require("express");
-const router = express.Router();
+const { rateLimit } = require("express-rate-limit");
 const Submission = require("../models/Submission");
 const nodemailer = require("nodemailer");
 
-router.post("/submit", async (req, res) => {
+const router = express.Router();
+
+const submissionLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 5,
+  standardHeaders: "draft-8",
+  legacyHeaders: false,
+  message: {
+    success: false,
+    error: "Too many submissions. Please try again in 15 minutes.",
+  },
+});
+
+router.post("/submit", submissionLimiter, async (req, res) => {
   try {
     const { name, email, subject, message } = req.body;
 
