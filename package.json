@@ -9,7 +9,7 @@
     "express": "^5.1.0",
     "express-session": "^1.19.0",
     "mongoose": "^8.15.0",
-    "nodemailer": "^7.0.3",
+    "nodemailer": "10.3.1",
     "react-ga4": "^3.0.1",
     "serve-favicon": "^2.5.1"
   },
