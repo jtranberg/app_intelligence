@@ -1646,8 +1646,8 @@ html {
 
 .hero-mini-logo {
   margin: 48px auto 0;
-  width: 82px;
-  height: 82px;
+  width: 150px;
+  height:150px;
   border-radius: 24px;
   display: grid;
   place-items: center;
@@ -1657,8 +1657,8 @@ html {
 }
 
 .hero-mini-logo img {
-  width: 58px;
-  height: 58px;
+  width: 100px;
+  height: 100px;
   object-fit: contain;
 }
 
