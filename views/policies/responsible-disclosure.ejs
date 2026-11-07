@@ -43,7 +43,7 @@
     "name": "Responsible Disclosure",
     "url": "https://appintelligence.ca/policies/responsible-disclosure",
     "description": "How to report a potential vulnerability responsibly and safely.",
-    "dateModified": "2026-08-05",
+    "dateModified": "2026-11-06",
     "isPartOf": {
       "@type": "WebSite",
       "name": "App Intelligence",
@@ -53,8 +53,9 @@
   </script>
 </head>
 <body>
+
   <%
-    const navCategories = Array.isArray(typeof categories !== "undefined" ? categories : [])
+    const navCategories = typeof categories !== "undefined" && Array.isArray(categories)
       ? categories
       : [];
   %>
@@ -84,10 +85,9 @@
     </div>
   </header>
 
-  <main class="policy-shell">
-   
-
-      <nav>
+  <main class="policy-shell policy-layout">
+    <aside class="policy-sidebar">
+      <nav aria-label="Trust Center policies">
         <a  href="/policies/privacy">Privacy Policy</a>
         <a  href="/policies/terms">Terms of Service</a>
         <a  href="/policies/cookies">Cookie Policy</a>
@@ -115,9 +115,22 @@
       </section>
 
       <section class="policy-section" id="section-2">
-        <h2>2. Good-Faith Research</h2>
-        <p>Limit testing to systems you reasonably believe are controlled by App Intelligence and avoid actions that could harm users, damage data, interrupt service, create cost, reduce availability, or violate privacy.</p>
-        <p>Do not use social engineering, denial-of-service techniques, physical attacks, destructive testing, credential stuffing, spam, malware, extortion, or access to data beyond the minimum necessary to demonstrate the issue.</p>
+        <h2>2. Reporting and Testing Permission</h2>
+        <p>
+          We welcome reports based on information available to the public, such as
+          published DNS records or issues noticed during ordinary use of our website.
+        </p>
+        <p>
+          Before running vulnerability scans, probing endpoints, or submitting test
+          payloads through live forms, email build@appintelligence.ca and obtain
+          written permission. Any permission applies only to the systems, methods,
+          and dates specified in the written approval.
+        </p>
+        <p>
+          Avoid spam, social engineering, credential attacks, malware, service
+          disruption, and activity that could expose private data or harm users.
+          If you encounter sensitive information, stop and report it privately.
+        </p>
       </section>
 
       <section class="policy-section" id="section-3">
@@ -155,7 +168,9 @@
           Contact us about this policy at
           <a href="mailto:build@appintelligence.ca">build@appintelligence.ca</a>.
         </p>
-        <a class="policy-button" href="/submit">Open Contact Page</a>
+        <a class="policy-button" href="mailto:build@appintelligence.ca?subject=Security%20Disclosure">
+          Email a Security Report
+        </a>
       </section>
 
       <p class="policy-legal-note">
