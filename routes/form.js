@@ -6,13 +6,13 @@ const nodemailer = require("nodemailer");
 const router = express.Router();
 
 const submissionLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000,
-  limit: 5,
+  windowMs: 30 * 60 * 1000,
+  limit: 3,
   standardHeaders: "draft-8",
   legacyHeaders: false,
   message: {
     success: false,
-    error: "Too many submissions. Please try again in 15 minutes.",
+    error: "Too many submissions. Please try again in 30 minutes.",
   },
 });
 
