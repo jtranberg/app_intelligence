@@ -20,6 +20,18 @@ router.post("/submit", submissionLimiter, async (req, res) => {
   try {
     const { name, email, subject, message } = req.body;
 
+    const looksLikeBotSpam = [name, subject, message].every(
+      (value) =>
+        typeof value === "string" && /^[A-Za-z]{16,}$/.test(value.trim())
+    );
+
+    if (looksLikeBotSpam) {
+      return res.status(400).json({
+        success: false,
+        error: "Please use a descriptive subject and message, then try again.",
+      });
+    }
+
     const entry = new Submission({ name, email, subject, message });
     await entry.save();
 
