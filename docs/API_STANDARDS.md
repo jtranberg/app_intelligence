@@ -8,7 +8,7 @@ Version 1.0
 
 # Purpose
 
-Every App Intelligence API should be:
+Every App Intelligence.ca API should be:
 
 * Predictable
 * Consistent
@@ -324,7 +324,7 @@ Every endpoint should document
 
 ---
 
-# The App Intelligence API Standard
+# The App Intelligence.ca API Standard
 
 Every API should be
 

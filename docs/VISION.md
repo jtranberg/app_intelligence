@@ -8,7 +8,7 @@
 
 # Our Vision
 
-App Intelligence exists to help organizations transform information into intelligence.
+App Intelligence.ca exists to help organizations transform information into intelligence.
 
 We believe data alone has little value.
 
@@ -26,7 +26,7 @@ Organizations collect more information than ever before.
 
 Most of it is never transformed into actionable knowledge.
 
-App Intelligence exists to bridge that gap.
+App Intelligence.ca exists to bridge that gap.
 
 We build software that organizes data, uncovers patterns, automates repetitive work, and presents information in ways that support better decisions.
 
@@ -114,7 +114,7 @@ Humans should decide.
 
 # Our Products
 
-App Intelligence develops solutions in areas including:
+App Intelligence.ca develops solutions in areas including:
 
 * Software as a Service (SaaS)
 * Business Intelligence
@@ -155,7 +155,7 @@ Every application should be:
 
 The future belongs to organizations that can transform information into action.
 
-App Intelligence is committed to building the tools that make that transformation possible.
+App Intelligence.ca is committed to building the tools that make that transformation possible.
 
 As technology evolves, our commitment remains unchanged:
 
@@ -175,7 +175,7 @@ Where artificial intelligence works alongside people—not in place of them.
 
 Where engineering excellence becomes invisible because the experience feels effortless.
 
-That is the future App Intelligence is building.
+That is the future App Intelligence.ca is building.
 
 ---
 
@@ -189,7 +189,7 @@ We build intelligence.
 
 <div align="center">
 
-## App Intelligence
+## App Intelligence.ca
 
 ### Engineering Intelligence for a Smarter World.
 

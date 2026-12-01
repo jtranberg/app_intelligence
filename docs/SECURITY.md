@@ -1,6 +1,6 @@
 # SECURITY.md
 
-# App Intelligence Security Policy
+# App Intelligence.ca Security Policy
 
 Version 1.0
 
@@ -242,7 +242,7 @@ Before deployment
 
 ---
 
-# App Intelligence Security Standard
+# App Intelligence.ca Security Standard
 
 Every application should be
 

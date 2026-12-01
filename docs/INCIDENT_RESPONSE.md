@@ -1,6 +1,6 @@
 # INCIDENT_RESPONSE.md
 
-# App Intelligence Incident Response
+# App Intelligence.ca Incident Response
 
 Version 1.0
 

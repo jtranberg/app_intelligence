@@ -80,7 +80,7 @@ Core principles:
 
 ## Long Term
 
-* App Intelligence Platform
+* App Intelligence.ca Platform
 * Shared design system
 * Internal AI developer tools
 * Organization-wide analytics
@@ -154,7 +154,7 @@ A feature is complete when it is:
 
 ---
 
-## App Intelligence Values
+## App Intelligence.ca Values
 
 Every repository should reflect these principles:
 

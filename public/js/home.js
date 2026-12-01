@@ -425,7 +425,7 @@
   }
 
 async function initializeHomePage() {
-  console.info("App Intelligence home.js loaded");
+  console.info("App Intelligence.ca home.js loaded");
 
   postTrack("home_view");
 

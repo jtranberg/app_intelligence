@@ -2,7 +2,7 @@
 
 ## Engineering Philosophy
 
-App Intelligence builds production-ready software that combines modern web technologies, artificial intelligence, automation, and data visualization to solve real business problems.
+App Intelligence.ca builds production-ready software that combines modern web technologies, artificial intelligence, automation, and data visualization to solve real business problems.
 
 Projects prioritize maintainability, performance, scalability, and user experience over unnecessary complexity.
 
@@ -266,4 +266,4 @@ Every project should be
 
 # Mission
 
-App Intelligence creates intelligent software that transforms complex data into practical tools, enabling organizations to make faster, smarter, and more informed decisions through modern engineering, AI, and thoughtful product design.
+App Intelligence.ca creates intelligent software that transforms complex data into practical tools, enabling organizations to make faster, smarter, and more informed decisions through modern engineering, AI, and thoughtful product design.

@@ -1,6 +1,6 @@
 # PRINCIPLES.md
 
-# App Intelligence Engineering Principles
+# .ca Engineering Principles
 
 > *Build software that lasts.*
 
@@ -145,7 +145,7 @@ Software succeeds when it:
 
 ---
 
-# The App Intelligence Standard
+# The App Intelligence.ca Standard
 
 Every project should be:
 

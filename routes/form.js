@@ -46,7 +46,7 @@ router.post("/submit", submissionLimiter, async (req, res) => {
     await transporter.sendMail({
       from: process.env.EMAIL_USER,
       to: process.env.EMAIL_USER,
-      subject: "New App Intelligence submission",
+      subject: "New App Intelligence.ca submission",
       text: `Name: ${name}\nEmail: ${email}\nSubject: ${subject}\nMessage:\n${message}`,
     });
 

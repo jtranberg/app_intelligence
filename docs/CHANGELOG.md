@@ -2,7 +2,7 @@
 
 # Changelog
 
-All notable changes to App Intelligence projects should be documented here.
+All notable changes to App Intelligence.ca projects should be documented here.
 
 ---
 

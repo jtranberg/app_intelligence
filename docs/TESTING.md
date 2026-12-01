@@ -1,6 +1,6 @@
 # TESTING.md
 
-# App Intelligence Testing Standards
+# App Intelligence.ca Testing Standards
 
 Version 1.0
 
@@ -241,6 +241,6 @@ Testing is an ongoing process—not a final step.
 
 ---
 
-# App Intelligence Testing Standard
+# App Intelligence.ca Testing Standard
 
 Every project should inspire confidence through thoughtful testing, practical validation, and continuous improvement.

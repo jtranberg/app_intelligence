@@ -1,6 +1,6 @@
 # DEPLOYMENT.md
 
-# App Intelligence Deployment Standards
+# App Intelligence.ca Deployment Standards
 
 Version 1.0
 

@@ -1,6 +1,6 @@
 # UI_GUIDELINES.md
 
-# App Intelligence User Interface Guidelines
+# App Intelligence.ca User Interface Guidelines
 
 Version 1.0
 
@@ -303,7 +303,7 @@ Accessibility improves usability for everyone.
 
 ---
 
-# App Intelligence Standard
+# .ca Standard
 
 Every interface should feel
 
