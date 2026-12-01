@@ -130,7 +130,7 @@ const apps = [
 },
 // {
 //   id: "app-intelligence-site",
-//   title: "App Intelligence Website",
+//   title: "App Intelligence.ca Website",
 //   category: "Brand & Web",
 //   tags: ["Landing", "Portfolio", "Conversion"],
 //   description:

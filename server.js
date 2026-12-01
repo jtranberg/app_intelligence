@@ -267,16 +267,16 @@ app.get("/", (req, res) => {
 
 app.get("/about", (req, res) => {
   res.render("aboutpage", {
-    pageTitle: "About | App Intelligence",
+    pageTitle: "About | App Intelligence.ca",
     pageDescription:
-      "Learn about App Intelligence, its founder, and the approach behind its software products and engineering services.",
+      "Learn about App Intelligence.ca, its founder, and the approach behind its software products and engineering services.",
   });
 });
 
 app.get(
   "/application-architect",
   (req, res) => {
-    res.render("applicationArchitect");
+    res.render("applicationArchitect");   
   }
 );
 
@@ -322,73 +322,73 @@ app.get("/engineering-journal", (req, res) => {
 
 app.get("/policies/privacy", (req, res) => {
   res.render("policies/privacy", {
-    pageTitle: "Privacy Policy | App Intelligence",
+    pageTitle: "Privacy Policy | App Intelligence.ca",
     pageDescription:
-      "Learn how App Intelligence collects, uses, protects, and manages personal information.",
+      "Learn how App Intelligence.ca collects, uses, protects, and manages personal information.",
   });
 });
 
 app.get("/policies/terms", (req, res) => {
   res.render("policies/terms", {
-    pageTitle: "Terms of Service | App Intelligence",
+    pageTitle: "Terms of Service | App Intelligence.ca",
     pageDescription:
-      "Review the terms governing the use of App Intelligence websites, services, software, and consulting engagements.",
+      "Review the terms governing the use of App Intelligence.ca websites, services, software, and consulting engagements.",
   });
 });
 
 app.get("/policies/cookies", (req, res) => {
   res.render("policies/cookies", {
-    pageTitle: "Cookie Policy | App Intelligence",
+    pageTitle: "Cookie Policy | App Intelligenceca",
     pageDescription:
-      "Learn how App Intelligence uses essential and analytics technologies on its website.",
+      "Learn how App Intelligence.ca uses essential and analytics technologies on its website.",
   });
 });
 
 app.get("/policies/accessibility", (req, res) => {
   res.render("policies/accessibility", {
-    pageTitle: "Accessibility Statement | App Intelligence",
+    pageTitle: "Accessibility Statement | App Intelligence.ca",
     pageDescription:
-      "Read the App Intelligence commitment to accessible digital products and inclusive user experiences.",
+      "Read the App Intelligence.ca commitment to accessible digital products and inclusive user experiences.",
   });
 });
 
 app.get("/policies/ai-transparency", (req, res) => {
   res.render("policies/ai-transparency", {
-    pageTitle: "AI Transparency | App Intelligence",
+    pageTitle: "AI Transparency | App Intelligence.ca",
     pageDescription:
-      "Learn how App Intelligence uses artificial intelligence with human engineering oversight.",
+      "Learn how App Intelligence.ca uses artificial intelligence with human engineering oversight.",
   });
 });
 
 app.get("/policies/security", (req, res) => {
   res.render("policies/security", {
-    pageTitle: "Security Policy | App Intelligence",
+    pageTitle: "Security Policy | App Intelligence.ca",
     pageDescription:
-      "Review the security principles used by App Intelligence when designing and delivering software.",
+      "Review the security principles used by App Intelligence.ca when designing and delivering software.",
   });
 });
 
 app.get("/policies/responsible-disclosure", (req, res) => {
   res.render("policies/responsible-disclosure", {
-    pageTitle: "Responsible Disclosure | App Intelligence",
+    pageTitle: "Responsible Disclosure | App Intelligence.ca",
     pageDescription:
-      "Report a potential security vulnerability to App Intelligence responsibly.",
+      "Report a potential security vulnerability to App Intelligence.ca responsibly.",
   });
 });
 
 app.get("/policies/service-expectations", (req, res) => {
   res.render("policies/service-expectations", {
-    pageTitle: "Service Expectations | App Intelligence",
+    pageTitle: "Service Expectations | App Intelligence.ca",
     pageDescription:
-      "Understand the communication, delivery, testing, and collaboration standards used by App Intelligence.",
+      "Understand the communication, delivery, testing, and collaboration standards used by App Intelligence.ca.",
   });
 });
 
 app.get("/trust-center", (req, res) => {
   res.render("trust-center", {
-    pageTitle: "Trust Center | App Intelligence",
+    pageTitle: "Trust Center | App Intelligence.ca",
     pageDescription:
-      "Review App Intelligence policies for privacy, security, artificial intelligence, accessibility, responsible disclosure, and professional service delivery.",
+      "Review App Intelligence.ca policies for privacy, security, artificial intelligence, accessibility, responsible disclosure, and professional service delivery.",
   });
 });
 // --------------------------------------------------

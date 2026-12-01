@@ -27,7 +27,7 @@ AI • SaaS • Data Engineering • Automation • Full Stack Development
 
 # 🧠 Engineering Intelligence
 
-App Intelligence is an independent software engineering studio focused on building scalable applications powered by modern web technologies, artificial intelligence, automation, and analytics.
+App Intelligence.ca is an independent software engineering studio focused on building scalable applications powered by modern web technologies, artificial intelligence, automation, and analytics.
 
 Every project is built with one objective:
 

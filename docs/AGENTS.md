@@ -36,7 +36,7 @@ Never:
 
 ## Philosophy
 
-App Intelligence follows a modular, API-first architecture.
+App Intelligence.ca follows a modular, API-first architecture.
 
 ```
 Frontend
