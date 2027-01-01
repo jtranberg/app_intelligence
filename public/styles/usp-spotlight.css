@@ -102,3 +102,22 @@
     height: 150px;
   }
 }
+
+.usp-spotlight__metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .65rem;
+  margin: 1.75rem 0 .5rem;
+}
+.usp-spotlight__metrics div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: center;
+  padding: .9rem .3rem;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+}
+.usp-spotlight__metrics dt { font-size: .78rem; color: var(--text-color); }
+.usp-spotlight__metrics dd { font-size: clamp(1.2rem, 4vw, 2rem); font-weight: 800; color: var(--accent-deep); margin: 0 0 .35rem; font-variant-numeric: tabular-nums; }
+.usp-spotlight__snapshot { font-size: .78rem; }
